@@ -1,0 +1,325 @@
+<style>/* Cheat-sheet HTML. Every rule is scoped under .cs, so the same sheet can sit
+   inside a pkgdown article without touching the site's styles. Dark mode
+   follows pkgdown's switch (data-bs-theme) and, on a standalone page, the
+   system setting. */
+/* --accent comes from the sheet (inline style); --accent-text is the accent
+   for text, lightened on a dark background where the full accent is too dark. */
+.cs {
+  --ink: #2C3E50; --muted: #5D6D7E; --faint: #EEF1F4; --bg: #F7F8FA;
+  --panel-bg: #FFFFFF; --code-bg: #F3F5F8; --badge: #E1E6EC;
+  --accent-text: var(--accent);
+  color: var(--ink);
+  font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-bs-theme]) .cs, html[data-bs-theme="auto"] .cs {
+    --ink: #E3E8ED; --muted: #A2AEBA; --faint: #1E262E; --bg: #11161B;
+    --panel-bg: #171D23; --code-bg: #1D252D; --badge: #26313B;
+    --accent-text: color-mix(in srgb, var(--accent) 45%, white);
+  }
+}
+[data-bs-theme="dark"] .cs {
+  --ink: #E3E8ED; --muted: #A2AEBA; --faint: #1E262E; --bg: #11161B;
+  --panel-bg: #171D23; --code-bg: #1D252D; --badge: #26313B;
+  --accent-text: color-mix(in srgb, var(--accent) 45%, white);
+}
+
+/* standalone page */
+body.cs-page { margin: 0; background: #F7F8FA; }
+@media (prefers-color-scheme: dark) { body.cs-page { background: #11161B; } }
+.cs-page .cs { background: var(--bg); min-height: 100vh; }
+.cs header { display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+  border-bottom: 3px solid var(--accent); background: var(--panel-bg); }
+.cs header .logo { height: 54px; }
+.cs header h1 { margin: 0; font-size: 24px; color: var(--ink); }
+.cs header h1 span { color: var(--accent-text); font-weight: 400; }
+.cs header p { margin: 2px 0 0; color: var(--muted); }
+.cs header .meta { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+.cs-page .cs-main { padding: 16px; max-width: 1680px; margin: 0 auto; }
+
+/* inside a pkgdown article */
+.cs .cs-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  margin: 0 0 14px; color: var(--muted); }
+.cs .cs-sub p { margin: 0; }
+.cs .cs-pdf { font-weight: 600; }
+.cs .cs-ver { font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+.cs a { color: var(--accent-text); }
+.cs code, .cs pre { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+.cs code { font-size: .92em; color: inherit; background: none; padding: 0; }
+.cs .band { display: grid; grid-template-columns: var(--bw); gap: 14px; margin-bottom: 14px; align-items: start; }
+.cs .band > * { min-width: 0; }
+.cs .flow { columns: 4 300px; column-gap: 14px; }
+.cs .panel { --pc: var(--accent); break-inside: avoid; margin: 0 0 14px; background: var(--panel-bg);
+  border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); border-radius: 4px; overflow: hidden; }
+.cs .panel > .ph { margin: 0 0 4px; padding: 4px 8px; background: var(--pc); color: #fff;
+  font-size: 14px; font-weight: 700; }
+.cs .panel > .ph code { color: #fff; }
+.cs .panel > :not(.ph) { margin-left: 8px; margin-right: 8px; }
+.cs .panel p { margin-top: 4px; margin-bottom: 6px; }
+.cs .panel ul { padding-left: 18px; margin: 4px 8px 6px; }
+.cs pre { background: var(--code-bg); color: var(--ink); padding: 6px 8px; border: 0; border-radius: 3px;
+  overflow-x: auto; font-size: 12.5px; line-height: 1.35; margin-top: 6px; margin-bottom: 6px; white-space: pre; }
+.cs pre.out { background: transparent; color: var(--muted); border-left: 2px solid var(--muted);
+  border-radius: 0; margin-top: 0; padding: 2px 8px; font-size: 12px; }
+.cs .cnote { color: var(--muted); font-style: italic; font-size: 12.5px; margin-bottom: 6px; }
+.cs .fn { margin: 6px 8px; overflow-wrap: anywhere; }
+.cs .fn .fname { color: var(--accent-text); font-weight: 700; }
+.cs .fn .fargs { color: var(--muted); font-size: 12px; }
+.cs .fn .fdesc { padding-left: 10px; }
+.cs .py { display: inline-block; background: #306998; color: #fff; font: 700 10px/1.3 ui-monospace, Consolas, monospace;
+  padding: 0 3px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; text-decoration: none; }
+.cs .fn .pyline { padding-left: 10px; color: var(--muted); font-size: 12px; }
+.cs .fn .pyline .py { margin-left: 0; margin-right: 4px; }
+.cs table { display: table; width: calc(100% - 16px); border-collapse: collapse; font-size: 12.5px;
+  margin-bottom: 6px; color: var(--ink); }
+.cs .slot table { width: 100%; margin: 2px 0 0; }
+/* pkgdown links functions inside code; keep those links quiet */
+.cs pre a, .cs code a { color: inherit; text-decoration: none; }
+.cs pre a:hover, .cs code a:hover { text-decoration: underline; }
+.cs tr:nth-child(odd) td { background: var(--faint); }
+.cs td { padding: 1px 4px; vertical-align: top; border: 0; }
+.cs tr.sub td { background: none; color: var(--accent-text); padding-top: 5px; }
+.cs td.def, .cs td.unit { color: var(--muted); white-space: nowrap; font-size: 11.5px; }
+.cs .slot { margin: 8px 8px; }
+.cs .sname { color: var(--accent-text); font-weight: 700; }
+.cs .stype { color: var(--muted); font-size: 11px; }
+.cs .keys { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px; color: var(--muted);
+  background: var(--badge); padding: 0 3px; border-radius: 2px; }
+.cs .shead .def { color: var(--muted); font-size: 11.5px; }
+.cs .gallery { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); gap: 6px; }
+.cs .gallery figure { margin: 4px 0; }
+.cs .gallery img { width: 100%; height: 170px; object-fit: contain; }
+.cs figure { margin: 6px 8px; text-align: center; }
+.cs figure img { max-width: 100%; height: auto; background: #fff; border-radius: 3px; }
+.cs figure pre.call { text-align: left; margin: 2px 0 4px; padding: 2px 6px; font-size: 12px; }
+.cs figcaption { color: var(--muted); font-size: 12.5px; text-align: left; }
+@media (max-width: 900px) {
+  .cs .band { grid-template-columns: minmax(0, 1fr); }
+  .cs .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs header { flex-wrap: wrap; }
+  .cs header .meta { margin-left: 0; text-align: left; }
+  .cs-page .cs-main { padding: 16px 12px; }
+}
+.template-article:has(.cs) { max-width: 1680px; }
+.template-article:has(.cs) > .row > main { flex: 0 0 100%; max-width: 100%; }
+.template-article:has(.cs) > .row > aside { display: none; }</style>
+<div class="cs" style="--accent:#3E4A89">
+<div class="cs-sub"><p>One dimension at several resolutions -- frames, members, leaves -- and data moved between them by explicit rules; the engine under <i>timescales</i> (calendars) and <i>geoscales</i> (regions)</p><span><a class="cs-pdf" href="../cheatsheets/nestedscales-cheatsheet.pdf">PDF, A4, 2 pages</a> &middot; <span class="cs-ver">nestedscales 0.3.0.9000 (dev)</span> &middot; 2026-11-29</span></div>
+<div class="cs-main">
+<div class="band" style="--bw:1.3fr 1.25fr 1.45fr"><section class="panel"><div class="ph">A scale from a table</div><pre><code class="r">library(nestedscales)
+places &lt;- scale_from_leaftable(
+  data.frame(
+    country = c("N", "N", "N", "S", "S"),
+    region = c("N1", "N1", "N2", "S1", "S1"),
+    city = c("a", "b", "c", "d", "e"),
+    people = c(3, 2, 5, 6, 1)),
+  frames = c("country", "region", "city"),
+  name = "places")
+places</code></pre><pre class="out">NestedScale: places
+Frames (3, coarsest first):
+  - country (2)
+    - region (3)
+      - city (5)
+Leaves: 5
+Weights: people (default: people)</pre><div class="cnote">One row per leaf, one column per frame, coarsest first; numeric columns become weights.</div></section><section class="panel"><div class="ph">The example scale and its traps</div><pre><code class="r">s &lt;- scale_example()
+scale_leaftable(s)</code></pre><pre class="out">  sector class group item size count
+1      P    G1    G1   U1  100    10
+2      P    G1    G1   U2  200    90
+3      P    G2    GB   U3  300    30
+4      P    G2    GB   U4  400    70
+5      S    S1    GB   U5  500    50
+6      S    S1    GC   U6  600    50
+7   &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  OTH 1000     0</pre>
+<ul><li><code>G1</code> is a <code>class</code> <b>and</b> a <code>group</code>: every lookup names its frame.</li><li><code>GB</code> holds items of classes <code>G2</code> and <code>S1</code>: the frames cross-cut.</li><li><code>OTH</code> has no code above <code>item</code>: partial coverage.</li><li>Two weights, <code>size</code> (the default) and <code>count</code>.</li></ul></section><section class="panel"><div class="ph">Words</div><table class="kv"><tr><td><b>frame</b></td><td>one resolution: <code>sector</code>, <code>class</code>; <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_frames.html"><code>scale_frames()</code></a> lists them coarsest first</td></tr><tr><td><b>member</b></td><td>one code of a frame; <code>scale_members(s, "class")</code></td></tr><tr><td><b>leaf</b></td><td>one row of the leaftable, identified by the <b>leaf column</b>; every recast routes through the leaves</td></tr><tr><td><b>weight</b></td><td>a numeric leaf column sizing the leaf (area, hours, GVA); several may coexist, one is the default</td></tr><tr><td><b>attribute</b></td><td>a value per member at any frame (a calorific value); never a weight, never summed</td></tr><tr><td><b>alias</b></td><td>another spelling to <i>recognise</i>; a <b>label</b> is a name to <i>show</i></td></tr><tr><td><code>NA</code></td><td>a leaf without a code at a frame: allowed, not an error</td></tr></table>
+<p>A scale is a definition, not a container: data stays in ordinary tables and is matched by its codes.</p></section></div>
+<div class="flow">
+<section class="panel"><div class="ph">Read the structure</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_frames.html"><code class="fname">scale_frames</code></a><code class="fargs">(x, finest)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Frame names, coarsest first; <code>finest = TRUE</code> the leaf frame.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_members.html"><code class="fname">scale_members</code></a><code class="fargs">(x, frame)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Codes at a frame, in canonical order; default the leaves.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_rank.html"><code class="fname">scale_rank</code></a><code class="fargs">(x, frame)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Position of a frame: 1 is the coarsest.</div></div>
+<p>Also <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_weights.html"><code>scale_weights()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_leaftable.html"><code>scale_leaftable()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_leaf_column.html"><code>scale_leaf_column()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_leaf_frame.html"><code>scale_leaf_frame()</code></a> (the frame whose members are the leaves).</p>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_id.html"><code class="fname">scale_id</code></a><code class="fargs">(x)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc"><code>"example@c24a3e23"</code>: the name and a hash of leaf column, frames and memberships; weights, labels and attributes do not enter.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_tree.html"><code class="fname">scale_tree</code></a><code class="fargs">(x)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The parts, each <code>fixed</code> (in the identity), <code>derived</code> or <code>mutable</code>; <code>str(s)</code> prints it.</div></div>
+<p><code>summary(s)</code>: members, unassigned leaves, weight totals and how each pair of adjacent frames nests.</p></section>
+<section class="panel"><div class="ph">Relations between frames</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_nests.html"><code class="fname">scale_nests</code></a><code class="fargs">(x, parent, child)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Does every child code lie in one parent?</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_crosses.html"><code class="fname">scale_crosses</code></a><code class="fargs">(x, a, b)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Do the frames form a product (months × hours)?</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_is_uniform.html"><code class="fname">scale_is_uniform</code></a><code class="fargs">(x, frame, weight, tolerance)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Same leaf count, or weight total, in every member?</div></div>
+<pre><code class="r">scale_nests(s, "class", "group")</code></pre><pre class="out">[1] FALSE
+attr(,"offenders")
+[1] "GB"</pre><div class="cnote">A verdict with its evidence attached. Nesting is never required.</div>
+<pre><code class="r">scale_is_uniform(s, "class",
+                 weight = "size")</code></pre><pre class="out">[1] FALSE
+attr(,"sizes")
+  G1   G2   S1 
+ 300  700 1100 </pre></section>
+<section class="panel"><div class="ph">Navigate</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_navigate.html"><code class="fname">scale_children</code></a><code class="fargs">(x, frame, member, target)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Codes one frame down, or at <code>target</code>; <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_navigate.html"><code>scale_parents()</code></a> up.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_navigate.html"><code class="fname">scale_descendants</code></a><code class="fargs">(x, frame, member, target)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Every finer frame as <code>frame</code>, <code>member</code>; <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_navigate.html"><code>scale_ancestors()</code></a> coarser.</div></div>
+<pre><code class="r">scale_ancestors(s, "item", "U5")</code></pre><pre class="out">   frame member
+1 sector      S
+2  class     S1
+3  group     GB</pre>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_family.html"><code class="fname">scale_family</code></a><code class="fargs">(x, parent, child)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Parent-child pairs of adjacent frames.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_ancestry.html"><code class="fname">scale_ancestry</code></a><code class="fargs">(x)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Pairs over all frames, through the leaves: <code>U5</code> is under <code>GB</code>, which straddles both sectors, yet never under <code>P</code>.</div></div></section>
+<section class="panel"><div class="ph">Subsets and samples</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/filter_scale.html"><code class="fname">filter_scale</code></a><code class="fargs">(x, frame, member, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Keep the leaves under some members; <code>s["sector", "P"]</code> is the same.</div></div>
+<pre><code class="r">p &lt;- filter_scale(s, "sector", "P")
+scale_coverage(p)</code></pre><pre class="out">     size     count 
+0.3225806 0.6666667 </pre><div class="cnote">A subset is a sample: the kept share of each root weight; named <code>example[sector:P]</code>.</div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/prune_scale.html"><code class="fname">prune_scale</code></a><code class="fargs">(x, frame)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Collapse to a coarser leaf frame, weights summed.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_share.html"><code class="fname">scale_share</code></a><code class="fargs">(x, frame, weight, within)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Normalised weights, overall or <code>within</code> a parent frame.</div></div>
+<pre><code class="r">scale_share(s, "class",
+            within = "sector")</code></pre><pre class="out">  class sector size share
+1    G1      P  300   0.3
+2    G2      P  700   0.7
+3    S1      S 1100   1.0</pre>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_residuals.html"><code class="fname">scale_residuals</code></a><code class="fargs">(x, frame)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Members that aggregate up but never receive a split ("n.e.c."); declared with <code>residuals = list(item = ...)</code> when building.</div></div></section>
+<section class="panel"><div class="ph">Recast between frames</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast_scale.html"><code class="fname">recast_scale</code></a><code class="fargs">(data, x, source, target, rule, weight, values, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Data keyed at <code>source</code> to <code>target</code>, up or down, one rule per value column; other columns are identifiers, kept as groups.</div></div>
+<pre><code class="r">x &lt;- data.frame(
+  item = c("U1", "U2", "U3",
+           "U4", "U5", "U6"),
+  cap = c(1, 2, 3, 4, 5, 6),
+  eff = c(.3, .4, .5, .6, .7, .8))
+recast_scale(x, s, source = "item",
+  target = "class",
+  rule = c(cap = "sum",
+           eff = "weighted_mean"))</code></pre><pre class="out">  class cap       eff
+1    G1   3 0.3666667
+2    G2   7 0.5571429
+3    S1  11 0.7545455</pre><div class="cnote"><code>eff</code> is weighted by <code>size</code>, the default weight.</div>
+<pre><code class="r">y &lt;- data.frame(sector = c("P", "S"),
+                cap = c(10, 20))
+recast_scale(y, s, target = "class",
+  rule = "sum", weight = "size")</code></pre><pre class="out">  class cap
+1    G1   3
+2    G2   7
+3    S1  20</pre>
+<pre><code class="r">recast_scale(x[1:3, 1:2], s,
+  target = "sector", rule = "sum")</code></pre><pre class="out">  sector cap
+1      P  NA
+2      S  NA</pre><div class="cnote"><code>U4</code>-<code>U6</code> absent: both sectors <code>NA</code>, with a warning.</div>
+<table class="kv"><tr><td><b>rule</b></td><td><b>up</b></td><td><b>down</b></td></tr><tr><td><code>sum</code></td><td>sum</td><td>split by weight</td></tr><tr><td><code>weighted_mean</code></td><td>weighted mean</td><td>copy</td></tr><tr><td><code>mean</code></td><td>mean over leaves</td><td>copy</td></tr><tr><td><code>copy</code></td><td>the common value</td><td>copy</td></tr><tr><td><code>sd</code></td><td>sd over leaves</td><td>--</td></tr><tr><td><code>share</code>, <code>logshare</code></td><td>value / parent total, kept at <code>source</code></td><td>--</td></tr></table>
+<p><code>SCALE_RULES</code> lists them. <code>copy</code> errors when values differ; share rules do not mix with others.</p></section>
+<section class="panel"><div class="ph">Recast arguments</div><table class="kv"><tr><td><code>values</code></td><td>default every numeric non-key column -- a <code>year</code> too</td></tr><tr><td><code>weight</code></td><td>per column; else registered, else default; no weights: an equal split, warned</td></tr><tr><td><code>na_action</code></td><td>leaves without a code: <code>"drop"</code> (warned), <code>"error"</code>, <code>"keep"</code> (an <code>NA</code> row)</td></tr><tr><td><code>missing_sources</code></td><td><code>"na"</code>: a target with absent sources is <code>NA</code>; <code>"ignore"</code> sums what is there</td></tr><tr><td><code>parent</code></td><td>the frame shares are taken within</td></tr><tr><td><code>diagnostics</code></td><td><code>"auto"</code>: data checks on eager inputs only</td></tr><tr><td><code>batch</code>, <code>batch_by</code></td><td>chunks of an identifier, same numbers</td></tr><tr><td><code>collect</code></td><td>lazy input: <code>TRUE</code> materialises</td></tr></table>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast.html"><code class="fname">recast</code></a><code class="fargs">(x, scale, ...)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The pipeline verb, dispatching on the scale: a <code>NestedScale</code>, a product, a <code>Calendar</code>, a <code>GeoScale</code>.</div></div></section>
+<section class="panel"><div class="ph">Rule registry</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_rule.html"><code class="fname">register_scale_rule</code></a><code class="fargs">(param, rule, weight, scope)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The rule of a named value column, so <code>rule =</code> can go; <code>scope = "calendar"</code> for one dimension.</div></div>
+<pre><code class="r">register_scale_rule("cap", "sum")
+register_scale_rule("eff",
+  "weighted_mean", weight = "count")
+recast(x, s, target = "sector")</code></pre><pre class="out">  sector cap  eff
+1      P  10 0.48
+2      S  11 0.75</pre>
+<p><a href="https://optimal2050.github.io/nestedscales/r/reference/get_scale_rule.html"><code>get_scale_rule()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/list_scale_rules.html"><code>list_scale_rules()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/clear_scale_rules.html"><code>clear_scale_rules()</code></a>. A column with no rule is an error, never a guess.</p></section>
+<section class="panel"><div class="ph">Reconcile (experimental)</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/reconcile_scale.html"><code class="fname">reconcile_scale</code></a><code class="fargs">(data, x, source, target, totals, balance, …)</code><div class="fdesc">Aggregate, compare with independent totals: a gap table, or the data balanced <code>"proportional"</code> or onto a declared <code>"residual"</code>.</div></div></section>
+<section class="panel"><div class="ph">Through the leaves, and across scales</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_map.html"><code class="fname">scale_map</code></a><code class="fargs">(x, source, target, weight, by, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The crosswalk of two frames: leaves and weight of each overlap.</div></div>
+<pre><code class="r">scale_map(s, "class", "group")</code></pre><pre class="out">  class group n_from n_overlap   w w_from
+1    G1    G1      2         2 300    300
+2    G2    GB      2         2 700    700
+3    S1    GB      2         1 500   1100
+4    S1    GC      2         1 600   1100</pre><div class="cnote"><code>sum</code> splits a source by <code>w / w_from</code>; <code>weighted_mean</code> weighs by <code>w</code>.</div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code class="fname">recast_to_leaves</code></a><code class="fargs">(data, x, source, rule, weight, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Down to one row per leaf, with a <code>weight</code> column.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code class="fname">recast_from_leaves</code></a><code class="fargs">(data, x, target, rule, na_rm, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Leaf-keyed data up to a frame, of any scale sharing the leaf codes.</div></div>
+<pre><code class="r">o &lt;- scale_from_leaftable(data.frame(
+  big = rep(c("X", "Y", "Z"), c(2, 4, 1)),
+  item = scale_members(s)),
+  c("big", "item"), name = "other")
+lv &lt;- recast_to_leaves(x[1:2], s,
+                       rule = "sum")
+recast_from_leaves(lv, o, "big",
+                   rule = "sum")</code></pre><pre class="out">  big cap
+1   X   3
+2   Y  18
+3   Z  NA</pre><div class="cnote"><code>Z</code> holds only <code>OTH</code>, absent from the data: <code>NA</code>.</div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_map_between.html"><code class="fname">scale_map_between</code></a><code class="fargs">(source, target, weight)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The crosswalk of two named scales, by shared leaf codes. <code>recast_scale(target = o)</code> recasts onto the leaves of <code>o</code>.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast_crosswalk.html"><code class="fname">recast_crosswalk</code></a><code class="fargs">(data, map, source, target, rule, by, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">The engine on a crosswalk built elsewhere: <code>n_from</code>, <code>n_overlap</code>, optional <code>w</code>, <code>w_from</code>.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_map.html"><code class="fname">register_scale_map</code></a><code class="fargs">(x, source, target, map)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">An audited crosswalk in place of the derived one; also <a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_map.html"><code>register_scale_map_between()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_map.html"><code>get_scale_map()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_map.html"><code>list_scale_maps()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/clear_scale_maps.html"><code>clear_scale_maps()</code></a>.</div></div></section>
+<section class="panel"><div class="ph">Attach to data</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/join_scale.html"><code class="fname">join_scale</code></a><code class="fargs">(data, x, key, frame, attach, meta, labels, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Add the codes of coarser frames (<code>"&lt;name&gt;.&lt;frame&gt;"</code>), <code>share</code> and <code>weight</code> (<code>meta</code>), display names (<code>labels</code>).</div></div>
+<pre><code class="r">k &lt;- data.frame(class = c("G1", "S1"),
+                v = 1:2)
+join_scale(k, s, attach = TRUE)</code></pre><pre class="out">  class v example.sector example
+1    G1 1              P      G1
+2    S1 2              S      S1</pre>
+<pre><code class="r">join_scale(k, s, meta = TRUE)[1:4]</code></pre><pre class="out">  class v example.weight example.share
+1    G1 1            300     0.1428571
+2    S1 2           1100     0.5238095</pre><div class="cnote">Codes come as factors; an existing column is never overwritten.</div></section>
+<section class="panel"><div class="ph">Labels</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/attach_labels_scale.html"><code class="fname">attach_labels_scale</code></a><code class="fargs">(x, labels, variant, default, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Display names by <code>frame</code>, <code>member</code>, <code>variant</code>; <code>member = NA</code> names the frame. <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_labels.html"><code>scale_labels()</code></a> reads them.</div></div>
+<pre><code class="r">sl &lt;- attach_labels_scale(s,
+  data.frame(frame = "sector",
+    member = c("P", "S"),
+    label = c("Primary", "Second")))
+scale_label(sl, c("S", "P", "T"),
+            frame = "sector")</code></pre><pre class="out">[1] "Second"  "Primary" "T"      </pre><div class="cnote">A code without a label comes back as itself.</div></section>
+<section class="panel"><div class="ph">Aliases and matching</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/attach_aliases_scale.html"><code class="fname">attach_aliases_scale</code></a><code class="fargs">(x, aliases, source)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Other spellings by <code>frame</code>, <code>member</code>, <code>alias</code>; <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_aliases.html"><code>scale_aliases()</code></a> reads them.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_match.html"><code class="fname">scale_match</code></a><code class="fargs">(x, labels, frame, source)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Member name, then alias, both exact and case-insensitive; no fuzzy stage.</div></div>
+<pre><code class="r">scale_match(s,
+  c("P", "G1", "u1", "nope"))[1:4]</code></pre><pre class="out">  label  frame member    method
+1     P sector      P     exact
+2    G1   &lt;NA&gt;   &lt;NA&gt; ambiguous
+3    u1   item     U1     exact
+4  nope   &lt;NA&gt;   &lt;NA&gt;      none</pre><div class="cnote"><code>ambiguous</code> lists its candidates; <code>frame =</code> settles it.</div></section>
+<section class="panel"><div class="ph">Attributes and conversion</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/attach_attributes_scale.html"><code class="fname">attach_attributes_scale</code></a><code class="fargs">(x, attributes, source, kind)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Rows of <code>frame</code>, <code>member</code>, <code>attribute</code>, <code>value</code>, <code>unit_of_measure</code>; <code>kind</code> <code>"property"</code> (invertible) or <code>"factor"</code> (one-way).</div></div>
+<pre><code class="r">sa &lt;- attach_attributes_scale(s,
+  data.frame(frame = c("sector", "item"),
+    member = c("P", "U5"),
+    attribute = "pack", value = c(20, 30),
+    unit_of_measure = "pieces/box"),
+  source = "ex", kind = "property")
+boxes &lt;- data.frame(item = c("U1", "U5"),
+                    n = c(10, 5))
+convert_scale(boxes, sa, "pack",
+  from_unit = "box", to_unit = "pieces")</code></pre><pre class="out">  item   n pack pack.origin_frame
+1   U1 200   20            sector
+2   U5 150   30              item</pre><div class="cnote"><code>U1</code> takes its sector's value, <code>U5</code> its own. Units match as strings, no prefixes; <code>"pieces"</code> to <code>"box"</code> divides.</div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_attributes.html"><code class="fname">scale_attributes</code></a><code class="fargs">(x, attribute, frame, source, inherit)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">With <code>frame =</code>: one value per member, its own or the nearest ancestor's, with the origin. Two sources for one member is an error: <code>source =</code> chooses.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/convert_scale.html"><code class="fname">convert_scale</code></a><code class="fargs">(data, x, attribute, from_unit, to_unit, na_action, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">A member without a value is an error unless <code>na_action = "keep"</code>.</div></div></section>
+<section class="panel"><div class="ph">The data link (experimental)</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/bind_scale.html"><code class="fname">bind_scale</code></a><code class="fargs">(data, x, cols)</code><div class="fdesc">Record on the code columns which scale and frame they are on (<a href="https://optimal2050.github.io/nestedscales/r/reference/bind_scale.html"><code>scale_link()</code></a>; <a href="https://optimal2050.github.io/nestedscales/r/reference/bind_scale.html"><code>unbind_scale()</code></a> drops it). The verbs then read the source frame from it and refuse another scale:</div></div>
+<pre><code class="r">bd &lt;- bind_scale(k, s)
+tryCatch(recast_scale(bd,
+    s["sector", "P"],
+    target = "sector", rule = "sum"),
+  error = conditionMessage)</code></pre><pre class="out">[1] "the `class` column is bound to 'example' [c24a3e23], not to 'example[sector:P]' [3eae2255]"</pre>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/as_scale_member.html"><code class="fname">as_scale_member</code></a><code class="fargs">(x, scale, frame)</code><div class="fdesc">Codes bound to one frame; <a href="https://optimal2050.github.io/nestedscales/r/reference/as_scale_member.html"><code>is_scale_member()</code></a> tests. Lost on conversion to factor or plain character.</div></div></section>
+<section class="panel"><div class="ph">Products of scales (experimental)</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_product.html"><code class="fname">scale_product</code></a><code class="fargs">(..., name, keys)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Named scales as the axes of one index; the product of leaves is never built.</div></div>
+<pre><code class="r">p &lt;- scale_product(a = s,
+                   b = scale_example2())
+pd &lt;- merge(
+  data.frame(item = x$item),
+  data.frame(period = paste0("p", 1:4)))
+pd$cap &lt;- 1
+recast_product(pd, p, rules = "sum",
+  target = list(a = "sector",
+                b = "era"))</code></pre><pre class="out">  era sector cap
+1  E1      P   8
+2  E2      P   8
+3  E1      S   4
+4  E2      S   4</pre>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast_product.html"><code class="fname">recast_product</code></a><code class="fargs">(data, x, target, rules, weights, …)</code><div class="fdesc">One pass per named axis, the others pass through; per-axis rules as <code>list(cap = c(a = "sum", b = "mean"))</code>.</div></div>
+<p><a href="https://optimal2050.github.io/nestedscales/r/reference/filter_product.html"><code>filter_product()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/join_product.html"><code>join_product()</code></a>; accessors <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_axes.html"><code>scale_axes()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/product_keys.html"><code>product_keys()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/product_frames.html"><code>product_frames()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/product_size.html"><code>product_size()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/product_weights.html"><code>product_weights()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/product_coverage.html"><code>product_coverage()</code></a>; <a href="https://optimal2050.github.io/nestedscales/r/reference/product_leaves.html"><code>product_leaves()</code></a> builds the grid, up to a <code>limit</code>. <a href="https://optimal2050.github.io/nestedscales/r/reference/as_scale_array.html"><code>as_scale_array()</code></a> makes a dense array over the axes, <a href="https://optimal2050.github.io/nestedscales/r/reference/as_scale_array.html"><code>as_scale_table()</code></a> a long table again.</p></section>
+<section class="panel"><div class="ph">Python</div><pre><code class="r">import pyarrow as pa
+import nestedscales as ns
+s = ns.scale_example()
+d = pa.table({"item": ["U1", "U2"],
+              "capacity": [1.0, 2]})
+ns.recast_scale(d, s, source="item",
+  target="sector", rule="sum")
+ns.scale_id(s)  # "example@c24a3e23"</code></pre>
+<ul><li>Same names and argument order; <code>py</code> marks a twin.</li><li>Tables: <code>pyarrow</code>, pandas, polars, a dict, returned in kind; lazy: <code>pyarrow.dataset.Dataset</code>, polars <code>LazyFrame</code>.</li><li><code>summary()</code> is <code>scale_summary()</code>, a named vector a <code>dict</code>, a verdict a <code>Verdict</code>.</li><li>Same files and stores. R only: data link, product verbs, reconcile, distances, clusters.</li></ul></section>
+<section class="panel"><div class="ph">Clusters as a new frame</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/cluster_scale.html"><code class="fname">cluster_scale</code></a><code class="fargs">(data, x, k, frame, method, distance, labels, …)</code><div class="fdesc"><code>"pam"</code>, <code>"hclust"</code>, <code>"kmeans"</code> on member profiles; a new frame right above <code>frame</code>.</div></div>
+<pre><code class="r">prof &lt;- data.frame(
+  item = rep(scale_members(s), each = 4),
+  t = rep(paste0("t", 1:4), 7),
+  v = 1:28)
+cl &lt;- cluster_scale(prof, s, k = 3,
+                    labels = "medoid")
+scale_members(cl, "cluster")</code></pre><pre class="out">[1] "U2"  "U4"  "OTH"</pre><div class="cnote">Named by representative; assignment in <code>attr(cl, "clustering")</code>.</div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/cluster_contiguous.html"><code class="fname">cluster_contiguous</code></a><code class="fargs">(data, x, k, adjacency, circular, …)</code><div class="fdesc">Merge only neighbours: blocks in member order, or an adjacency graph.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/cluster_sweep.html"><code class="fname">cluster_sweep</code></a><code class="fargs">(data, x, ks, FUN, …)</code><div class="fdesc">Within-cluster distance, silhouette and smallest cluster per <code>k</code>.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/cluster_medoids.html"><code class="fname">cluster_medoids</code></a><code class="fargs">(x, frame)</code><div class="fdesc">The representative of each cluster: a real member.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_distance.html"><code class="fname">scale_distance</code></a><code class="fargs">(data, x, frame, method, scale_members, …)</code><div class="fdesc"><code>SCALE_DISTANCES</code>: level (<code>euclidean</code>, <code>manhattan</code>, <code>maximum</code>), shape (<code>correlation</code>, <code>spearman</code>, <code>cosine</code>); <a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_distance.html"><code>register_scale_distance()</code></a>.</div></div></section>
+<section class="panel"><div class="ph">Definition files and stores</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/write_scale.html"><code class="fname">write_scale</code></a><code class="fargs">(x, path, format, tables, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">JSON (or YAML), tables inline or in a bundle as Arrow or CSV.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/write_scale.html"><code class="fname">read_scale</code></a><code class="fargs">(path, package, class)</code><div class="pyline"><span class="py">py</span><code>ns.read_scale(path, package, cls)</code></div><div class="fdesc">A file, a bundle or a catalogue id.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/scale_catalog.html"><code class="fname">scale_catalog</code></a><code class="fargs">()</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Definitions shipped by installed packages, registered with <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_catalog.html"><code>register_scale_dir()</code></a>.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/write_scale_dataset.html"><code class="fname">write_scale_dataset</code></a><code class="fargs">(data, x, path, partitioning, …)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Data as a partitioned Arrow dataset, with its scales.</div></div>
+<div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/open_scale_dataset.html"><code class="fname">open_scale_dataset</code></a><code class="fargs">(path)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/">py</a><div class="fdesc">Both back: <code>$data</code> (lazy) and <code>$scale</code>; <a href="https://optimal2050.github.io/nestedscales/r/reference/scale_dataset_info.html"><code>scale_dataset_info()</code></a> describes a store.</div></div></section>
+<section class="panel"><div class="ph">Backends</div><table class="kv"><tr><td><code>data.frame</code>, tibble, <code>data.table</code></td><td>eager; the result in the same class</td></tr><tr><td>dtplyr; arrow Table, Dataset, query</td><td>lazy: a query unless <code>collect = TRUE</code>, observed targets only</td></tr></table>
+<p>For dimension packages: <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_of()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_is_lazy()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_schema()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_lazy()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_pull()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_restore()</code></a>, <a href="https://optimal2050.github.io/nestedscales/r/reference/backend.html"><code>backend_bind_rows()</code></a>.</p></section>
+<section class="panel"><div class="ph">Pitfalls</div><ul><li>A numeric <code>year</code> is a value column unless <code>values =</code> names the real ones: it gets summed.</li><li><code>missing_sources = "ignore"</code> turns incomplete data into a plausible number.</li><li>Numeric leaftable columns become weights: per-member values go in <code>attributes =</code>.</li><li><a href="https://optimal2050.github.io/nestedscales/r/reference/prune_scale.html"><code>prune_scale()</code></a> to a frame needs the frames above it to nest.</li></ul></section>
+</div></div></div>
