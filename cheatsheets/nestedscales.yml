@@ -436,7 +436,7 @@ panels:
   - title: Pitfalls
     items:
       - bullets:
-          - 'A numeric `year` is a value column unless `values =` names the real ones: it gets summed.'
+          - '`recast` converts every numeric column, numeric identifiers such as `year` included: name the value columns in `values =`.'
           - 'A code may repeat across frames (`G1`): name the frame, never rely on the code alone.'
           - '`missing_sources = "ignore"` turns incomplete data into a plausible number.'
           - 'Leaves without a code at the target are dropped with a warning: `na_action = "keep"` conserves the total.'
