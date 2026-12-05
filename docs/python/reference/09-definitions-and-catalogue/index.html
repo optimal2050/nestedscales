@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://optimal2050.github.io/nestedscales/python/reference/10-building-a-dimension-package/">
+        <link rel="canonical" href="https://optimal2050.github.io/nestedscales/python/reference/09-definitions-and-catalogue/">
       
       
-        <link rel="prev" href="../09-arrays-and-storage/">
+        <link rel="prev" href="../08-products-of-scales-experimental/">
       
       
-        <link rel="next" href="../11-python-only/">
+        <link rel="next" href="../10-arrays-and-storage-experimental/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Building a dimension package - nestedscales for Python</title>
+        <title>Definitions and catalogue - nestedscales for Python</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#building-a-dimension-package" class="md-skip">
+        <a href="#definitions-and-catalogue" class="md-skip">
           Skip to content
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Building a dimension package
+              Definitions and catalogue
             
           </span>
         </div>
@@ -481,7 +481,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-conversion/" class="md-nav__link">
+      <a href="../05-the-data-link-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The data link (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-conversion/" class="md-nav__link">
         
   
   
@@ -509,7 +537,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-crosswalks/" class="md-nav__link">
+      <a href="../07-crosswalks/" class="md-nav__link">
         
   
   
@@ -537,70 +565,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-products-of-scales/" class="md-nav__link">
+      <a href="../08-products-of-scales-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Products of scales
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../08-definitions-and-catalogue/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Definitions and catalogue
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../09-arrays-and-storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Arrays and storage
+    Products of scales (experimental)
   
 
     
@@ -637,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-    Building a dimension package
+    Definitions and catalogue
   
 
     
@@ -655,7 +627,7 @@
   <span class="md-ellipsis">
     
   
-    Building a dimension package
+    Definitions and catalogue
   
 
     
@@ -681,10 +653,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_alias_property" class="md-nav__link">
+  <a href="#nestedscales.write_scale" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_alias_property
+        write_scale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="write_scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.write_scale--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.read_scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_scale
       
     </span>
   </a>
@@ -692,10 +692,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_vocab" class="md-nav__link">
+  <a href="#nestedscales.scale_catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_vocab
+        scale_catalog
       
     </span>
   </a>
@@ -703,10 +703,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_payload_slice" class="md-nav__link">
+  <a href="#nestedscales.register_scale_dir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_payload_slice
+        register_scale_dir
       
     </span>
   </a>
@@ -714,10 +714,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_write_payload" class="md-nav__link">
+  <a href="#nestedscales.list_scale_dirs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_write_payload
+        list_scale_dirs
       
     </span>
   </a>
@@ -725,131 +725,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_read_payload" class="md-nav__link">
+  <a href="#nestedscales.clear_scale_dirs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_read_payload
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.register_scale_class" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        register_scale_class
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.list_scale_classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list_scale_classes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.scale_atom_pairs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        scale_atom_pairs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_bind_rows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_bind_rows
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_distinct" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_distinct
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_is_lazy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_is_lazy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_of" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_of
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_pull" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_pull
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_restore" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_restore
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_scan" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_scan
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_schema
+        clear_scale_dirs
       
     </span>
   </a>
@@ -872,7 +751,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../11-python-only/" class="md-nav__link">
+      <a href="../10-arrays-and-storage-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrays and storage (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-building-a-dimension-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building a dimension package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-python-only/" class="md-nav__link">
         
   
   
@@ -893,9 +828,64 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-for-packages-built-on-the-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For packages built on the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../r/articles/cheatsheet-nestedscales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -954,6 +944,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -981,10 +998,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_alias_property" class="md-nav__link">
+  <a href="#nestedscales.write_scale" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_alias_property
+        write_scale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="write_scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.write_scale--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.read_scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_scale
       
     </span>
   </a>
@@ -992,10 +1037,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_vocab" class="md-nav__link">
+  <a href="#nestedscales.scale_catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_vocab
+        scale_catalog
       
     </span>
   </a>
@@ -1003,10 +1048,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_payload_slice" class="md-nav__link">
+  <a href="#nestedscales.register_scale_dir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_payload_slice
+        register_scale_dir
       
     </span>
   </a>
@@ -1014,10 +1059,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_write_payload" class="md-nav__link">
+  <a href="#nestedscales.list_scale_dirs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_write_payload
+        list_scale_dirs
       
     </span>
   </a>
@@ -1025,131 +1070,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_read_payload" class="md-nav__link">
+  <a href="#nestedscales.clear_scale_dirs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_read_payload
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.register_scale_class" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        register_scale_class
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.list_scale_classes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list_scale_classes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.scale_atom_pairs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        scale_atom_pairs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_bind_rows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_bind_rows
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_distinct" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_distinct
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_is_lazy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_is_lazy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_of" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_of
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_pull" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_pull
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_restore" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_restore
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_scan" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_scan
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#nestedscales.backend_schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backend_schema
+        clear_scale_dirs
       
     </span>
   </a>
@@ -1176,183 +1100,54 @@
   
 
 
-<h1 id="building-a-dimension-package">Building a dimension package</h1>
-<p>Hooks and helpers for packages that subclass NestedScale.</p>
+<h1 id="definitions-and-catalogue">Definitions and catalogue</h1>
+<p>Language-neutral definition files and the registry of the ones installed packages ship.</p>
 
 
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.scale_alias_property" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_alias_property</span>
+<h2 id="nestedscales.write_scale" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">write_scale</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_alias_property</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">property</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>A read-only property exposing an inherited field under another name.</p>
-<p>How a <code>Calendar</code> keeps <code>timeframes</code> and a <code>Geoscale</code> keeps <code>geoframes</code>
-over the inherited <code>frames</code>.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.scale_vocab" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_vocab</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_vocab</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>The words engine messages use for this scale's dimension.</p>
-<p>Subclasses register their own implementation with
-<code>scale_vocab.register(Subclass)</code>.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.scale_payload_slice" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_payload_slice</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_payload_slice</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NestedScale</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Subset a subclass's per-atom payload to the kept leaftable rows <code>i</code>.</p>
-<p>The <code>NestedScale</code> default has no payload and returns <code>x</code> unchanged.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.scale_write_payload" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_write_payload</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_write_payload</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span> <span class="nb">dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="p">:</span> <span class="nb">dict</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Write a subclass's payload next to the header; returns the header.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.scale_read_payload" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_read_payload</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_read_payload</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span> <span class="nb">dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="p">:</span> <span class="n">Mapping</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NestedScale</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Rebuild a subclass from the core scale and its payload files.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.register_scale_class" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">register_scale_class</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">register_scale_class</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Register a NestedScale subclass under its <code>pkg::Name</code> so <code>read_scale()</code>
-can give it back.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.list_scale_classes" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">list_scale_classes</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">list_scale_classes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.scale_atom_pairs" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_atom_pairs</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_atom_pairs</span><span class="p">(</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_scale</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
-    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">weight</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"json"</span><span class="p">,</span>
+    <span class="n">tables</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Atom-level correspondence between two frames: columns <code>source</code>, <code>target</code>, <code>w</code>.</p>
-<p>The seam a dimension package overrides (<code>scale_atom_pairs.register</code>) when
-its atom layer is generated; extra identifier columns must be named in the
-caller's <code>by</code>.</p>
+        <p>Write a scale as a definition: one file (<code>.json</code>/<code>.yaml</code>) with inline
+tables, or a bundle directory with <code>scale.json</code> and table files.</p>
+<p>Schema version 2 is written. The label table is written when the scale
+has labels. A scale held in <code>meta</code> is written as a reference, its name
+and <code>scale_id()</code>.</p>
+<p><code>meta</code> may hold strings, numbers (numpy scalars included), booleans,
+None, lists, dicts and tables. As in R, a list of one scalar is written
+as that scalar and so reads back as a scalar, not as a one-element
+list; NaN is written as null; an infinite number, or a value of another
+type, is an error raised before any file is written.</p>
+<h4 id="nestedscales.write_scale--examples">Examples</h4>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>import os, tempfile
+import nestedscales as ns
+s = ns.scale_example()
+with tempfile.TemporaryDirectory() as d:
+...     path = ns.write_scale(s, os.path.join(d, "example.json"))
+...     back = ns.read_scale(path)
+ns.scale_id(back) == ns.scale_id(s)
+True</p>
+</blockquote>
+</blockquote>
+</blockquote>
 
 
     </div>
@@ -1362,17 +1157,26 @@ caller's <code>by</code>.</p>
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.backend_bind_rows" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_bind_rows</span>
+<h2 id="nestedscales.read_scale" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_scale</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_bind_rows</span><span class="p">(</span><span class="n">parts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Table</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_scale</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">,</span>
+    <span class="n">package</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="bp">cls</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"stored"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NestedScale</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Row-bind tables, unifying their schemas. R: <code>.ms_bind_rows()</code>.</p>
+        <p>Read a definition file, a bundle directory or a catalogue id.</p>
+<p>Schema versions 1 and 2 are read. The scale comes back as the class it
+was written from when that class is registered; <code>cls="core"</code> gives the
+plain <code>NestedScale</code> (R spells the argument <code>class</code>, a reserved word in
+Python). A definition written by either binding is read, with a JSON or
+a YAML header.</p>
 
 
     </div>
@@ -1382,20 +1186,21 @@ caller's <code>by</code>.</p>
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.backend_distinct" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_distinct</span>
+<h2 id="nestedscales.scale_catalog" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">scale_catalog</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_distinct</span><span class="p">(</span>
-    <span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_catalog</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Distinct combinations of <code>columns</code> in first-appearance order.</p>
-<p>Python only: R gets this from <code>dplyr::distinct()</code>.</p>
+        <p>Every definition the registered directories hold (headers only).</p>
+<p>A table with one row per definition: <code>id</code> (what <code>read_scale()</code> takes),
+<code>name</code>, <code>kind</code> (the class, without its package), <code>leaf</code> (the name of
+the leaf column), <code>frames</code> (joined by <code>/</code>), <code>n_leaves</code>, <code>package</code> and
+<code>path</code>, sorted by <code>id</code>.</p>
 
 
     </div>
@@ -1405,18 +1210,24 @@ caller's <code>by</code>.</p>
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.backend_is_lazy" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_is_lazy</span>
+<h2 id="nestedscales.register_scale_dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register_scale_dir</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_is_lazy</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">register_scale_dir</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">package</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Is this a lazy backend (pyarrow Dataset, polars LazyFrame)?</p>
-<p>R: <code>.ms_is_lazy()</code>.</p>
+        <p>Register a directory of definition files or bundles, so that
+<code>scale_catalog()</code> lists them and <code>read_scale()</code> opens one by its id.</p>
+<p><code>package</code> names the package that ships the directory and is the registry
+key; without it the key is the resolved path, and the directory is
+listed with a null <code>package</code>. Registering a key again replaces it.
+Returns the key.</p>
 
 
     </div>
@@ -1426,18 +1237,19 @@ caller's <code>by</code>.</p>
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.backend_of" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_of</span>
+<h2 id="nestedscales.list_scale_dirs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_scale_dirs</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_of</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">arg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'data'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Backend</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">list_scale_dirs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Classify a data argument; error when it is not a supported table.</p>
-<p>R: <code>.ms_backend()</code> / <code>.ms_require_backend()</code>.</p>
+        <p>The registered directories: a table with the columns <code>package</code> (null
+for a directory registered without one) and <code>path</code>, sorted by registry
+key.</p>
 
 
     </div>
@@ -1447,94 +1259,18 @@ caller's <code>by</code>.</p>
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.backend_pull" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_pull</span>
+<h2 id="nestedscales.clear_scale_dirs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear_scale_dirs</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_pull</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">clear_scale_dirs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Any supported table, collected into a <code>pyarrow.Table</code>.</p>
-<p>R: <code>.ms_pull()</code>.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.backend_restore" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_restore</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_restore</span><span class="p">(</span>
-    <span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">,</span>
-    <span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span><span class="p">,</span>
-    <span class="n">collect</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>A result in the caller's type: pandas, polars, a LazyFrame (unless
-<code>collect</code>), or a <code>pyarrow.Table</code>.</p>
-<p>R: <code>.ms_restore()</code>.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.backend_scan" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_scan</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_scan</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="nb">filter</span><span class="p">:</span> <span class="n">Expression</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Materialise the needed columns (and rows) of a data argument, pushing
-the projection and filter into the scan of a lazy input.</p>
-<p>R: <code>.ms_lazy()</code> followed by <code>.ms_pull()</code>.</p>
-
-
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="nestedscales.backend_schema" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">backend_schema</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">backend_schema</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Schema</span>
-</code></pre></div>
-
-    <div class="doc doc-contents first">
-
-        <p>Column names and types, without scanning a lazy input.</p>
-<p>R: <code>.ms_schema()</code>.</p>
+        <p>Forget every registered directory, the binding's own included; the
+files are left as they are.</p>
 
 
     </div>

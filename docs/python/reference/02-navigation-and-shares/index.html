@@ -465,6 +465,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="scale_children">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.scale_children--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -649,7 +666,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-conversion/" class="md-nav__link">
+      <a href="../05-the-data-link-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The data link (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-conversion/" class="md-nav__link">
         
   
   
@@ -677,7 +722,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-crosswalks/" class="md-nav__link">
+      <a href="../07-crosswalks/" class="md-nav__link">
         
   
   
@@ -705,14 +750,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-products-of-scales/" class="md-nav__link">
+      <a href="../08-products-of-scales-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Products of scales
+    Products of scales (experimental)
   
 
     
@@ -733,7 +778,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../08-definitions-and-catalogue/" class="md-nav__link">
+      <a href="../09-definitions-and-catalogue/" class="md-nav__link">
         
   
   
@@ -761,14 +806,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../09-arrays-and-storage/" class="md-nav__link">
+      <a href="../10-arrays-and-storage-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Arrays and storage
+    Arrays and storage (experimental)
   
 
     
@@ -789,7 +834,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-building-a-dimension-package/" class="md-nav__link">
+      <a href="../11-building-a-dimension-package/" class="md-nav__link">
         
   
   
@@ -817,7 +862,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../11-python-only/" class="md-nav__link">
+      <a href="../12-python-only/" class="md-nav__link">
         
   
   
@@ -838,9 +883,64 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-for-packages-built-on-the-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For packages built on the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../r/articles/cheatsheet-nestedscales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -899,6 +999,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -933,6 +1060,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="scale_children">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.scale_children--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1067,7 +1211,7 @@
 
 
 <h1 id="navigation-and-shares">Navigation and shares</h1>
-<p>Move between frames and report what a unit holds.</p>
+<p>Move between frames and report what a member holds.</p>
 
 
 <div class="doc doc-object doc-function">
@@ -1081,14 +1225,33 @@
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_children</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
     <span class="n">frame</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Codes one frame down (or at <code>target</code>) sharing an atom with <code>unit</code>.</p>
+        <p>Codes one frame down (or at <code>target</code>) sharing a leaf with <code>member</code>.</p>
+<p><code>member</code> is one code or several; a number is read as its code (<code>1</code> as
+<code>"1"</code>), here and in the other navigation functions.</p>
+<h4 id="nestedscales.scale_children--examples">Examples</h4>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>import nestedscales as ns
+s = ns.scale_example()
+ns.scale_children(s, "sector", "P")
+['G1', 'G2']
+ns.scale_children(s, "sector", "P", target="item")
+['U1', 'U2', 'U3', 'U4']
+ns.scale_parents(s, "item", "U5", target="sector")
+['S']
+bool(ns.scale_nests(s, "class", "group"))
+False</p>
+</blockquote>
+</blockquote>
+</blockquote>
 
 
     </div>
@@ -1106,14 +1269,14 @@
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_parents</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
     <span class="n">frame</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Codes one frame up (or at <code>target</code>) sharing an atom with <code>unit</code>.</p>
+        <p>Codes one frame up (or at <code>target</code>) sharing a leaf with <code>member</code>.</p>
 
 
     </div>
@@ -1131,14 +1294,14 @@
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_descendants</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
     <span class="n">frame</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Related codes at every finer frame (or <code>target</code>): columns <code>frame</code>, <code>unit</code>.</p>
+        <p>Related codes at every finer frame (or <code>target</code>): columns <code>frame</code>, <code>member</code>.</p>
 
 
     </div>
@@ -1156,14 +1319,14 @@
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_ancestors</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
     <span class="n">frame</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Related codes at every coarser frame (or <code>target</code>): columns <code>frame</code>, <code>unit</code>.</p>
+        <p>Related codes at every coarser frame (or <code>target</code>): columns <code>frame</code>, <code>member</code>.</p>
 
 
     </div>
@@ -1189,7 +1352,7 @@
 
         <p>Immediate parent-child table between two frames.</p>
 <p>Defaults to every adjacent pair. Columns <code>parent_frame</code>, <code>parent</code>,
-<code>child_frame</code>, <code>child</code>; atoms unassigned at either frame are omitted.</p>
+<code>child_frame</code>, <code>child</code>; leaves unassigned at either frame are omitted.</p>
 
 
     </div>
@@ -1209,8 +1372,8 @@
 
     <div class="doc doc-contents first">
 
-        <p>Every (coarser, finer) code pair sharing at least one atom, all frame pairs.</p>
-<p>Atom-mediated, not a transitive closure of <code>scale_family()</code>: closing a
+        <p>Every (coarser, finer) code pair sharing at least one leaf, all frame pairs.</p>
+<p>Leaf-mediated, not a transitive closure of <code>scale_family()</code>: closing a
 cross-cutting hierarchy manufactures false relationships.</p>
 
 
@@ -1255,9 +1418,9 @@ child codes with more than one parent.</p>
 
     <div class="doc doc-contents first">
 
-        <p>Does every unit of <code>a</code> combine with the same set of units of <code>b</code>?</p>
+        <p>Does every member of <code>a</code> combine with the same set of members of <code>b</code>?</p>
 <p>True for overlaying frames such as MONTH x HOUR. When not, <code>offenders</code>
-names the units of <code>a</code> whose set differs from the first one's.</p>
+names the members of <code>a</code> whose set differs from the first one's.</p>
 
 
     </div>
@@ -1282,9 +1445,9 @@ names the units of <code>a</code> whose set differs from the first one's.</p>
 
     <div class="doc doc-contents first">
 
-        <p>Do all units of <code>frame</code> hold the same number of atoms (or weight total)?</p>
-<p>Atoms with no code at <code>frame</code> are ignored. When not, <code>sizes</code> holds the
-per-unit counts or totals.</p>
+        <p>Do all members of <code>frame</code> hold the same number of leaves (or weight total)?</p>
+<p>Leaves with no code at <code>frame</code> are ignored. When not, <code>sizes</code> holds the
+per-member counts or totals.</p>
 
 
     </div>
@@ -1309,8 +1472,8 @@ per-unit counts or totals.</p>
 
     <div class="doc doc-contents first">
 
-        <p>Weight shares of the units of <code>frame</code>, over the whole scale or within
-each unit of the coarser frame <code>within</code>.</p>
+        <p>Weight shares of the members of <code>frame</code>, over the whole scale or within
+each member of the coarser frame <code>within</code>.</p>
 
 
     </div>

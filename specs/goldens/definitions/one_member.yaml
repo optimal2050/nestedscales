@@ -1,0 +1,80 @@
+schema_version: 2
+nestedscales: 0.3.0.9000
+class: nestedscales::NestedScale
+name: example2[era:E1]
+leaf: period
+frames:
+- era
+- period
+members:
+  era: E1
+  period:
+  - p1
+  - p2
+meta:
+  name: example2[era:E1]
+  desc: Synthetic second dimension, for product examples
+  weights: span
+  default_weight: span
+  parent_totals:
+    span: 10.0
+  coverage:
+    span: 0.4
+  parent_name: example2
+tables:
+  leaftable:
+    inline:
+      columns:
+        era:
+        - E1
+        - E1
+        period:
+        - p1
+        - p2
+        span:
+        - 1.0
+        - 3.0
+      types:
+        era: string
+        period: string
+        span: double
+  attributes:
+    inline:
+      columns:
+        frame: []
+        member: []
+        attribute: []
+        kind: []
+        value: []
+        lower: []
+        upper: []
+        unit_of_measure: []
+        source: []
+        note: []
+      types:
+        frame: string
+        member: string
+        attribute: string
+        kind: string
+        value: double
+        lower: double
+        upper: double
+        unit_of_measure: string
+        source: string
+        note: string
+  aliases:
+    inline:
+      columns:
+        frame: []
+        member: []
+        alias: []
+        source: []
+      types:
+        frame: string
+        member: string
+        alias: string
+        source: string
+payload: {}
+meta_vectors:
+- parent_totals
+- coverage

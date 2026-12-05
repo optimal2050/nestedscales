@@ -1,0 +1,65 @@
+schema_version: 2
+nestedscales: 0.3.0.9000
+class: nestedscales::NestedScale
+name: flat
+leaf: item
+frames: item
+members:
+  item:
+  - a
+  - b
+meta:
+  name: flat
+  desc: ''
+  weights: w
+  default_weight: w
+tables:
+  leaftable:
+    inline:
+      columns:
+        item:
+        - a
+        - b
+        w:
+        - 1.0
+        - 2.0
+      types:
+        item: string
+        w: double
+  attributes:
+    inline:
+      columns:
+        frame: item
+        member: a
+        attribute: k
+        kind: factor
+        value: 2.0
+        lower: .na.real
+        upper: .na.real
+        unit_of_measure: x/y
+        source: s
+        note: .na.character
+      types:
+        frame: string
+        member: string
+        attribute: string
+        kind: string
+        value: double
+        lower: double
+        upper: double
+        unit_of_measure: string
+        source: string
+        note: string
+  aliases:
+    inline:
+      columns:
+        frame: item
+        member: b
+        alias: bee
+        source: s
+      types:
+        frame: string
+        member: string
+        alias: string
+        source: string
+payload: {}

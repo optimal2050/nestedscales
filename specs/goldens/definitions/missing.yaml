@@ -1,0 +1,134 @@
+schema_version: 2
+nestedscales: 0.3.0.9000
+class: nestedscales::NestedScale
+name: example
+leaf: item
+frames:
+- sector
+- class
+- group
+- item
+members:
+  sector:
+  - P
+  - S
+  class:
+  - G1
+  - G2
+  - S1
+  group:
+  - G1
+  - GB
+  - GC
+  item:
+  - U1
+  - U2
+  - U3
+  - U4
+  - U5
+  - U6
+  - OTH
+meta:
+  name: example
+  desc: 'Synthetic example: reused code, non-nesting frame pair, and an unassigned
+    leaf'
+  weights:
+  - size
+  - count
+  default_weight: size
+tables:
+  leaftable:
+    inline:
+      columns:
+        sector:
+        - P
+        - P
+        - P
+        - P
+        - S
+        - S
+        - .na.character
+        class:
+        - G1
+        - G1
+        - G2
+        - G2
+        - S1
+        - S1
+        - .na.character
+        group:
+        - G1
+        - G1
+        - GB
+        - GB
+        - GB
+        - GC
+        - .na.character
+        item:
+        - U1
+        - U2
+        - U3
+        - U4
+        - U5
+        - U6
+        - OTH
+        size:
+        - 100.0
+        - 200.0
+        - 300.0
+        - 400.0
+        - 500.0
+        - 600.0
+        - 1000.0
+        count:
+        - 10.0
+        - 90.0
+        - 30.0
+        - 70.0
+        - 50.0
+        - 50.0
+        - 0.0
+      types:
+        sector: string
+        class: string
+        group: string
+        item: string
+        size: double
+        count: double
+  attributes:
+    inline:
+      columns:
+        frame: []
+        member: []
+        attribute: []
+        kind: []
+        value: []
+        lower: []
+        upper: []
+        unit_of_measure: []
+        source: []
+        note: []
+      types:
+        frame: string
+        member: string
+        attribute: string
+        kind: string
+        value: double
+        lower: double
+        upper: double
+        unit_of_measure: string
+        source: string
+        note: string
+  aliases:
+    inline:
+      columns:
+        frame: []
+        member: []
+        alias: []
+        source: []
+      types:
+        frame: string
+        member: string
+        alias: string
+        source: string
+payload: {}

@@ -128,6 +128,34 @@ if (length(py_all)) {
 }
 py_alias <- pkg
 py_url <- NULL
+# The object inventory of the Python site (docs/python/objects.inv) gives each
+# name its page and anchor, so a badge opens its function. With an inventory,
+# a twin it does not list stops the build; without one the badge opens the
+# site.
+py_inv <- local({
+  f <- file.path(pkg_root, "docs", "python", "objects.inv")
+  if (!length(py_all) || !file.exists(f)) return(character())
+  r <- readBin(f, "raw", file.size(f))
+  nl <- which(r == as.raw(10L))[4]
+  x <- rawToChar(memDecompress(r[(nl + 1L):length(r)], "gzip"))
+  p <- strsplit(strsplit(x, "\n", fixed = TRUE)[[1]], " ", fixed = TRUE)
+  p <- p[lengths(p) >= 4L]
+  p <- p[grepl("^py:", vapply(p, `[[`, "", 2L))]
+  nm <- vapply(p, `[[`, "", 1L)
+  uri <- vapply(p, `[[`, "", 4L)
+  abbr <- endsWith(uri, "$")
+  uri[abbr] <- paste0(substr(uri[abbr], 1L, nchar(uri[abbr]) - 1L), nm[abbr])
+  stats::setNames(uri, nm)
+})
+py_link <- function(pyname, where) {
+  if (is.null(py_url) || !length(py_inv)) return(py_url)
+  u <- py_inv[paste0(pkg, ".", pyname)]
+  if (is.na(u)) {
+    stop(where, ": Python `", pyname, "` is not in docs/python/objects.inv",
+         " -- rebuild the Python site, or give `py: false`", call. = FALSE)
+  }
+  paste0(sub("/?$", "/", py_url), unname(u))
+}
 py_missing <- new.env()
 
 # ------------------------------------------------------------------ markup --
@@ -331,6 +359,10 @@ item_fn <- function(it, where) {
   # the Python twin
   py_typ <- "none"
   py_html <- ""
+  pu <- NULL
+  badge <- function() {
+    if (is.null(pu)) "<span class=\"py\">py</span>" else sprintf("<a class=\"py\" href=\"%s\">py</a>", pu)
+  }
   if (length(py_all) && !isFALSE(it[["py"]])) {
     pyname <- if (is.character(it[["py"]])) it[["py"]] else f
     if (!pyname %in% py_all) {
@@ -342,12 +374,13 @@ item_fn <- function(it, where) {
       } else if (is.null(it$args)) names(fm) else unlist(it$args)
       shown <- setdiff(shown, c("...", "…", ""))
       pp <- py_defs[[pyname]]
+      pu <- py_link(pyname, where)
       if (!is.null(it$py_args)) {
         bad <- if (is.null(pp)) character() else setdiff(setdiff(unlist(it$py_args), "..."), pp)
         if (length(bad)) stop(where, ": Python `", pyname, "` has no argument(s) ", paste(bad, collapse = ", "), call. = FALSE)
         txt <- sprintf("%s.%s(%s)", py_alias, pyname, paste(unlist(it$py_args), collapse = ", "))
         py_typ <- typ_str(txt)
-        py_html <- sprintf("<div class=\"pyline\"><span class=\"py\">py</span><code>%s</code></div>", html_esc(txt))
+        py_html <- sprintf("<div class=\"pyline\">%s<code>%s</code></div>", badge(), html_esc(txt))
       } else {
         bad <- if (is.null(pp)) character() else setdiff(shown, pp)
         if (length(bad)) {
@@ -356,11 +389,11 @@ item_fn <- function(it, where) {
         }
         if (pyname == f) {
           py_typ <- "true"
-          py_html <- if (is.null(py_url)) " <span class=\"py\">py</span>" else sprintf(" <a class=\"py\" href=\"%s\">py</a>", py_url)
+          py_html <- paste0(" ", badge())
         } else {
           txt <- sprintf("%s.%s()", py_alias, pyname)
           py_typ <- typ_str(txt)
-          py_html <- sprintf("<div class=\"pyline\"><span class=\"py\">py</span><code>%s</code></div>", html_esc(txt))
+          py_html <- sprintf("<div class=\"pyline\">%s<code>%s</code></div>", badge(), html_esc(txt))
         }
       }
     }
@@ -368,7 +401,7 @@ item_fn <- function(it, where) {
   inline <- py_typ == "true"
   list(typ = sprintf("#fnsig(%s, %s, %s, %s, py: %s, pyurl: %s)", typ_str(f), typ_str(sig), typ_str(u),
                      if (nzchar(title)) md_typ(title) else "none", py_typ,
-                     if (is.null(py_url)) "none" else typ_str(py_url)),
+                     if (is.null(pu)) "none" else typ_str(pu)),
        html = sprintf("<div class=\"fn\"><a href=\"%s\"><code class=\"fname\">%s</code></a><code class=\"fargs\">(%s)</code>%s%s<div class=\"fdesc\">%s</div></div>",
                       u, html_esc(f), html_esc(sig), if (inline) py_html else "",
                       if (!inline) py_html else "", md_html(title)))
@@ -759,6 +792,61 @@ resolve_panel <- function(p, where) {
                       md_html(p$title), body_h))
 }
 
+# ------------------------------------------------------- stack and see also --
+# `stack.yml` (next to this file, the same in every repo) lists the packages of
+# the stack in layers, bottom to top, and the page each one's sheets start at.
+# A sheet carries the strip in its footer, its own package marked. `stack:` in
+# a spec limits it: `false` for none, or the names of the packages to show.
+# `see_also:` in a spec names other sheets of this package (by file name) or
+# packages of the stack; an unknown name stops the build.
+stack_cfg <- local({
+  f <- file.path(cs_dir, "stack.yml")
+  if (file.exists(f)) yaml::read_yaml(f) else list(layers = list(), sheets = list())
+})
+stack_url <- function(p) { u <- stack_cfg$sheets[[p]]; if (is.null(u)) "" else u }
+stack_show <- NULL
+stack_layers <- function() {
+  if (is.null(stack_show)) return(stack_cfg$layers)
+  l <- lapply(stack_cfg$layers, function(l) intersect(unlist(l), stack_show))
+  l[lengths(l) > 0L]
+}
+stack_typ <- function() {
+  layers <- vapply(stack_layers(), function(l) {
+    paste0("(", paste0("(", typ_str(unlist(l)), ", ", typ_str(vapply(unlist(l), stack_url, "")), "),", collapse = " "), ")")
+  }, "")
+  if (!length(layers)) return("()")
+  paste0("(", paste0(layers, ",", collapse = " "), ")")
+}
+see_also <- function(names) {
+  lapply(unlist(names), function(n) {
+    f <- file.path(cs_dir, paste0(n, ".yml"))
+    if (file.exists(f) && n != "stack") {
+      list(title = yaml::read_yaml(f)$title,
+           url = paste0(sub("/$", "", pkg_url), "/articles/cheatsheet-", n, ".html"))
+    } else if (n %in% names(stack_cfg$sheets)) {
+      list(title = n, url = stack_url(n))
+    } else stop(current_sheet, ": see_also names `", n, "`, neither a sheet here nor a package in stack.yml", call. = FALSE)
+  })
+}
+see_also_typ <- function(see) {
+  paste0("(", paste0("(", vapply(see, function(s) typ_str(s$title), ""), ", ",
+                     vapply(see, function(s) typ_str(s$url), ""), "),", collapse = " "), ")")
+}
+foot_html <- function(see) {
+  layers <- vapply(stack_layers(), function(l) {
+    paste(vapply(unlist(l), function(p) {
+      u <- stack_url(p)
+      if (identical(p, pkg)) paste0("<b class=\"here\">", p, "</b>")
+      else if (nzchar(u)) paste0("<a href=\"", u, "\">", p, "</a>") else p
+    }, ""), collapse = " &middot; ")
+  }, "")
+  sa <- vapply(see, function(s) paste0("<a href=\"", s$url, "\">", html_esc(s$title), "</a>"), "")
+  c("<footer class=\"cs-foot\">",
+    if (length(layers)) paste0("<span class=\"cs-stack\">", paste(layers, collapse = " &rarr; "), "</span>"),
+    if (length(sa)) paste0("<span class=\"cs-see\">See also: ", paste(sa, collapse = " &middot; "), "</span>"),
+    "</footer>")
+}
+
 # ----------------------------------------------------------------- a sheet --
 current_sheet <- NULL
 current_class <- NULL
@@ -790,6 +878,11 @@ build_sheet <- function(spec_file) {
   py_alias <<- if (is.null(spec$py_alias)) pkg else spec$py_alias
   py_url <<- if (!length(py_all)) NULL else if (!is.null(spec$py_url)) spec$py_url else
     if (grepl("/r/?$", pkg_url)) sub("/r/?$", "/python/", pkg_url) else NULL
+  stack_show <<- if (is.null(spec$stack) || isTRUE(spec$stack)) NULL else {
+    bad <- setdiff(as.character(unlist(spec$stack)), c("FALSE", unlist(stack_cfg$layers)))
+    if (length(bad)) stop(current_sheet, ": `stack:` names ", paste(bad, collapse = ", "), ", not in stack.yml", call. = FALSE)
+    if (isFALSE(spec$stack)) character() else as.character(unlist(spec$stack))
+  }
   message("== ", current_sheet)
   reset_eval(spec$setup, spec$fixture)
   where <- current_sheet
@@ -815,14 +908,16 @@ build_sheet <- function(spec_file) {
   accent <- if (is.null(spec$accent)) "#2C3E50" else spec$accent
   ncol <- if (is.null(spec$columns)) 4L else as.integer(spec$columns)
 
+  see <- see_also(spec$see_also)
   typ <- c(
     "#import \"template.typ\": *",
-    sprintf("#show: sheet.with(title: %s, subtitle: %s, pkg: %s, version: %s, dev: %s, url: %s, date: %s, accent: rgb(%s), logo: %s, ncol: %d, base: %spt)",
+    sprintf("#show: sheet.with(title: %s, subtitle: %s, pkg: %s, version: %s, dev: %s, url: %s, date: %s, accent: rgb(%s), logo: %s, ncol: %d, base: %spt, pkgs: %s, seealso: %s)",
             typ_str(spec$title), md_typ(spec$subtitle), typ_str(pkg), typ_str(pkg_version),
             if (pkg_dev) "true" else "false",
             typ_str(pkg_url), typ_str(format(Sys.Date())), typ_str(accent),
             if (has_logo) "\"logo.png\"" else "none", ncol,
-            if (is.null(spec$base)) "6.8" else format(spec$base)),
+            if (is.null(spec$base)) "6.8" else format(spec$base),
+            stack_typ(), see_also_typ(see)),
     band_t,
     vapply(flow, `[[`, "", "typ")
   )
@@ -873,7 +968,7 @@ build_sheet <- function(spec_file) {
     }
     c(sprintf("<div class=\"cs\" style=\"--accent:%s\">", accent), head,
       "<div class=\"cs-main\">", band_h, "<div class=\"flow\">", vapply(flow, `[[`, "", "html"),
-      "</div></div></div>")
+      "</div>", foot_html(see), "</div></div>")
   }
   html <- c("<!doctype html>", "<html lang=\"en\"><head><meta charset=\"utf-8\">",
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
@@ -982,7 +1077,7 @@ args <- setdiff(args, "--publish")
 specs <- if (length(args)) {
   file.path(cs_dir, paste0(sub("\\.yml$", "", args), ".yml"))
 } else {
-  list.files(cs_dir, "\\.yml$", full.names = TRUE)
+  setdiff(list.files(cs_dir, "\\.yml$", full.names = TRUE), file.path(cs_dir, "stack.yml"))
 }
 all_funs <- character()
 for (s in specs) all_funs <- union(all_funs, build_sheet(s))

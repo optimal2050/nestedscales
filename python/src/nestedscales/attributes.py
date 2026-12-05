@@ -91,7 +91,10 @@ def _keys(t: pa.Table, cols: Sequence[str]) -> list[tuple]:
 def attach_attributes_scale(x: NestedScale, attributes: Any, source: str | None = None,
                             kind: str | None = None) -> NestedScale:
     """Append attribute rows. An existing (frame, member, attribute, source) row
-    is never overwritten: attach a competing value under another `source`."""
+    is never overwritten: attach a competing value under another `source`.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     _check_scale(x)
     new = _with_column(attributes, "attributes", "source", source)
     new = _with_column(new, "attributes", "kind", kind)
@@ -113,7 +116,10 @@ def scale_attributes(x: NestedScale, attribute: str | Sequence[str] | None = Non
                      inherit: bool = True) -> pa.Table:
     """The stored attribute rows, or with `frame=` one row per member of that
     frame and attribute, resolved along the hierarchy (`origin_frame` and
-    `origin_member` say where each value was found)."""
+    `origin_member` say where each value was found).
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     _check_scale(x)
     at = x.attributes
     v = scale_vocab(x)

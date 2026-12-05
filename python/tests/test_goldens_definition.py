@@ -1,12 +1,15 @@
 """Replay specs/goldens/definition.json: read every definition R wrote (single
-JSON files, arrow and csv bundles; schema version 2), compare the scale and
-its identity, write it again and compare the header with R's.
+JSON and YAML files, arrow and csv bundles; schema version 2), compare the
+scale and its identity, write it again and compare the header with R's. A
+YAML header is compared by what it reads back as: the two YAML writers spell
+a missing value, a one-element sequence and a quoted string differently.
 
 specs/goldens/definitions_v1/ holds definitions of schema version 1;
 definition_v1.json says what each reads back as."""
 import json
 
 import pytest
+import yaml
 from conftest import GOLDENS, load_golden, norm, rows
 
 import nestedscales as ns
@@ -40,10 +43,15 @@ def describe(s):
     }
 
 
+def is_yaml(path):
+    return path.suffix in (".yaml", ".yml")
+
+
 def header_of(path):
     if path.is_dir():
         path = path / "scale.json"
-    hdr = json.loads(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    hdr = yaml.safe_load(text) if is_yaml(path) else json.loads(text)
     hdr.pop("nestedscales", None)  # the writing binding's version
     return hdr
 
@@ -78,10 +86,54 @@ def test_definition_golden(c, tmp_path):
     lt = check(s, c["value"])
 
     out = ns.write_scale(s, tmp_path / c["file"], tables=c["tables"])
-    assert norm(header_of(out)) == norm(header_of(src))
+    if not is_yaml(src):
+        assert norm(header_of(out)) == norm(header_of(src))
     back = ns.read_scale(out)
     same_rows(back.leaftable, lt)
     assert ns.scale_id(back) == c["value"]["id"]
+    if is_yaml(src):
+        assert back == s
+        assert back.leaftable.schema == s.leaftable.schema
+
+
+def test_yaml_goldens_hold_what_the_reader_must_handle():
+    """The R-written YAML definitions carry the spellings a YAML reader does
+    not get from a JSON header: R's missing values, sequences of one element
+    written as scalars, and codes another reader takes for numbers."""
+    text = {f: (DEFS / f).read_text(encoding="utf-8") for f in (
+        "missing.yaml", "attributes.yaml", "one_member.yaml", "one_frame.yaml",
+        "codes.yaml")}
+    assert ".na.character" in text["missing.yaml"]
+    assert ".na.real" in text["attributes.yaml"]
+    assert "\n  era: E1\n" in text["one_member.yaml"]
+    assert "\nframes: item\n" in text["one_frame.yaml"]
+    assert "\n        lower: .na.real\n" in text["one_frame.yaml"]
+    assert "- 1_000\n" in text["codes.yaml"] and "- 0b11\n" in text["codes.yaml"]
+
+    s = ns.read_scale(DEFS / "missing.yaml")
+    assert s == ns.scale_example() and s.leaftable["sector"].null_count == 1
+    at = ns.read_scale(DEFS / "attributes.yaml").attributes
+    assert at["lower"].null_count == 2 and at["upper"].null_count == 3
+    assert at["note"].null_count == at.num_rows
+    one = ns.read_scale(DEFS / "one_member.yaml")
+    assert one.members == {"era": ("E1",), "period": ("p1", "p2")}
+    assert one.meta["weights"] == ("span",)
+    flat = ns.read_scale(DEFS / "one_frame.yaml")
+    assert flat.frames == ("item",) and flat.attributes.num_rows == 1
+    assert flat.aliases.to_pylist() == [
+        {"frame": "item", "member": "b", "alias": "bee", "source": "s"}]
+    codes = ns.read_scale(DEFS / "codes.yaml")
+    assert codes.members["grp"] == (
+        "01", "1_000", "0b11", "y", "N", "NO", "1,000", "+.5", "1e3", "~",
+        "null", "2024-01-01")
+
+
+def test_yaml_written_here_quotes_what_r_would_misread(tmp_path):
+    out = ns.write_scale(ns.read_scale(DEFS / "codes.yaml"), tmp_path / "c.yaml")
+    text = out.read_text(encoding="utf-8")
+    for code in ("y", "N", "1,000", "+.5", "01", "1_000"):
+        assert "- '%s'\n" % code in text
+    assert ns.read_scale(out) == ns.read_scale(DEFS / "codes.yaml")
 
 
 @pytest.mark.parametrize("c", CASES_V1, ids=[c["file"] for c in CASES_V1])

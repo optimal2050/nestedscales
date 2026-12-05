@@ -1,0 +1,132 @@
+schema_version: 2
+nestedscales: 0.3.0.9000
+class: nestedscales::NestedScale
+name: codes
+leaf: code
+frames:
+- grp
+- code
+members:
+  grp:
+  - '01'
+  - 1_000
+  - 0b11
+  - 'y'
+  - 'N'
+  - 'NO'
+  - '1,000'
+  - '+.5'
+  - 1e3
+  - '~'
+  - 'null'
+  - '2024-01-01'
+  code:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - a b
+meta:
+  name: codes
+  desc: ''
+  weights: 'n'
+  default_weight: 'n'
+tables:
+  leaftable:
+    inline:
+      columns:
+        grp:
+        - '01'
+        - '01'
+        - 1_000
+        - 0b11
+        - 'y'
+        - 'N'
+        - 'NO'
+        - 'NO'
+        - '1,000'
+        - '+.5'
+        - 1e3
+        - '~'
+        - 'null'
+        - '2024-01-01'
+        code:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - a b
+        'n':
+        - 1.0
+        - 2.0
+        - 3.0
+        - 4.0
+        - 5.0
+        - 6.0
+        - 7.0
+        - 8.0
+        - 9.0
+        - 10.0
+        - 11.0
+        - 12.0
+        - 13.0
+        - 14.0
+      types:
+        grp: string
+        code: string
+        'n': double
+  attributes:
+    inline:
+      columns:
+        frame: []
+        member: []
+        attribute: []
+        kind: []
+        value: []
+        lower: []
+        upper: []
+        unit_of_measure: []
+        source: []
+        note: []
+      types:
+        frame: string
+        member: string
+        attribute: string
+        kind: string
+        value: double
+        lower: double
+        upper: double
+        unit_of_measure: string
+        source: string
+        note: string
+  aliases:
+    inline:
+      columns:
+        frame: []
+        member: []
+        alias: []
+        source: []
+      types:
+        frame: string
+        member: string
+        alias: string
+        source: string
+payload: {}

@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import warnings
 from pathlib import Path
 
@@ -8,11 +9,22 @@ import pytest
 
 import nestedscales as ns
 
-GOLDENS = Path(__file__).resolve().parents[2] / "specs" / "goldens"
+# The reference cases generated from R. They live in the repository, not in
+# the package: NESTEDSCALES_GOLDENS names the directory when the tests run
+# from elsewhere (an sdist, an installed copy), and the modules that replay
+# them are skipped when it is not there.
+GOLDENS = Path(os.environ.get("NESTEDSCALES_GOLDENS")
+               or Path(__file__).resolve().parents[2] / "specs" / "goldens")
 
 
 def load_golden(name):
-    return json.loads((GOLDENS / name).read_text(encoding="utf-8"))["cases"]
+    """The cases of one golden file; skips the calling module when the
+    goldens directory or the file is absent."""
+    file = GOLDENS / name
+    if not file.is_file():
+        pytest.skip("golden cases not found at %s (set NESTEDSCALES_GOLDENS)"
+                    % file, allow_module_level=True)
+    return json.loads(file.read_text(encoding="utf-8"))["cases"]
 
 
 def build_scale(k):

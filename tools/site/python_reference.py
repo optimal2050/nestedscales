@@ -12,12 +12,17 @@ Reads `DESCRIPTION` (package name) and `_pkgdown.yml`, and writes under
   * `docs/assets/logo.png`     -- the package logo, when `man/figures/` has one;
   * `mkdocs.yml`               -- the site configuration and navigation.
 Every Python function belongs to exactly one page: those the R reference does
-not list go to "Python only". The same file serves every package of the
-family; only `DESCRIPTION` and `_pkgdown.yml` differ.
+not list go to "Python only". A binding that has an `extend` module (the
+public module for packages built on it) gets one more page, with the module's
+description and the functions it adds to the top-level exports. The same file
+serves every package of the family; only `DESCRIPTION` and `_pkgdown.yml`
+differ.
 """
 from __future__ import annotations
 
 import importlib
+import importlib.util
+import inspect
 import re
 import shutil
 from pathlib import Path
@@ -72,6 +77,21 @@ def expand(item: str, names: list[str], pkg: str) -> list[str]:
     return rd_aliases(topic)
 
 
+def extension_functions(pkg: str, public: list[str]) -> list[str]:
+    """The functions of `<pkg>.extend` that are not top-level exports, by the
+    path of the module that defines each; empty when there is no such
+    module."""
+    if importlib.util.find_spec(pkg + ".extend") is None:
+        return []
+    ext = importlib.import_module(pkg + ".extend")
+    out = []
+    for name in ext.__all__:
+        obj = getattr(ext, name)
+        if name not in public and inspect.isfunction(obj):
+            out.append("%s.%s" % (obj.__module__, name))
+    return out
+
+
 def main() -> None:
     pkg = package()
     mod = importlib.import_module(pkg)
@@ -102,6 +122,18 @@ def main() -> None:
         shutil.rmtree(REF)
     REF.mkdir(parents=True)
     shutil.copyfile(PY / "README.md", DOCS / "index.md")
+    # the home page also points to the rest of the site
+    has_sheet = (ROOT / "cheatsheets" / (pkg + ".yml")).exists()
+    see = ["", "## See also", ""]
+    if has_sheet:
+        see.append("* [Cheat sheet](../r/articles/cheatsheet-%s.html) "
+                   "([PDF](../r/cheatsheets/%s-cheatsheet.pdf)): the R "
+                   "functions on two pages, those with a Python twin marked"
+                   % (pkg, pkg))
+    see += ["* [R package](../r/): reference, articles and release notes",
+            "* [All languages](../): the landing page of the site"]
+    with open(DOCS / "index.md", "a", encoding="utf-8") as fh:
+        fh.write("\n".join(see) + "\n")
     logo = ROOT / "man" / "figures" / "logo.png"
     if logo.exists():
         (DOCS / "assets").mkdir(exist_ok=True)
@@ -123,6 +155,17 @@ def main() -> None:
         nav_ref.append({title: "reference/" + fname})
         lines.append("* [%s](%s) -- %s" % (title, fname, ", ".join(
             "`%s`" % f for f in fns)))
+    ext_fns = extension_functions(pkg, public)
+    if ext_fns:
+        title = "For packages built on the engine"
+        fname = "%02d-%s.md" % (len(sections) + 1, slug(title))
+        body = ["# %s" % title, "", "::: %s.extend" % pkg] + [
+            "::: %s" % f for f in ext_fns]
+        (REF / fname).write_text("\n\n".join(body) + "\n", encoding="utf-8")
+        nav_ref.append({title: "reference/" + fname})
+        lines.append("* [%s](%s) -- the module `%s.extend`: %s" % (
+            title, fname, pkg, ", ".join("`%s`" % f.rsplit(".", 1)[1]
+                                         for f in ext_fns)))
     if r_only:
         lines += ["", "## R only", "",
                   "Not in the binding yet: "
@@ -140,9 +183,13 @@ def main() -> None:
     if logo.exists():
         theme["logo"] = "assets/logo.png"
         theme["favicon"] = "assets/logo.png"
-    nav = [{"Home": "index.md"}, {"Reference": nav_ref}, {"R package": "../r/"}]
+    nav = [{"Home": "index.md"}, {"Reference": nav_ref}]
+    if has_sheet:
+        nav.append({"Cheat sheet": "../r/articles/cheatsheet-%s.html" % pkg})
+    nav.append({"R package": "../r/"})
     if has_api:
         nav.append({"Cross-language API": "../r/API.html"})
+    nav.append({"All languages": "../"})
     mk = {
         "site_name": "%s for Python" % pkg,
         "site_url": "https://optimal2050.github.io/%s/python/" % pkg,

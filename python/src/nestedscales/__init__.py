@@ -2,6 +2,11 @@
 
 Python binding of the R package of the same name. Every function has the same
 name and argument order as in R; see API.md at the repository root.
+
+The functions are exported from this module. `nestedscales.extend` is the
+module for packages that build on the engine: defining a subclass, the
+hooks, the data-backend helpers and the reusable pieces of the recast
+engine.
 """
 from ._utils import NestedScalesError, NestedScalesWarning
 from .aliases import attach_aliases_scale, scale_aliases, scale_match
@@ -65,6 +70,8 @@ from .navigate import (
     scale_parents,
 )
 from .product import (
+    RESERVED_AXES,
+    ProductSummary,
     ScaleProduct,
     product_coverage,
     product_frames,
@@ -91,15 +98,9 @@ from .rules import (
     register_scale_rule,
 )
 from .scale_class import (
-    ALIAS_SCHEMA,
-    ATTR_SCHEMA,
-    LABEL_SCHEMA,
     SCALE_ATTRIBUTE_KINDS,
     NestedScale,
     ScaleSummary,
-    empty_aliases,
-    empty_attributes,
-    empty_labels,
     scale_alias_property,
     scale_class,
     scale_frames,
@@ -128,15 +129,14 @@ __all__ = [
     "write_scale_dataset", "write_scale", "read_scale", "scale_catalog",
     "register_scale_dir", "list_scale_dirs", "clear_scale_dirs",
     "register_scale_class", "list_scale_classes", "scale_read_payload",
-    "scale_write_payload", "SCALE_ATTRIBUTE_KINDS", "ATTR_SCHEMA",
-    "ALIAS_SCHEMA", "LABEL_SCHEMA", "empty_attributes", "empty_aliases",
-    "empty_labels",
+    "scale_write_payload", "SCALE_ATTRIBUTE_KINDS",
     "attach_attributes_scale", "scale_attributes", "attach_aliases_scale",
     "scale_aliases", "scale_match", "convert_scale",
     "attach_labels_scale", "scale_labels", "scale_label",
     "scale_id", "scale_tree", "ScaleTree", "scale_payload_parts",
     "scale_payload_collapse", "scale_set_props", "scale_validate",
-    "ScaleProduct", "product_coverage", "product_frames",
+    "ScaleProduct", "ProductSummary", "RESERVED_AXES", "product_coverage",
+    "product_frames",
     "product_keys", "product_size", "product_weights", "scale_axes",
     "scale_is_product", "scale_product", "scale_product_class",
     "as_scale_array", "as_scale_table", "filter_scale", "join_scale",

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,17 +8,20 @@ dynamic = ["version"]
 description = "Nested scales and multi-dimensional indexes for modeling"
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 keywords = ["nested scales", "hierarchy", "aggregation", "classification", "modeling"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering",
+  "Typing :: Typed",
 ]
 authors = [{ name = "Oleg Lugovoy", email = "olugovoy@optimalsolution.dev" }]
 dependencies = [
@@ -28,10 +31,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-polars = ["polars>=1.0"]
+polars = ["polars>=1.1"]
 pandas = ["pandas>=2.2"]
 test = ["pytest>=8", "hypothesis>=6"]
-docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "pyyaml>=6"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
 
 [project.urls]
 Homepage = "https://github.com/optimal2050/nestedscales"
@@ -46,7 +49,8 @@ path = "src/nestedscales/__init__.py"
 packages = ["src/nestedscales"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src/nestedscales"]
+addopts = "--doctest-modules"
 filterwarnings = ["error::nestedscales.NestedScalesWarning"]
 
 [tool.ruff]

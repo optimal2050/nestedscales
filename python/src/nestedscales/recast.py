@@ -33,13 +33,14 @@ from ._backend import (
     schema_of,
 )
 from ._backend import restore as _restore
-from ._utils import _as_str_tuple, _preview, _stop, _warn
+from ._utils import _as_str_tuple, _match_choice, _preview, _stop, _warn
 from .map import _map_weight, scale_map
 from .rules import _SHARE_RULES, _rules_for
 from .scale_class import (
     NestedScale,
     _check_frame,
     _check_scale,
+    _is_numeric_type,
     _leaf_frame,
     _strings,
     scale_leaf_column,
@@ -70,19 +71,6 @@ MissingSources = Literal["na", "ignore"]
 # -----------------------------------------------------------------------------
 # small helpers
 # -----------------------------------------------------------------------------
-
-def _match_choice(value: object, choices: Sequence[str], arg: str) -> str:
-    """R's `match.arg(value)` over `choices` (exact, else a unique prefix)."""
-    if value is None:
-        return choices[0]
-    if isinstance(value, str):
-        if value in choices:
-            return value
-        hits = [c for c in choices if value and c.startswith(value)]
-        if len(hits) == 1:
-            return hits[0]
-    _stop("`%s` should be one of: %s", arg, ", ".join(choices))
-
 
 def _f64(c: Any) -> pa.ChunkedArray:
     return pc.cast(c, pa.float64())
@@ -151,21 +139,52 @@ def _agg(t: pa.Table, keys: Sequence[str], specs: list) -> pa.Table:
 
 
 def _values_for(schema: pa.Schema, key: str, drop_cols: Sequence[str],
-                values: object) -> list[str]:
-    """Value columns: the given ones, or every numeric non-key column."""
+                values: object, arg: str = "x") -> list[str]:
+    """Value columns: the given ones, or every numeric non-key column.
+
+    A named column must be numeric (integer, floating, decimal or boolean):
+    a column of another type is refused, never parsed into numbers.
+    """
     names = schema.names
     if values is None:
         out = [c for c in names if c != key and c not in drop_cols
-               and (pa.types.is_integer(schema.field(c).type)
-                    or pa.types.is_floating(schema.field(c).type))]
+               and _is_numeric_type(schema.field(c).type)]
         if not out:
-            _stop("no numeric value columns found in `x`; specify `values=`")
+            _stop("no numeric value columns found in `%s`; specify `values=`", arg)
         return out
     values = list(_as_str_tuple(values))
     missing = [v for v in values if v not in names]
     if missing:
-        _stop("value column(s) not in `x`: %s", _preview(missing))
+        _stop("value column(s) not in `%s`: %s", arg, _preview(missing))
+    _check_value_types(schema, values)
     return values
+
+
+def _check_value_types(schema: pa.Schema, values: Sequence[str]) -> None:
+    def ok(ty: pa.DataType) -> bool:
+        if pa.types.is_dictionary(ty):
+            ty = ty.value_type
+        return (_is_numeric_type(ty) or pa.types.is_boolean(ty)
+                or pa.types.is_null(ty))
+
+    bad = [v for v in values if not ok(schema.field(v).type)]
+    if bad:
+        _stop("value column(s) must be numeric: %s", _preview(
+            ["%s (%s)" % (v, schema.field(v).type) for v in bad]))
+
+
+def _sort_rows(t: pa.Table, cols: Sequence[str]) -> pa.Table:
+    """Rows in ascending order of `cols` (code point for strings), nulls
+    last."""
+    if not cols or t.num_rows < 2:
+        return t
+    keys = pa.table({"k%d" % i: _plain(t[c]) for i, c in enumerate(cols)})
+    try:
+        idx = pc.sort_indices(keys, sort_keys=[(k, "ascending")
+                                               for k in keys.column_names])
+    except (pa.ArrowNotImplementedError, pa.ArrowInvalid):
+        return t  # a column type with no ordering: the rows stay as they are
+    return t.take(idx)
 
 
 def _check_ms_cols(schema: pa.Schema) -> None:
@@ -462,11 +481,12 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
         target, matched on shared leaf codes).
     key
         The code column of `data`. Defaults to `source` when that column
-        exists, else the scale's key.
+        exists, else the scale's leaf column.
     values
         Value columns. Default: every numeric column other than the key and
         the frame columns; numeric identifiers (`year`) must be excluded by
-        naming the values.
+        naming the values. A named column must be numeric: a column of
+        strings is an error, never parsed.
     rule
         One of `SCALE_RULES` for every value column, or a dict per column.
         None looks each column up with `get_scale_rule()`; a column with no
@@ -501,7 +521,25 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
     -------
     The recast table in the input's type, columns `target`, identifiers,
     values. Rule "share" keeps the `source` key and returns each value as a
-    share of its parent-group total.
+    share of its parent-group total. Rows: identifier groups in their order
+    of first appearance in the data, and within each the target codes in
+    member order, a missing-target row last; the rows of a lazy input that
+    is not collected are the observed ones, in no particular order.
+
+    Examples
+    --------
+    >>> import pyarrow as pa
+    >>> import nestedscales as ns
+    >>> s = ns.scale_example2()
+    >>> d = pa.table({"period": ["p1", "p2", "p3", "p4"],
+    ...               "v": [1.0, 2.0, 3.0, 4.0]})
+    >>> ns.recast_scale(d, s, source="period", target="era",
+    ...                 rule="sum").to_pylist()
+    [{'era': 'E1', 'v': 3.0}, {'era': 'E2', 'v': 7.0}]
+    >>> y = pa.table({"era": ["E1", "E2"], "v": [8.0, 6.0]})
+    >>> ns.recast_scale(y, s, source="era", target="period",
+    ...                 rule="sum").to_pylist()[:2]
+    [{'period': 'p1', 'v': 2.0}, {'period': 'p2', 'v': 6.0}]
     """
     na_action = _match_choice(na_action, ("drop", "error", "keep"), "na_action")
     diagnostics = _match_choice(diagnostics, ("auto", "on", "off"), "diagnostics")
@@ -837,6 +875,10 @@ def recast_crosswalk(data: Any, map: Any, source: str, target: str,
     and `target`, `n_from`, `n_overlap`, optionally `w` (weighted-mean weight;
     default `n_overlap`) and `w_from` (with both, `sum` splits by
     `w / w_from`; otherwise by `n_overlap / n_from`), and any `by` columns.
+
+    With `targets`, the result is completed to those codes and ordered as
+    `recast_scale()` orders its result. Without, it holds the observed
+    targets, sorted by the identifier columns and then by the target code.
     """
     from ._backend import as_table
 
@@ -895,7 +937,7 @@ def recast_crosswalk(data: Any, map: Any, source: str, target: str,
     if lazy_out:
         return _restore(res.select([target, *ids, *values]), bk, collect)
     if targets is None:
-        out = res.select([target, *ids, *values])
+        out = _sort_rows(res, [*ids, target]).select([target, *ids, *values])
     else:
         idc = distinct_rows(t, ids) if ids else pa.table({})
         out = _recast_complete(res, idc, list(targets), target, ids, values)
@@ -917,6 +959,9 @@ def recast_to_leaves(data: Any, x: NestedScale, source: str | None = None,
     Extensive columns (rule `sum`) are split across a member's leaves by weight
     so totals conserve; intensive columns are repeated. A `weight` column is
     attached so the return trip's `weighted_mean` reproduces the weighting.
+
+    The rows follow the data: one block per data row, in data order, and
+    within a block the member's leaves in leaftable order.
     """
     _check_scale(x, "x")
     bk = backend_of(data, "data")
@@ -957,13 +1002,18 @@ def recast_to_leaves(data: Any, x: NestedScale, source: str | None = None,
     jmap = pa.table({src: pa.array([r[0] for r in rows], pa.string()),
                      akey: pa.array([r[1] for r in rows], pa.string()),
                      "weight": pa.array([r[2] for r in rows], pa.float64()),
-                     "__ms_f": pa.array(f, pa.float64())})
+                     "__ms_f": pa.array(f, pa.float64()),
+                     "__ms_j": pa.array(np.arange(len(rows), dtype=np.int64))})
     if key == akey:
         jmap = jmap.drop_columns([akey])
 
     t = _as_string_key(scan(data, bk, [*id_cols, key, *values]), key)
+    # the hash join returns rows in no particular order: the data row and
+    # the leaftable row are carried through it and sorted on
+    t = t.append_column("__ms_i", pa.array(np.arange(t.num_rows, dtype=np.int64)))
     out = t.join(jmap, keys=key, right_keys=src, join_type="inner",
                  use_threads=True)
+    out = out.sort_by([("__ms_i", "ascending"), ("__ms_j", "ascending")])
     for vv in values:
         if rules[vv]["rule"] == "sum":
             out = _set(out, vv, pc.multiply(_f64(out[vv]), out["__ms_f"]))
@@ -1140,8 +1190,20 @@ def recast(x: Any, scale: Any, *args: Any, **kwargs: Any) -> Any:
 
     For a NestedScale the arguments are those of `recast_scale()`: `target`
     is the target frame (or scale) and `source` the source frame, inferred
-    when omitted. Dimension packages register methods with
-    `recast.register(TheirClass)`.
+    when omitted.
+
+    Dimension packages register methods with `recast.register(TheirClass)`.
+    A method is called with the SCALE first and the data second, the two
+    leading arguments of `recast()` swapped, followed by the remaining
+    arguments unchanged: `method(scale, x, *args, **kwargs)`.
+
+    Examples
+    --------
+    >>> import pyarrow as pa
+    >>> import nestedscales as ns
+    >>> d = pa.table({"period": ["p1", "p2", "p3", "p4"], "v": [1.0, 2, 3, 4]})
+    >>> ns.recast(d, ns.scale_example2(), "era", rule="sum").to_pylist()
+    [{'era': 'E1', 'v': 3.0}, {'era': 'E2', 'v': 7.0}]
     """
     return _recast_method(scale, x, *args, **kwargs)
 

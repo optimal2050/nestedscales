@@ -1,0 +1,913 @@
+{
+  "generated_by": "nestedscales 0.3.0.9000",
+  "cases": {
+    "scales": [
+      {
+        "scale": {
+          "build": "scale_from_leaftable",
+          "leaftable": {
+            "group": ["Fossil", "Fossil", "Fossil", "Fossil", "Fossil", "Bio", "Bio", "Bio", "Power"],
+            "phase": ["solid", "solid", "liquid", "liquid", "gas", "solid", "liquid", "gas", null],
+            "carrier": ["Coal", "Coal", "Oil", "Oil", "Gas", "Biomass", "Biomass", "Biomass", "Electricity"],
+            "fuel": ["Anthracite", "Lignite", "Diesel", "Gasoline", "NaturalGas", "Wood", "Biodiesel", "Biogas", "Electricity"]
+          },
+          "frames": ["group", "phase", "carrier", "fuel"],
+          "leaf": "fuel",
+          "name": "fuels",
+          "attributes": {
+            "columns": {
+              "frame": ["fuel", "fuel", "carrier", "group", "fuel", "carrier"],
+              "member": ["Anthracite", "Lignite", "Oil", "Bio", "Anthracite", "Gas"],
+              "attribute": ["lhv", "lhv", "lhv", "lhv", "ef_co2", "ef_co2"],
+              "kind": ["property", "property", "property", "property", "factor", "factor"],
+              "value": [26.7, 11.9, 42.5, 15, 98300, 56100],
+              "lower": [21.6, 5.5, 40, 7.9, 94600, 54300],
+              "upper": [32.2, 21.6, 45, 31, 101000, 58300],
+              "unit_of_measure": ["GJ/t", "GJ/t", "GJ/t", "GJ/t", "kg/TJ", "kg/TJ"],
+              "source": ["example", "example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "attribute": "string",
+              "kind": "string",
+              "value": "double",
+              "lower": "double",
+              "upper": "double",
+              "unit_of_measure": "string",
+              "source": "string"
+            }
+          },
+          "aliases": {
+            "columns": {
+              "frame": ["fuel", "carrier", "fuel", "carrier", "carrier"],
+              "member": ["Anthracite", "Coal", "Electricity", "Electricity", "Electricity"],
+              "alias": ["hard coal", "coal", "elc", "elc", "power"],
+              "source": ["example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "alias": "string",
+              "source": "string"
+            }
+          }
+        },
+        "steps": [],
+        "print": ["<summary of NestedScale 'fuels'>", "  frames:         group (3) / phase (3) / carrier (5) / fuel (9)", "  leaves:         9", "  unassigned:     phase (1)", "  nesting:        group > phase: CROSS-CUTTING (3 offender(s))", "  nesting:        phase > carrier: CROSS-CUTTING (1 offender(s))", "  nesting:        carrier > fuel: nested", "  attributes:     lhv at group: 1 (example)", "  attributes:     ef_co2 at carrier: 1 (example)", "  attributes:     lhv at carrier: 1 (example)", "  attributes:     ef_co2 at fuel: 1 (example)", "  attributes:     lhv at fuel: 2 (example)", "  aliases:        example (5)"],
+        "attributes": [
+          {
+            "attribute": "lhv",
+            "frame": "group",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "fuel",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "fuel",
+            "source": "example",
+            "n": 2
+          }
+        ],
+        "aliases": [
+          {
+            "source": "example",
+            "n": 5
+          }
+        ],
+        "labels": []
+      },
+      {
+        "scale": {
+          "build": "scale_from_leaftable",
+          "leaftable": {
+            "group": ["Fossil", "Fossil", "Fossil", "Fossil", "Fossil", "Bio", "Bio", "Bio", "Power"],
+            "phase": ["solid", "solid", "liquid", "liquid", "gas", "solid", "liquid", "gas", null],
+            "carrier": ["Coal", "Coal", "Oil", "Oil", "Gas", "Biomass", "Biomass", "Biomass", "Electricity"],
+            "fuel": ["Anthracite", "Lignite", "Diesel", "Gasoline", "NaturalGas", "Wood", "Biodiesel", "Biogas", "Electricity"]
+          },
+          "frames": ["group", "phase", "carrier", "fuel"],
+          "leaf": "fuel",
+          "name": "fuels",
+          "attributes": {
+            "columns": {
+              "frame": ["fuel", "fuel", "carrier", "group", "fuel", "carrier"],
+              "member": ["Anthracite", "Lignite", "Oil", "Bio", "Anthracite", "Gas"],
+              "attribute": ["lhv", "lhv", "lhv", "lhv", "ef_co2", "ef_co2"],
+              "kind": ["property", "property", "property", "property", "factor", "factor"],
+              "value": [26.7, 11.9, 42.5, 15, 98300, 56100],
+              "lower": [21.6, 5.5, 40, 7.9, 94600, 54300],
+              "upper": [32.2, 21.6, 45, 31, 101000, 58300],
+              "unit_of_measure": ["GJ/t", "GJ/t", "GJ/t", "GJ/t", "kg/TJ", "kg/TJ"],
+              "source": ["example", "example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "attribute": "string",
+              "kind": "string",
+              "value": "double",
+              "lower": "double",
+              "upper": "double",
+              "unit_of_measure": "string",
+              "source": "string"
+            }
+          },
+          "aliases": {
+            "columns": {
+              "frame": ["fuel", "carrier", "fuel", "carrier", "carrier"],
+              "member": ["Anthracite", "Coal", "Electricity", "Electricity", "Electricity"],
+              "alias": ["hard coal", "coal", "elc", "elc", "power"],
+              "source": ["example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "alias": "string",
+              "source": "string"
+            }
+          },
+          "labels": {
+            "columns": {
+              "frame": ["carrier", "carrier", "carrier", "fuel", "group", "carrier"],
+              "member": ["Coal", "Oil", null, "Diesel", "Bio", "Coal"],
+              "variant": ["name", "name", "name", "name", "name", "short"],
+              "label": ["Hard and brown coal", "Crude and products", "Energy carrier", "Diesel oil", "Biogenic", "coal"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "variant": "string",
+              "label": "string"
+            }
+          }
+        },
+        "steps": [],
+        "print": ["<summary of NestedScale 'fuels'>", "  frames:         group (3) / phase (3) / carrier (5) / fuel (9)", "  leaves:         9", "  unassigned:     phase (1)", "  nesting:        group > phase: CROSS-CUTTING (3 offender(s))", "  nesting:        phase > carrier: CROSS-CUTTING (1 offender(s))", "  nesting:        carrier > fuel: nested", "  attributes:     lhv at group: 1 (example)", "  attributes:     ef_co2 at carrier: 1 (example)", "  attributes:     lhv at carrier: 1 (example)", "  attributes:     ef_co2 at fuel: 1 (example)", "  attributes:     lhv at fuel: 2 (example)", "  aliases:        example (5)", "  labels:         group [name] (1), carrier [name] (3), fuel [name] (1), carrier [short] (1)"],
+        "attributes": [
+          {
+            "attribute": "lhv",
+            "frame": "group",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "fuel",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "fuel",
+            "source": "example",
+            "n": 2
+          }
+        ],
+        "aliases": [
+          {
+            "source": "example",
+            "n": 5
+          }
+        ],
+        "labels": [
+          {
+            "frame": "group",
+            "variant": "name",
+            "n": 1
+          },
+          {
+            "frame": "carrier",
+            "variant": "name",
+            "n": 3
+          },
+          {
+            "frame": "fuel",
+            "variant": "name",
+            "n": 1
+          },
+          {
+            "frame": "carrier",
+            "variant": "short",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "scale": {
+          "build": "scale_from_leaftable",
+          "leaftable": {
+            "group": ["Fossil", "Fossil", "Fossil", "Fossil", "Fossil", "Bio", "Bio", "Bio", "Power"],
+            "phase": ["solid", "solid", "liquid", "liquid", "gas", "solid", "liquid", "gas", null],
+            "carrier": ["Coal", "Coal", "Oil", "Oil", "Gas", "Biomass", "Biomass", "Biomass", "Electricity"],
+            "fuel": ["Anthracite", "Lignite", "Diesel", "Gasoline", "NaturalGas", "Wood", "Biodiesel", "Biogas", "Electricity"]
+          },
+          "frames": ["group", "phase", "carrier", "fuel"],
+          "leaf": "fuel",
+          "name": "fuels",
+          "attributes": {
+            "columns": {
+              "frame": ["fuel", "fuel", "carrier", "group", "fuel", "carrier"],
+              "member": ["Anthracite", "Lignite", "Oil", "Bio", "Anthracite", "Gas"],
+              "attribute": ["lhv", "lhv", "lhv", "lhv", "ef_co2", "ef_co2"],
+              "kind": ["property", "property", "property", "property", "factor", "factor"],
+              "value": [26.7, 11.9, 42.5, 15, 98300, 56100],
+              "lower": [21.6, 5.5, 40, 7.9, 94600, 54300],
+              "upper": [32.2, 21.6, 45, 31, 101000, 58300],
+              "unit_of_measure": ["GJ/t", "GJ/t", "GJ/t", "GJ/t", "kg/TJ", "kg/TJ"],
+              "source": ["example", "example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "attribute": "string",
+              "kind": "string",
+              "value": "double",
+              "lower": "double",
+              "upper": "double",
+              "unit_of_measure": "string",
+              "source": "string"
+            }
+          },
+          "aliases": {
+            "columns": {
+              "frame": ["fuel", "carrier", "fuel", "carrier", "carrier"],
+              "member": ["Anthracite", "Coal", "Electricity", "Electricity", "Electricity"],
+              "alias": ["hard coal", "coal", "elc", "elc", "power"],
+              "source": ["example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "alias": "string",
+              "source": "string"
+            }
+          },
+          "labels": {
+            "columns": {
+              "frame": ["carrier", "carrier", "carrier", "fuel", "group", "carrier"],
+              "member": ["Coal", "Oil", null, "Diesel", "Bio", "Coal"],
+              "variant": ["name", "name", "name", "name", "name", "short"],
+              "label": ["Hard and brown coal", "Crude and products", "Energy carrier", "Diesel oil", "Biogenic", "coal"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "variant": "string",
+              "label": "string"
+            }
+          }
+        },
+        "steps": [
+          {
+            "fn": "attach_labels_scale",
+            "args": {
+              "1": {
+                "columns": {
+                  "frame": ["phase", "phase", "phase"],
+                  "member": ["solid", "gas", null],
+                  "label": ["Solid", "Gaseous", "Phase"]
+                },
+                "types": {
+                  "frame": "string",
+                  "member": "string",
+                  "label": "string"
+                }
+              },
+              "variant": "short"
+            }
+          }
+        ],
+        "print": ["<summary of NestedScale 'fuels'>", "  frames:         group (3) / phase (3) / carrier (5) / fuel (9)", "  leaves:         9", "  unassigned:     phase (1)", "  nesting:        group > phase: CROSS-CUTTING (3 offender(s))", "  nesting:        phase > carrier: CROSS-CUTTING (1 offender(s))", "  nesting:        carrier > fuel: nested", "  attributes:     lhv at group: 1 (example)", "  attributes:     ef_co2 at carrier: 1 (example)", "  attributes:     lhv at carrier: 1 (example)", "  attributes:     ef_co2 at fuel: 1 (example)", "  attributes:     lhv at fuel: 2 (example)", "  aliases:        example (5)", "  labels:         group [name] (1), carrier [name] (3), fuel [name] (1), phase [short] (3), carrier [short] (1)"],
+        "attributes": [
+          {
+            "attribute": "lhv",
+            "frame": "group",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "fuel",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "fuel",
+            "source": "example",
+            "n": 2
+          }
+        ],
+        "aliases": [
+          {
+            "source": "example",
+            "n": 5
+          }
+        ],
+        "labels": [
+          {
+            "frame": "group",
+            "variant": "name",
+            "n": 1
+          },
+          {
+            "frame": "carrier",
+            "variant": "name",
+            "n": 3
+          },
+          {
+            "frame": "fuel",
+            "variant": "name",
+            "n": 1
+          },
+          {
+            "frame": "phase",
+            "variant": "short",
+            "n": 3
+          },
+          {
+            "frame": "carrier",
+            "variant": "short",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "scale": {
+          "build": "scale_from_leaftable",
+          "leaftable": {
+            "group": ["Fossil", "Fossil", "Fossil", "Fossil", "Fossil", "Bio", "Bio", "Bio", "Power"],
+            "phase": ["solid", "solid", "liquid", "liquid", "gas", "solid", "liquid", "gas", null],
+            "carrier": ["Coal", "Coal", "Oil", "Oil", "Gas", "Biomass", "Biomass", "Biomass", "Electricity"],
+            "fuel": ["Anthracite", "Lignite", "Diesel", "Gasoline", "NaturalGas", "Wood", "Biodiesel", "Biogas", "Electricity"]
+          },
+          "frames": ["group", "phase", "carrier", "fuel"],
+          "leaf": "fuel",
+          "name": "fuels",
+          "attributes": {
+            "columns": {
+              "frame": ["fuel", "fuel", "carrier", "group", "fuel", "carrier"],
+              "member": ["Anthracite", "Lignite", "Oil", "Bio", "Anthracite", "Gas"],
+              "attribute": ["lhv", "lhv", "lhv", "lhv", "ef_co2", "ef_co2"],
+              "kind": ["property", "property", "property", "property", "factor", "factor"],
+              "value": [26.7, 11.9, 42.5, 15, 98300, 56100],
+              "lower": [21.6, 5.5, 40, 7.9, 94600, 54300],
+              "upper": [32.2, 21.6, 45, 31, 101000, 58300],
+              "unit_of_measure": ["GJ/t", "GJ/t", "GJ/t", "GJ/t", "kg/TJ", "kg/TJ"],
+              "source": ["example", "example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "attribute": "string",
+              "kind": "string",
+              "value": "double",
+              "lower": "double",
+              "upper": "double",
+              "unit_of_measure": "string",
+              "source": "string"
+            }
+          },
+          "aliases": {
+            "columns": {
+              "frame": ["fuel", "carrier", "fuel", "carrier", "carrier"],
+              "member": ["Anthracite", "Coal", "Electricity", "Electricity", "Electricity"],
+              "alias": ["hard coal", "coal", "elc", "elc", "power"],
+              "source": ["example", "example", "example", "example", "example"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "alias": "string",
+              "source": "string"
+            }
+          },
+          "labels": {
+            "columns": {
+              "frame": ["carrier", "carrier", "carrier", "fuel", "group", "carrier"],
+              "member": ["Coal", "Oil", null, "Diesel", "Bio", "Coal"],
+              "variant": ["name", "name", "name", "name", "name", "short"],
+              "label": ["Hard and brown coal", "Crude and products", "Energy carrier", "Diesel oil", "Biogenic", "coal"]
+            },
+            "types": {
+              "frame": "string",
+              "member": "string",
+              "variant": "string",
+              "label": "string"
+            }
+          }
+        },
+        "steps": [
+          {
+            "fn": "filter_scale",
+            "args": [
+              "group",
+              "Fossil"
+            ]
+          }
+        ],
+        "print": ["<summary of NestedScale 'fuels[group:Fossil]'>", "  frames:         group (1) / phase (3) / carrier (3) / fuel (5)", "  leaves:         5", "  nesting:        group > phase: nested", "  nesting:        phase > carrier: nested", "  nesting:        carrier > fuel: nested", "  attributes:     ef_co2 at carrier: 1 (example)", "  attributes:     lhv at carrier: 1 (example)", "  attributes:     ef_co2 at fuel: 1 (example)", "  attributes:     lhv at fuel: 2 (example)", "  aliases:        example (2)", "  labels:         carrier [name] (3), fuel [name] (1), carrier [short] (1)"],
+        "attributes": [
+          {
+            "attribute": "ef_co2",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "carrier",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "ef_co2",
+            "frame": "fuel",
+            "source": "example",
+            "n": 1
+          },
+          {
+            "attribute": "lhv",
+            "frame": "fuel",
+            "source": "example",
+            "n": 2
+          }
+        ],
+        "aliases": [
+          {
+            "source": "example",
+            "n": 2
+          }
+        ],
+        "labels": [
+          {
+            "frame": "carrier",
+            "variant": "name",
+            "n": 3
+          },
+          {
+            "frame": "fuel",
+            "variant": "name",
+            "n": 1
+          },
+          {
+            "frame": "carrier",
+            "variant": "short",
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "products": [
+      {
+        "axes": {
+          "a": {
+            "build": "scale_example",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          },
+          "b": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "",
+        "desc": "",
+        "keys": null,
+        "filter": null,
+        "format": "<ScaleProduct[a x b] leaves=28>",
+        "print": ["ScaleProduct: <unnamed> ", "Axes (2):", "  a : NestedScale 'example'  sector/class/group/item  leaves 7  key: item", "  b : NestedScale 'example2'  era/period  leaves 4  key: period", "Leaves: 7 x 4 = 28  (not materialised)"],
+        "summary": ["<summary of ScaleProduct>", "  axes:           2", "    a -> 'example'  4 frames, 7 leaves, key `item`", "    b -> 'example2'  2 frames, 4 leaves, key `period`", "  leaves:         28"],
+        "summary_axes": [
+          {
+            "axis": "a",
+            "scale": "example",
+            "frames": 4,
+            "leaves": 7,
+            "key": "item",
+            "coverage": 1
+          },
+          {
+            "axis": "b",
+            "scale": "example2",
+            "frames": 2,
+            "leaves": 4,
+            "key": "period",
+            "coverage": 1
+          }
+        ],
+        "total": 28,
+        "coverage": {
+          "a": 1,
+          "b": 1
+        },
+        "joint_coverage": 1,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "a": 7,
+            "b": 4
+          },
+          "total": 28
+        },
+        "product_keys": {
+          "a": "item",
+          "b": "period"
+        }
+      },
+      {
+        "axes": {
+          "time": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          },
+          "space": {
+            "build": "scale_example",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "grid",
+        "desc": "Two axes",
+        "keys": {
+          "time": "t"
+        },
+        "filter": null,
+        "format": "<ScaleProduct[time x space] leaves=28>",
+        "print": ["ScaleProduct: grid ", "Description: Two axes ", "Axes (2):", "  time  : NestedScale 'example2'  era/period  leaves 4  key: t", "  space : NestedScale 'example'  sector/class/group/item  leaves 7  key: item", "Leaves: 4 x 7 = 28  (not materialised)"],
+        "summary": ["<summary of ScaleProduct 'grid'>", "  desc:           Two axes", "  axes:           2", "    time -> 'example2'  2 frames, 4 leaves, key `t`", "    space -> 'example'  4 frames, 7 leaves, key `item`", "  leaves:         28"],
+        "summary_axes": [
+          {
+            "axis": "time",
+            "scale": "example2",
+            "frames": 2,
+            "leaves": 4,
+            "key": "t",
+            "coverage": 1
+          },
+          {
+            "axis": "space",
+            "scale": "example",
+            "frames": 4,
+            "leaves": 7,
+            "key": "item",
+            "coverage": 1
+          }
+        ],
+        "total": 28,
+        "coverage": {
+          "time": 1,
+          "space": 1
+        },
+        "joint_coverage": 1,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "time": 4,
+            "space": 7
+          },
+          "total": 28
+        },
+        "product_keys": {
+          "time": "t",
+          "space": "item"
+        }
+      },
+      {
+        "axes": {
+          "a": {
+            "build": "scale_example",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          },
+          "b": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "",
+        "desc": "",
+        "keys": null,
+        "filter": {
+          "a": {
+            "frame": "sector",
+            "member": "P"
+          }
+        },
+        "format": "<ScaleProduct[a x b] leaves=16>",
+        "print": ["ScaleProduct: <unnamed> ", "Axes (2):", "  a : NestedScale 'example[sector:P]'  sector/class/group/item  leaves 4  key: item", "  b : NestedScale 'example2'  era/period  leaves 4  key: period", "Leaves: 4 x 4 = 16  (not materialised)", "Coverage: a 32.3% x b 100.0% = 32.3%"],
+        "summary": ["<summary of ScaleProduct>", "  axes:           2", "    a -> 'example[sector:P]'  4 frames, 4 leaves, key `item`  [32.3% covered]", "    b -> 'example2'  2 frames, 4 leaves, key `period`", "  leaves:         16", "  joint coverage: 32.3%"],
+        "summary_axes": [
+          {
+            "axis": "a",
+            "scale": "example[sector:P]",
+            "frames": 4,
+            "leaves": 4,
+            "key": "item",
+            "coverage": 0.32258064516129
+          },
+          {
+            "axis": "b",
+            "scale": "example2",
+            "frames": 2,
+            "leaves": 4,
+            "key": "period",
+            "coverage": 1
+          }
+        ],
+        "total": 16,
+        "coverage": {
+          "a": 0.32258064516129,
+          "b": 1
+        },
+        "joint_coverage": 0.32258064516129,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "a": 4,
+            "b": 4
+          },
+          "total": 16
+        },
+        "product_keys": {
+          "a": "item",
+          "b": "period"
+        }
+      },
+      {
+        "axes": {
+          "a": {
+            "build": "scale_example",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          },
+          "b": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "",
+        "desc": "",
+        "keys": null,
+        "filter": {
+          "a": {
+            "frame": "sector",
+            "member": "P"
+          },
+          "b": {
+            "frame": "era",
+            "member": "E1"
+          }
+        },
+        "format": "<ScaleProduct[a x b] leaves=8>",
+        "print": ["ScaleProduct: <unnamed> ", "Axes (2):", "  a : NestedScale 'example[sector:P]'  sector/class/group/item  leaves 4  key: item", "  b : NestedScale 'example2[era:E1]'  era/period  leaves 2  key: period", "Leaves: 4 x 2 = 8  (not materialised)", "Coverage: a 32.3% x b 40.0% = 12.9%"],
+        "summary": ["<summary of ScaleProduct>", "  axes:           2", "    a -> 'example[sector:P]'  4 frames, 4 leaves, key `item`  [32.3% covered]", "    b -> 'example2[era:E1]'  2 frames, 2 leaves, key `period`  [40.0% covered]", "  leaves:         8", "  joint coverage: 12.9%"],
+        "summary_axes": [
+          {
+            "axis": "a",
+            "scale": "example[sector:P]",
+            "frames": 4,
+            "leaves": 4,
+            "key": "item",
+            "coverage": 0.32258064516129
+          },
+          {
+            "axis": "b",
+            "scale": "example2[era:E1]",
+            "frames": 2,
+            "leaves": 2,
+            "key": "period",
+            "coverage": 0.4
+          }
+        ],
+        "total": 8,
+        "coverage": {
+          "a": 0.32258064516129,
+          "b": 0.4
+        },
+        "joint_coverage": 0.129032258064516,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "a": 4,
+            "b": 2
+          },
+          "total": 8
+        },
+        "product_keys": {
+          "a": "item",
+          "b": "period"
+        }
+      },
+      {
+        "axes": {
+          "first": {
+            "build": "scale_from_leaftable",
+            "leaftable": {
+              "g": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b"],
+              "i": ["i0001", "i0002", "i0003", "i0004", "i0005", "i0006", "i0007", "i0008", "i0009", "i0010", "i0011", "i0012", "i0013", "i0014", "i0015", "i0016", "i0017", "i0018", "i0019", "i0020", "i0021", "i0022", "i0023", "i0024", "i0025", "i0026", "i0027", "i0028", "i0029", "i0030", "i0031", "i0032", "i0033", "i0034", "i0035", "i0036", "i0037", "i0038", "i0039", "i0040", "i0041", "i0042", "i0043", "i0044", "i0045", "i0046", "i0047", "i0048", "i0049", "i0050", "i0051", "i0052", "i0053", "i0054", "i0055", "i0056", "i0057", "i0058", "i0059", "i0060", "i0061", "i0062", "i0063", "i0064", "i0065", "i0066", "i0067", "i0068", "i0069", "i0070", "i0071", "i0072", "i0073", "i0074", "i0075", "i0076", "i0077", "i0078", "i0079", "i0080", "i0081", "i0082", "i0083", "i0084", "i0085", "i0086", "i0087", "i0088", "i0089", "i0090", "i0091", "i0092", "i0093", "i0094", "i0095", "i0096", "i0097", "i0098", "i0099", "i0100", "i0101", "i0102", "i0103", "i0104", "i0105", "i0106", "i0107", "i0108", "i0109", "i0110", "i0111", "i0112", "i0113", "i0114", "i0115", "i0116", "i0117", "i0118", "i0119", "i0120", "i0121", "i0122", "i0123", "i0124", "i0125", "i0126", "i0127", "i0128", "i0129", "i0130", "i0131", "i0132", "i0133", "i0134", "i0135", "i0136", "i0137", "i0138", "i0139", "i0140", "i0141", "i0142", "i0143", "i0144", "i0145", "i0146", "i0147", "i0148", "i0149", "i0150", "i0151", "i0152", "i0153", "i0154", "i0155", "i0156", "i0157", "i0158", "i0159", "i0160", "i0161", "i0162", "i0163", "i0164", "i0165", "i0166", "i0167", "i0168", "i0169", "i0170", "i0171", "i0172", "i0173", "i0174", "i0175", "i0176", "i0177", "i0178", "i0179", "i0180", "i0181", "i0182", "i0183", "i0184", "i0185", "i0186", "i0187", "i0188", "i0189", "i0190", "i0191", "i0192", "i0193", "i0194", "i0195", "i0196", "i0197", "i0198", "i0199", "i0200", "i0201", "i0202", "i0203", "i0204", "i0205", "i0206", "i0207", "i0208", "i0209", "i0210", "i0211", "i0212", "i0213", "i0214", "i0215", "i0216", "i0217", "i0218", "i0219", "i0220", "i0221", "i0222", "i0223", "i0224", "i0225", "i0226", "i0227", "i0228", "i0229", "i0230", "i0231", "i0232", "i0233", "i0234", "i0235", "i0236", "i0237", "i0238", "i0239", "i0240", "i0241", "i0242", "i0243", "i0244", "i0245", "i0246", "i0247", "i0248", "i0249", "i0250", "i0251", "i0252", "i0253", "i0254", "i0255", "i0256", "i0257", "i0258", "i0259", "i0260", "i0261", "i0262", "i0263", "i0264", "i0265", "i0266", "i0267", "i0268", "i0269", "i0270", "i0271", "i0272", "i0273", "i0274", "i0275", "i0276", "i0277", "i0278", "i0279", "i0280", "i0281", "i0282", "i0283", "i0284", "i0285", "i0286", "i0287", "i0288", "i0289", "i0290", "i0291", "i0292", "i0293", "i0294", "i0295", "i0296", "i0297", "i0298", "i0299", "i0300", "i0301", "i0302", "i0303", "i0304", "i0305", "i0306", "i0307", "i0308", "i0309", "i0310", "i0311", "i0312", "i0313", "i0314", "i0315", "i0316", "i0317", "i0318", "i0319", "i0320", "i0321", "i0322", "i0323", "i0324", "i0325", "i0326", "i0327", "i0328", "i0329", "i0330", "i0331", "i0332", "i0333", "i0334", "i0335", "i0336", "i0337", "i0338", "i0339", "i0340", "i0341", "i0342", "i0343", "i0344", "i0345", "i0346", "i0347", "i0348", "i0349", "i0350", "i0351", "i0352", "i0353", "i0354", "i0355", "i0356", "i0357", "i0358", "i0359", "i0360", "i0361", "i0362", "i0363", "i0364", "i0365", "i0366", "i0367", "i0368", "i0369", "i0370", "i0371", "i0372", "i0373", "i0374", "i0375", "i0376", "i0377", "i0378", "i0379", "i0380", "i0381", "i0382", "i0383", "i0384", "i0385", "i0386", "i0387", "i0388", "i0389", "i0390", "i0391", "i0392", "i0393", "i0394", "i0395", "i0396", "i0397", "i0398", "i0399", "i0400", "i0401", "i0402", "i0403", "i0404", "i0405", "i0406", "i0407", "i0408", "i0409", "i0410", "i0411", "i0412", "i0413", "i0414", "i0415", "i0416", "i0417", "i0418", "i0419", "i0420", "i0421", "i0422", "i0423", "i0424", "i0425", "i0426", "i0427", "i0428", "i0429", "i0430", "i0431", "i0432", "i0433", "i0434", "i0435", "i0436", "i0437", "i0438", "i0439", "i0440", "i0441", "i0442", "i0443", "i0444", "i0445", "i0446", "i0447", "i0448", "i0449", "i0450", "i0451", "i0452", "i0453", "i0454", "i0455", "i0456", "i0457", "i0458", "i0459", "i0460", "i0461", "i0462", "i0463", "i0464", "i0465", "i0466", "i0467", "i0468", "i0469", "i0470", "i0471", "i0472", "i0473", "i0474", "i0475", "i0476", "i0477", "i0478", "i0479", "i0480", "i0481", "i0482", "i0483", "i0484", "i0485", "i0486", "i0487", "i0488", "i0489", "i0490", "i0491", "i0492", "i0493", "i0494", "i0495", "i0496", "i0497", "i0498", "i0499", "i0500", "i0501", "i0502", "i0503", "i0504", "i0505", "i0506", "i0507", "i0508", "i0509", "i0510", "i0511", "i0512", "i0513", "i0514", "i0515", "i0516", "i0517", "i0518", "i0519", "i0520", "i0521", "i0522", "i0523", "i0524", "i0525", "i0526", "i0527", "i0528", "i0529", "i0530", "i0531", "i0532", "i0533", "i0534", "i0535", "i0536", "i0537", "i0538", "i0539", "i0540", "i0541", "i0542", "i0543", "i0544", "i0545", "i0546", "i0547", "i0548", "i0549", "i0550", "i0551", "i0552", "i0553", "i0554", "i0555", "i0556", "i0557", "i0558", "i0559", "i0560", "i0561", "i0562", "i0563", "i0564", "i0565", "i0566", "i0567", "i0568", "i0569", "i0570", "i0571", "i0572", "i0573", "i0574", "i0575", "i0576", "i0577", "i0578", "i0579", "i0580", "i0581", "i0582", "i0583", "i0584", "i0585", "i0586", "i0587", "i0588", "i0589", "i0590", "i0591", "i0592", "i0593", "i0594", "i0595", "i0596", "i0597", "i0598", "i0599", "i0600", "i0601", "i0602", "i0603", "i0604", "i0605", "i0606", "i0607", "i0608", "i0609", "i0610", "i0611", "i0612", "i0613", "i0614", "i0615", "i0616", "i0617", "i0618", "i0619", "i0620", "i0621", "i0622", "i0623", "i0624", "i0625", "i0626", "i0627", "i0628", "i0629", "i0630", "i0631", "i0632", "i0633", "i0634", "i0635", "i0636", "i0637", "i0638", "i0639", "i0640", "i0641", "i0642", "i0643", "i0644", "i0645", "i0646", "i0647", "i0648", "i0649", "i0650", "i0651", "i0652", "i0653", "i0654", "i0655", "i0656", "i0657", "i0658", "i0659", "i0660", "i0661", "i0662", "i0663", "i0664", "i0665", "i0666", "i0667", "i0668", "i0669", "i0670", "i0671", "i0672", "i0673", "i0674", "i0675", "i0676", "i0677", "i0678", "i0679", "i0680", "i0681", "i0682", "i0683", "i0684", "i0685", "i0686", "i0687", "i0688", "i0689", "i0690", "i0691", "i0692", "i0693", "i0694", "i0695", "i0696", "i0697", "i0698", "i0699", "i0700", "i0701", "i0702", "i0703", "i0704", "i0705", "i0706", "i0707", "i0708", "i0709", "i0710", "i0711", "i0712", "i0713", "i0714", "i0715", "i0716", "i0717", "i0718", "i0719", "i0720", "i0721", "i0722", "i0723", "i0724", "i0725", "i0726", "i0727", "i0728", "i0729", "i0730", "i0731", "i0732", "i0733", "i0734", "i0735", "i0736", "i0737", "i0738", "i0739", "i0740", "i0741", "i0742", "i0743", "i0744", "i0745", "i0746", "i0747", "i0748", "i0749", "i0750", "i0751", "i0752", "i0753", "i0754", "i0755", "i0756", "i0757", "i0758", "i0759", "i0760", "i0761", "i0762", "i0763", "i0764", "i0765", "i0766", "i0767", "i0768", "i0769", "i0770", "i0771", "i0772", "i0773", "i0774", "i0775", "i0776", "i0777", "i0778", "i0779", "i0780", "i0781", "i0782", "i0783", "i0784", "i0785", "i0786", "i0787", "i0788", "i0789", "i0790", "i0791", "i0792", "i0793", "i0794", "i0795", "i0796", "i0797", "i0798", "i0799", "i0800", "i0801", "i0802", "i0803", "i0804", "i0805", "i0806", "i0807", "i0808", "i0809", "i0810", "i0811", "i0812", "i0813", "i0814", "i0815", "i0816", "i0817", "i0818", "i0819", "i0820", "i0821", "i0822", "i0823", "i0824", "i0825", "i0826", "i0827", "i0828", "i0829", "i0830", "i0831", "i0832", "i0833", "i0834", "i0835", "i0836", "i0837", "i0838", "i0839", "i0840", "i0841", "i0842", "i0843", "i0844", "i0845", "i0846", "i0847", "i0848", "i0849", "i0850", "i0851", "i0852", "i0853", "i0854", "i0855", "i0856", "i0857", "i0858", "i0859", "i0860", "i0861", "i0862", "i0863", "i0864", "i0865", "i0866", "i0867", "i0868", "i0869", "i0870", "i0871", "i0872", "i0873", "i0874", "i0875", "i0876", "i0877", "i0878", "i0879", "i0880", "i0881", "i0882", "i0883", "i0884", "i0885", "i0886", "i0887", "i0888", "i0889", "i0890", "i0891", "i0892", "i0893", "i0894", "i0895", "i0896", "i0897", "i0898", "i0899", "i0900", "i0901", "i0902", "i0903", "i0904", "i0905", "i0906", "i0907", "i0908", "i0909", "i0910", "i0911", "i0912", "i0913", "i0914", "i0915", "i0916", "i0917", "i0918", "i0919", "i0920", "i0921", "i0922", "i0923", "i0924", "i0925", "i0926", "i0927", "i0928", "i0929", "i0930", "i0931", "i0932", "i0933", "i0934", "i0935", "i0936", "i0937", "i0938", "i0939", "i0940", "i0941", "i0942", "i0943", "i0944", "i0945", "i0946", "i0947", "i0948", "i0949", "i0950", "i0951", "i0952", "i0953", "i0954", "i0955", "i0956", "i0957", "i0958", "i0959", "i0960", "i0961", "i0962", "i0963", "i0964", "i0965", "i0966", "i0967", "i0968", "i0969", "i0970", "i0971", "i0972", "i0973", "i0974", "i0975", "i0976", "i0977", "i0978", "i0979", "i0980", "i0981", "i0982", "i0983", "i0984", "i0985", "i0986", "i0987", "i0988", "i0989", "i0990", "i0991", "i0992", "i0993", "i0994", "i0995", "i0996", "i0997", "i0998", "i0999", "i1000", "i1001", "i1002", "i1003", "i1004", "i1005", "i1006", "i1007", "i1008", "i1009", "i1010", "i1011", "i1012", "i1013", "i1014", "i1015", "i1016", "i1017", "i1018", "i1019", "i1020", "i1021", "i1022", "i1023", "i1024", "i1025", "i1026", "i1027", "i1028", "i1029", "i1030", "i1031", "i1032", "i1033", "i1034", "i1035", "i1036", "i1037", "i1038", "i1039", "i1040", "i1041", "i1042", "i1043", "i1044", "i1045", "i1046", "i1047", "i1048", "i1049", "i1050", "i1051", "i1052", "i1053", "i1054", "i1055", "i1056", "i1057", "i1058", "i1059", "i1060", "i1061", "i1062", "i1063", "i1064", "i1065", "i1066", "i1067", "i1068", "i1069", "i1070", "i1071", "i1072", "i1073", "i1074", "i1075", "i1076", "i1077", "i1078", "i1079", "i1080", "i1081", "i1082", "i1083", "i1084", "i1085", "i1086", "i1087", "i1088", "i1089", "i1090", "i1091", "i1092", "i1093", "i1094", "i1095", "i1096", "i1097", "i1098", "i1099", "i1100", "i1101", "i1102", "i1103", "i1104", "i1105", "i1106", "i1107", "i1108", "i1109", "i1110", "i1111", "i1112", "i1113", "i1114", "i1115", "i1116", "i1117", "i1118", "i1119", "i1120", "i1121", "i1122", "i1123", "i1124", "i1125", "i1126", "i1127", "i1128", "i1129", "i1130", "i1131", "i1132", "i1133", "i1134", "i1135", "i1136", "i1137", "i1138", "i1139", "i1140", "i1141", "i1142", "i1143", "i1144", "i1145", "i1146", "i1147", "i1148", "i1149", "i1150", "i1151", "i1152", "i1153", "i1154", "i1155", "i1156", "i1157", "i1158", "i1159", "i1160", "i1161", "i1162", "i1163", "i1164", "i1165", "i1166", "i1167", "i1168", "i1169", "i1170", "i1171", "i1172", "i1173", "i1174", "i1175", "i1176", "i1177", "i1178", "i1179", "i1180", "i1181", "i1182", "i1183", "i1184", "i1185", "i1186", "i1187", "i1188", "i1189", "i1190", "i1191", "i1192", "i1193", "i1194", "i1195", "i1196", "i1197", "i1198", "i1199", "i1200"]
+            },
+            "frames": ["g", "i"],
+            "leaf": "i",
+            "name": "big"
+          },
+          "b": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "",
+        "desc": "",
+        "keys": null,
+        "filter": null,
+        "format": "<ScaleProduct[first x b] leaves=4,800>",
+        "print": ["ScaleProduct: <unnamed> ", "Axes (2):", "  first : NestedScale 'big'  g/i  leaves 1,200  key: i", "  b     : NestedScale 'example2'  era/period  leaves 4  key: period", "Leaves: 1,200 x     4 = 4,800  (not materialised)"],
+        "summary": ["<summary of ScaleProduct>", "  axes:           2", "    first -> 'big'  2 frames, 1,200 leaves, key `i`", "    b -> 'example2'  2 frames, 4 leaves, key `period`", "  leaves:         4,800"],
+        "summary_axes": [
+          {
+            "axis": "first",
+            "scale": "big",
+            "frames": 2,
+            "leaves": 1200,
+            "key": "i",
+            "coverage": 1
+          },
+          {
+            "axis": "b",
+            "scale": "example2",
+            "frames": 2,
+            "leaves": 4,
+            "key": "period",
+            "coverage": 1
+          }
+        ],
+        "total": 4800,
+        "coverage": {
+          "first": 1,
+          "b": 1
+        },
+        "joint_coverage": 1,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "first": 1200,
+            "b": 4
+          },
+          "total": 4800
+        },
+        "product_keys": {
+          "first": "i",
+          "b": "period"
+        }
+      },
+      {
+        "axes": {
+          "a": {
+            "build": "scale_from_leaftable",
+            "leaftable": {
+              "g": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b"],
+              "i": ["i0001", "i0002", "i0003", "i0004", "i0005", "i0006", "i0007", "i0008", "i0009", "i0010", "i0011", "i0012", "i0013", "i0014", "i0015", "i0016", "i0017", "i0018", "i0019", "i0020", "i0021", "i0022", "i0023", "i0024", "i0025", "i0026", "i0027", "i0028", "i0029", "i0030", "i0031", "i0032", "i0033", "i0034", "i0035", "i0036", "i0037", "i0038", "i0039", "i0040", "i0041", "i0042", "i0043", "i0044", "i0045", "i0046", "i0047", "i0048", "i0049", "i0050", "i0051", "i0052", "i0053", "i0054", "i0055", "i0056", "i0057", "i0058", "i0059", "i0060", "i0061", "i0062", "i0063", "i0064", "i0065", "i0066", "i0067", "i0068", "i0069", "i0070", "i0071", "i0072", "i0073", "i0074", "i0075", "i0076", "i0077", "i0078", "i0079", "i0080", "i0081", "i0082", "i0083", "i0084", "i0085", "i0086", "i0087", "i0088", "i0089", "i0090", "i0091", "i0092", "i0093", "i0094", "i0095", "i0096", "i0097", "i0098", "i0099", "i0100", "i0101", "i0102", "i0103", "i0104", "i0105", "i0106", "i0107", "i0108", "i0109", "i0110", "i0111", "i0112", "i0113", "i0114", "i0115", "i0116", "i0117", "i0118", "i0119", "i0120", "i0121", "i0122", "i0123", "i0124", "i0125", "i0126", "i0127", "i0128", "i0129", "i0130", "i0131", "i0132", "i0133", "i0134", "i0135", "i0136", "i0137", "i0138", "i0139", "i0140", "i0141", "i0142", "i0143", "i0144", "i0145", "i0146", "i0147", "i0148", "i0149", "i0150", "i0151", "i0152", "i0153", "i0154", "i0155", "i0156", "i0157", "i0158", "i0159", "i0160", "i0161", "i0162", "i0163", "i0164", "i0165", "i0166", "i0167", "i0168", "i0169", "i0170", "i0171", "i0172", "i0173", "i0174", "i0175", "i0176", "i0177", "i0178", "i0179", "i0180", "i0181", "i0182", "i0183", "i0184", "i0185", "i0186", "i0187", "i0188", "i0189", "i0190", "i0191", "i0192", "i0193", "i0194", "i0195", "i0196", "i0197", "i0198", "i0199", "i0200", "i0201", "i0202", "i0203", "i0204", "i0205", "i0206", "i0207", "i0208", "i0209", "i0210", "i0211", "i0212", "i0213", "i0214", "i0215", "i0216", "i0217", "i0218", "i0219", "i0220", "i0221", "i0222", "i0223", "i0224", "i0225", "i0226", "i0227", "i0228", "i0229", "i0230", "i0231", "i0232", "i0233", "i0234", "i0235", "i0236", "i0237", "i0238", "i0239", "i0240", "i0241", "i0242", "i0243", "i0244", "i0245", "i0246", "i0247", "i0248", "i0249", "i0250", "i0251", "i0252", "i0253", "i0254", "i0255", "i0256", "i0257", "i0258", "i0259", "i0260", "i0261", "i0262", "i0263", "i0264", "i0265", "i0266", "i0267", "i0268", "i0269", "i0270", "i0271", "i0272", "i0273", "i0274", "i0275", "i0276", "i0277", "i0278", "i0279", "i0280", "i0281", "i0282", "i0283", "i0284", "i0285", "i0286", "i0287", "i0288", "i0289", "i0290", "i0291", "i0292", "i0293", "i0294", "i0295", "i0296", "i0297", "i0298", "i0299", "i0300", "i0301", "i0302", "i0303", "i0304", "i0305", "i0306", "i0307", "i0308", "i0309", "i0310", "i0311", "i0312", "i0313", "i0314", "i0315", "i0316", "i0317", "i0318", "i0319", "i0320", "i0321", "i0322", "i0323", "i0324", "i0325", "i0326", "i0327", "i0328", "i0329", "i0330", "i0331", "i0332", "i0333", "i0334", "i0335", "i0336", "i0337", "i0338", "i0339", "i0340", "i0341", "i0342", "i0343", "i0344", "i0345", "i0346", "i0347", "i0348", "i0349", "i0350", "i0351", "i0352", "i0353", "i0354", "i0355", "i0356", "i0357", "i0358", "i0359", "i0360", "i0361", "i0362", "i0363", "i0364", "i0365", "i0366", "i0367", "i0368", "i0369", "i0370", "i0371", "i0372", "i0373", "i0374", "i0375", "i0376", "i0377", "i0378", "i0379", "i0380", "i0381", "i0382", "i0383", "i0384", "i0385", "i0386", "i0387", "i0388", "i0389", "i0390", "i0391", "i0392", "i0393", "i0394", "i0395", "i0396", "i0397", "i0398", "i0399", "i0400", "i0401", "i0402", "i0403", "i0404", "i0405", "i0406", "i0407", "i0408", "i0409", "i0410", "i0411", "i0412", "i0413", "i0414", "i0415", "i0416", "i0417", "i0418", "i0419", "i0420", "i0421", "i0422", "i0423", "i0424", "i0425", "i0426", "i0427", "i0428", "i0429", "i0430", "i0431", "i0432", "i0433", "i0434", "i0435", "i0436", "i0437", "i0438", "i0439", "i0440", "i0441", "i0442", "i0443", "i0444", "i0445", "i0446", "i0447", "i0448", "i0449", "i0450", "i0451", "i0452", "i0453", "i0454", "i0455", "i0456", "i0457", "i0458", "i0459", "i0460", "i0461", "i0462", "i0463", "i0464", "i0465", "i0466", "i0467", "i0468", "i0469", "i0470", "i0471", "i0472", "i0473", "i0474", "i0475", "i0476", "i0477", "i0478", "i0479", "i0480", "i0481", "i0482", "i0483", "i0484", "i0485", "i0486", "i0487", "i0488", "i0489", "i0490", "i0491", "i0492", "i0493", "i0494", "i0495", "i0496", "i0497", "i0498", "i0499", "i0500", "i0501", "i0502", "i0503", "i0504", "i0505", "i0506", "i0507", "i0508", "i0509", "i0510", "i0511", "i0512", "i0513", "i0514", "i0515", "i0516", "i0517", "i0518", "i0519", "i0520", "i0521", "i0522", "i0523", "i0524", "i0525", "i0526", "i0527", "i0528", "i0529", "i0530", "i0531", "i0532", "i0533", "i0534", "i0535", "i0536", "i0537", "i0538", "i0539", "i0540", "i0541", "i0542", "i0543", "i0544", "i0545", "i0546", "i0547", "i0548", "i0549", "i0550", "i0551", "i0552", "i0553", "i0554", "i0555", "i0556", "i0557", "i0558", "i0559", "i0560", "i0561", "i0562", "i0563", "i0564", "i0565", "i0566", "i0567", "i0568", "i0569", "i0570", "i0571", "i0572", "i0573", "i0574", "i0575", "i0576", "i0577", "i0578", "i0579", "i0580", "i0581", "i0582", "i0583", "i0584", "i0585", "i0586", "i0587", "i0588", "i0589", "i0590", "i0591", "i0592", "i0593", "i0594", "i0595", "i0596", "i0597", "i0598", "i0599", "i0600", "i0601", "i0602", "i0603", "i0604", "i0605", "i0606", "i0607", "i0608", "i0609", "i0610", "i0611", "i0612", "i0613", "i0614", "i0615", "i0616", "i0617", "i0618", "i0619", "i0620", "i0621", "i0622", "i0623", "i0624", "i0625", "i0626", "i0627", "i0628", "i0629", "i0630", "i0631", "i0632", "i0633", "i0634", "i0635", "i0636", "i0637", "i0638", "i0639", "i0640", "i0641", "i0642", "i0643", "i0644", "i0645", "i0646", "i0647", "i0648", "i0649", "i0650", "i0651", "i0652", "i0653", "i0654", "i0655", "i0656", "i0657", "i0658", "i0659", "i0660", "i0661", "i0662", "i0663", "i0664", "i0665", "i0666", "i0667", "i0668", "i0669", "i0670", "i0671", "i0672", "i0673", "i0674", "i0675", "i0676", "i0677", "i0678", "i0679", "i0680", "i0681", "i0682", "i0683", "i0684", "i0685", "i0686", "i0687", "i0688", "i0689", "i0690", "i0691", "i0692", "i0693", "i0694", "i0695", "i0696", "i0697", "i0698", "i0699", "i0700", "i0701", "i0702", "i0703", "i0704", "i0705", "i0706", "i0707", "i0708", "i0709", "i0710", "i0711", "i0712", "i0713", "i0714", "i0715", "i0716", "i0717", "i0718", "i0719", "i0720", "i0721", "i0722", "i0723", "i0724", "i0725", "i0726", "i0727", "i0728", "i0729", "i0730", "i0731", "i0732", "i0733", "i0734", "i0735", "i0736", "i0737", "i0738", "i0739", "i0740", "i0741", "i0742", "i0743", "i0744", "i0745", "i0746", "i0747", "i0748", "i0749", "i0750", "i0751", "i0752", "i0753", "i0754", "i0755", "i0756", "i0757", "i0758", "i0759", "i0760", "i0761", "i0762", "i0763", "i0764", "i0765", "i0766", "i0767", "i0768", "i0769", "i0770", "i0771", "i0772", "i0773", "i0774", "i0775", "i0776", "i0777", "i0778", "i0779", "i0780", "i0781", "i0782", "i0783", "i0784", "i0785", "i0786", "i0787", "i0788", "i0789", "i0790", "i0791", "i0792", "i0793", "i0794", "i0795", "i0796", "i0797", "i0798", "i0799", "i0800", "i0801", "i0802", "i0803", "i0804", "i0805", "i0806", "i0807", "i0808", "i0809", "i0810", "i0811", "i0812", "i0813", "i0814", "i0815", "i0816", "i0817", "i0818", "i0819", "i0820", "i0821", "i0822", "i0823", "i0824", "i0825", "i0826", "i0827", "i0828", "i0829", "i0830", "i0831", "i0832", "i0833", "i0834", "i0835", "i0836", "i0837", "i0838", "i0839", "i0840", "i0841", "i0842", "i0843", "i0844", "i0845", "i0846", "i0847", "i0848", "i0849", "i0850", "i0851", "i0852", "i0853", "i0854", "i0855", "i0856", "i0857", "i0858", "i0859", "i0860", "i0861", "i0862", "i0863", "i0864", "i0865", "i0866", "i0867", "i0868", "i0869", "i0870", "i0871", "i0872", "i0873", "i0874", "i0875", "i0876", "i0877", "i0878", "i0879", "i0880", "i0881", "i0882", "i0883", "i0884", "i0885", "i0886", "i0887", "i0888", "i0889", "i0890", "i0891", "i0892", "i0893", "i0894", "i0895", "i0896", "i0897", "i0898", "i0899", "i0900", "i0901", "i0902", "i0903", "i0904", "i0905", "i0906", "i0907", "i0908", "i0909", "i0910", "i0911", "i0912", "i0913", "i0914", "i0915", "i0916", "i0917", "i0918", "i0919", "i0920", "i0921", "i0922", "i0923", "i0924", "i0925", "i0926", "i0927", "i0928", "i0929", "i0930", "i0931", "i0932", "i0933", "i0934", "i0935", "i0936", "i0937", "i0938", "i0939", "i0940", "i0941", "i0942", "i0943", "i0944", "i0945", "i0946", "i0947", "i0948", "i0949", "i0950", "i0951", "i0952", "i0953", "i0954", "i0955", "i0956", "i0957", "i0958", "i0959", "i0960", "i0961", "i0962", "i0963", "i0964", "i0965", "i0966", "i0967", "i0968", "i0969", "i0970", "i0971", "i0972", "i0973", "i0974", "i0975", "i0976", "i0977", "i0978", "i0979", "i0980", "i0981", "i0982", "i0983", "i0984", "i0985", "i0986", "i0987", "i0988", "i0989", "i0990", "i0991", "i0992", "i0993", "i0994", "i0995", "i0996", "i0997", "i0998", "i0999", "i1000", "i1001", "i1002", "i1003", "i1004", "i1005", "i1006", "i1007", "i1008", "i1009", "i1010", "i1011", "i1012", "i1013", "i1014", "i1015", "i1016", "i1017", "i1018", "i1019", "i1020", "i1021", "i1022", "i1023", "i1024", "i1025", "i1026", "i1027", "i1028", "i1029", "i1030", "i1031", "i1032", "i1033", "i1034", "i1035", "i1036", "i1037", "i1038", "i1039", "i1040", "i1041", "i1042", "i1043", "i1044", "i1045", "i1046", "i1047", "i1048", "i1049", "i1050", "i1051", "i1052", "i1053", "i1054", "i1055", "i1056", "i1057", "i1058", "i1059", "i1060", "i1061", "i1062", "i1063", "i1064", "i1065", "i1066", "i1067", "i1068", "i1069", "i1070", "i1071", "i1072", "i1073", "i1074", "i1075", "i1076", "i1077", "i1078", "i1079", "i1080", "i1081", "i1082", "i1083", "i1084", "i1085", "i1086", "i1087", "i1088", "i1089", "i1090", "i1091", "i1092", "i1093", "i1094", "i1095", "i1096", "i1097", "i1098", "i1099", "i1100", "i1101", "i1102", "i1103", "i1104", "i1105", "i1106", "i1107", "i1108", "i1109", "i1110", "i1111", "i1112", "i1113", "i1114", "i1115", "i1116", "i1117", "i1118", "i1119", "i1120", "i1121", "i1122", "i1123", "i1124", "i1125", "i1126", "i1127", "i1128", "i1129", "i1130", "i1131", "i1132", "i1133", "i1134", "i1135", "i1136", "i1137", "i1138", "i1139", "i1140", "i1141", "i1142", "i1143", "i1144", "i1145", "i1146", "i1147", "i1148", "i1149", "i1150", "i1151", "i1152", "i1153", "i1154", "i1155", "i1156", "i1157", "i1158", "i1159", "i1160", "i1161", "i1162", "i1163", "i1164", "i1165", "i1166", "i1167", "i1168", "i1169", "i1170", "i1171", "i1172", "i1173", "i1174", "i1175", "i1176", "i1177", "i1178", "i1179", "i1180", "i1181", "i1182", "i1183", "i1184", "i1185", "i1186", "i1187", "i1188", "i1189", "i1190", "i1191", "i1192", "i1193", "i1194", "i1195", "i1196", "i1197", "i1198", "i1199", "i1200"]
+            },
+            "frames": ["g", "i"],
+            "leaf": "i",
+            "name": "big"
+          },
+          "b": {
+            "build": "scale_example",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          },
+          "c": {
+            "build": "scale_example2",
+            "leaftable": null,
+            "frames": null,
+            "leaf": null,
+            "name": null
+          }
+        },
+        "name": "",
+        "desc": "",
+        "keys": null,
+        "filter": null,
+        "format": "<ScaleProduct[a x b x c] leaves=33,600>",
+        "print": ["ScaleProduct: <unnamed> ", "Axes (3):", "  a : NestedScale 'big'  g/i  leaves 1,200  key: i", "  b : NestedScale 'example'  sector/class/group/item  leaves 7  key: item", "  c : NestedScale 'example2'  era/period  leaves 4  key: period", "Leaves: 1,200 x     7 x     4 = 33,600  (not materialised)"],
+        "summary": ["<summary of ScaleProduct>", "  axes:           3", "    a -> 'big'  2 frames, 1,200 leaves, key `i`", "    b -> 'example'  4 frames, 7 leaves, key `item`", "    c -> 'example2'  2 frames, 4 leaves, key `period`", "  leaves:         33,600"],
+        "summary_axes": [
+          {
+            "axis": "a",
+            "scale": "big",
+            "frames": 2,
+            "leaves": 1200,
+            "key": "i",
+            "coverage": 1
+          },
+          {
+            "axis": "b",
+            "scale": "example",
+            "frames": 4,
+            "leaves": 7,
+            "key": "item",
+            "coverage": 1
+          },
+          {
+            "axis": "c",
+            "scale": "example2",
+            "frames": 2,
+            "leaves": 4,
+            "key": "period",
+            "coverage": 1
+          }
+        ],
+        "total": 33600,
+        "coverage": {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        },
+        "joint_coverage": 1,
+        "joint_weights": false,
+        "size": {
+          "axes": {
+            "a": 1200,
+            "b": 7,
+            "c": 4
+          },
+          "total": 33600
+        },
+        "product_keys": {
+          "a": "i",
+          "b": "item",
+          "c": "period"
+        }
+      }
+    ]
+  }
+}

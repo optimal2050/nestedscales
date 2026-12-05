@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import pyarrow as pa
 
-from ._utils import _as_str_tuple, _preview, _stop
+from ._utils import _as_codes, _preview, _stop
 from .scale_class import (
     NestedScale,
     _check_frame,
@@ -180,7 +180,24 @@ def _level_index(x: NestedScale, frame: str) -> tuple[list[str], int]:
 
 def scale_children(x: NestedScale, frame: str, member: str | Sequence[str],
                    target: str | None = None) -> list[str]:
-    """Codes one frame down (or at `target`) sharing a leaf with `member`."""
+    """Codes one frame down (or at `target`) sharing a leaf with `member`.
+
+    `member` is one code or several; a number is read as its code (`1` as
+    `"1"`), here and in the other navigation functions.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> s = ns.scale_example()
+    >>> ns.scale_children(s, "sector", "P")
+    ['G1', 'G2']
+    >>> ns.scale_children(s, "sector", "P", target="item")
+    ['U1', 'U2', 'U3', 'U4']
+    >>> ns.scale_parents(s, "item", "U5", target="sector")
+    ['S']
+    >>> bool(ns.scale_nests(s, "class", "group"))
+    False
+    """
     _check_scale(x)
     _check_frame(x, frame)
     fr, i = _level_index(x, frame)
@@ -251,7 +268,7 @@ def _related_table(x: NestedScale, frame: str, member: str | Sequence[str],
 def _related(x: NestedScale, frame: str, member: str | Sequence[str],
              target: str) -> list[str]:
     """Codes at `target` that share at least one leaf with `member` at `frame`."""
-    asked = _as_str_tuple(member)
+    asked = _as_codes(member)
     known = set(scale_members(x, frame))
     unknown = [u for u in dict.fromkeys(asked) if u not in known]
     member = set(asked)

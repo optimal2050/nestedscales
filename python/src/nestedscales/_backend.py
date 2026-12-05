@@ -20,7 +20,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.compute as pc
 
-from ._utils import _stop
+from ._utils import NestedScalesError, _stop
 
 _VIEW_CASTS = {"string_view": pa.string(), "binary_view": pa.binary()}
 
@@ -42,17 +42,50 @@ def _module(x: object) -> str:
     return type(x).__module__.split(".")[0]
 
 
+def _from_pandas(x: object, arg: str) -> pa.Table:
+    """A pandas DataFrame as a table. A NAMED index is data the frame keeps
+    outside its columns (the result of `set_index()` or a `groupby()`), so
+    its levels become columns, ahead of the others; an unnamed index is a
+    row counter and is dropped."""
+    index = getattr(x, "index", None)
+    names = [n for n in getattr(index, "names", []) if n is not None]
+    if names:
+        clash = [n for n in names if n in getattr(x, "columns", ())]
+        if clash:
+            _stop("`%s` has both an index level and a column named %s", arg,
+                  ", ".join("`%s`" % n for n in clash))
+        if len(names) != len(index.names):
+            _stop("`%s` has an index with unnamed levels; name every level or "
+                  "call reset_index() first", arg)
+        x = x.reset_index()
+    return pa.Table.from_pandas(x, preserve_index=False)
+
+
 def as_table(x: object, arg: str = "data") -> pa.Table:
     """Coerce a tabular object to a `pyarrow.Table`."""
     if isinstance(x, pa.Table):
         return x
     if isinstance(x, pa.RecordBatch):
         return pa.Table.from_batches([x])
+    try:
+        return _as_table(x, arg)
+    except NestedScalesError:
+        raise
+    except (pa.ArrowException, TypeError, ValueError) as e:
+        # columns of unequal length, a column that is not a sequence or
+        # that mixes types
+        _stop("`%s` cannot be read as a table: %s", arg, str(e).split("\n")[0])
+
+
+def _as_table(x: object, arg: str) -> pa.Table:
     if isinstance(x, dict):
         return pa.table(x)
     mod = _module(x)
     if mod == "pandas":
-        return pa.Table.from_pandas(x, preserve_index=False)
+        if type(x).__name__ != "DataFrame":
+            _stop("`%s` must be a table (pyarrow, polars, pandas or a dict of "
+                  "columns); a pandas %s is not one", arg, type(x).__name__)
+        return _from_pandas(x, arg)
     if mod == "polars":
         import polars as pl
 
@@ -85,7 +118,7 @@ class Backend:
 
 
 def backend_of(x: object, arg: str = "data") -> Backend:
-    """Classify a data argument (R: `.ms_require_backend()`)."""
+    """Classify a data argument (R: `backend_of()`)."""
     if isinstance(x, (pa.Table, pa.RecordBatch)):
         return Backend("arrow", False)
     if isinstance(x, dict):
@@ -134,7 +167,7 @@ def scan(x: object, bk: Backend, columns: Sequence[str] | None = None,
 
 
 def restore(t: pa.Table, bk: Backend, collect: bool | None = None) -> object:
-    """Return a result in the caller's type (R: `.ms_restore()`)."""
+    """Return a result in the caller's type (R: `backend_restore()`)."""
     if bk.kind == "pandas":
         return t.to_pandas()
     if bk.kind in ("polars", "polars_lazy"):
@@ -148,7 +181,7 @@ def restore(t: pa.Table, bk: Backend, collect: bool | None = None) -> object:
 
 
 def chunks(values: Sequence[object], size: int) -> list[list[object]]:
-    """Consecutive chunks of at most `size` values (R: `.ms_chunks()`)."""
+    """Consecutive chunks of at most `size` values (R: `.backend_chunks()`)."""
     size = max(1, int(size))
     values = list(values)
     return [values[i:i + size] for i in range(0, len(values), size)]
@@ -167,7 +200,7 @@ def distinct_rows(t: pa.Table, cols: Sequence[str]) -> pa.Table:
 
 
 def bind_rows(parts: Sequence[pa.Table]) -> pa.Table:
-    """Row-bind tables, unifying schemas (R: `.ms_bind_rows()`)."""
+    """Row-bind tables, unifying schemas (R: `backend_bind_rows()`)."""
     parts = [p for p in parts if p is not None]
     if not parts:
         return pa.table({})

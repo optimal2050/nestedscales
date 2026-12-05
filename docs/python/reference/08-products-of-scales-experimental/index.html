@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://optimal2050.github.io/nestedscales/python/reference/09-arrays-and-storage/">
+        <link rel="canonical" href="https://optimal2050.github.io/nestedscales/python/reference/08-products-of-scales-experimental/">
       
       
-        <link rel="prev" href="../08-definitions-and-catalogue/">
+        <link rel="prev" href="../07-crosswalks/">
       
       
-        <link rel="next" href="../10-building-a-dimension-package/">
+        <link rel="next" href="../09-definitions-and-catalogue/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Arrays and storage - nestedscales for Python</title>
+        <title>Products of scales (experimental) - nestedscales for Python</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#arrays-and-storage" class="md-skip">
+        <a href="#products-of-scales-experimental" class="md-skip">
           Skip to content
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Arrays and storage
+              Products of scales (experimental)
             
           </span>
         </div>
@@ -481,7 +481,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-conversion/" class="md-nav__link">
+      <a href="../05-the-data-link-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The data link (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-conversion/" class="md-nav__link">
         
   
   
@@ -509,7 +537,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-crosswalks/" class="md-nav__link">
+      <a href="../07-crosswalks/" class="md-nav__link">
         
   
   
@@ -517,62 +545,6 @@
     
   
     Crosswalks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../07-products-of-scales/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Products of scales
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../08-definitions-and-catalogue/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Definitions and catalogue
   
 
     
@@ -609,7 +581,7 @@
   <span class="md-ellipsis">
     
   
-    Arrays and storage
+    Products of scales (experimental)
   
 
     
@@ -627,7 +599,7 @@
   <span class="md-ellipsis">
     
   
-    Arrays and storage
+    Products of scales (experimental)
   
 
     
@@ -653,10 +625,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.as_scale_array" class="md-nav__link">
+  <a href="#nestedscales.scale_product" class="md-nav__link">
     <span class="md-ellipsis">
       
-        as_scale_array
+        scale_product
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scale_product">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.scale_product--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.ScaleProduct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ScaleProduct
       
     </span>
   </a>
@@ -664,10 +664,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.as_scale_table" class="md-nav__link">
+  <a href="#nestedscales.scale_axes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        as_scale_table
+        scale_axes
       
     </span>
   </a>
@@ -675,10 +675,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.write_scale_dataset" class="md-nav__link">
+  <a href="#nestedscales.product_size" class="md-nav__link">
     <span class="md-ellipsis">
       
-        write_scale_dataset
+        product_size
       
     </span>
   </a>
@@ -686,10 +686,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.open_scale_dataset" class="md-nav__link">
+  <a href="#nestedscales.product_keys" class="md-nav__link">
     <span class="md-ellipsis">
       
-        open_scale_dataset
+        product_keys
       
     </span>
   </a>
@@ -697,10 +697,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_dataset_info" class="md-nav__link">
+  <a href="#nestedscales.product_frames" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_dataset_info
+        product_frames
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.product_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        product_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.product_coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        product_coverage
       
     </span>
   </a>
@@ -723,7 +745,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-building-a-dimension-package/" class="md-nav__link">
+      <a href="../09-definitions-and-catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions and catalogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-arrays-and-storage-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrays and storage (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-building-a-dimension-package/" class="md-nav__link">
         
   
   
@@ -751,7 +829,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../11-python-only/" class="md-nav__link">
+      <a href="../12-python-only/" class="md-nav__link">
         
   
   
@@ -772,9 +850,64 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-for-packages-built-on-the-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For packages built on the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../r/articles/cheatsheet-nestedscales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -833,6 +966,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -860,10 +1020,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.as_scale_array" class="md-nav__link">
+  <a href="#nestedscales.scale_product" class="md-nav__link">
     <span class="md-ellipsis">
       
-        as_scale_array
+        scale_product
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scale_product">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.scale_product--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.ScaleProduct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ScaleProduct
       
     </span>
   </a>
@@ -871,10 +1059,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.as_scale_table" class="md-nav__link">
+  <a href="#nestedscales.scale_axes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        as_scale_table
+        scale_axes
       
     </span>
   </a>
@@ -882,10 +1070,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.write_scale_dataset" class="md-nav__link">
+  <a href="#nestedscales.product_size" class="md-nav__link">
     <span class="md-ellipsis">
       
-        write_scale_dataset
+        product_size
       
     </span>
   </a>
@@ -893,10 +1081,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.open_scale_dataset" class="md-nav__link">
+  <a href="#nestedscales.product_keys" class="md-nav__link">
     <span class="md-ellipsis">
       
-        open_scale_dataset
+        product_keys
       
     </span>
   </a>
@@ -904,10 +1092,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nestedscales.scale_dataset_info" class="md-nav__link">
+  <a href="#nestedscales.product_frames" class="md-nav__link">
     <span class="md-ellipsis">
       
-        scale_dataset_info
+        product_frames
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.product_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        product_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nestedscales.product_coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        product_coverage
       
     </span>
   </a>
@@ -934,30 +1144,126 @@
   
 
 
-<h1 id="arrays-and-storage">Arrays and storage</h1>
+<h1 id="products-of-scales-experimental">Products of scales (experimental)</h1>
+<p>Several scales as one multi-index.</p>
 
 
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.as_scale_array" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">as_scale_array</span>
+<h2 id="nestedscales.scale_product" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">scale_product</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">as_scale_array</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">frames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">fill</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
-    <span class="n">limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10000000.0</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_product</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="n">keys</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">joint_weights</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">axes</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScaleProduct</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>A dense numpy array over the units of one frame (default: atoms).</p>
+        <p>Combine named scales into a product: <code>scale_product(time=cal, space=gs)</code>.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
+<p>The axes are keyword arguments and their names become the axis names;
+<code>name</code>, <code>desc</code>, <code>keys</code> and <code>joint_weights</code> are arguments of this
+function, so an axis cannot have one of those names (<code>RESERVED_AXES</code>).
+Keys default to each axis's own leaf column; when two collide, the axis
+names.</p>
+<h4 id="nestedscales.scale_product--examples">Examples</h4>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>import nestedscales as ns
+p = ns.scale_product(a=ns.scale_example(), b=ns.scale_example2())
+p
+<ScaleProduct[a x b] leaves=28>
+ns.product_size(p)
+{'axes': {'a': 7, 'b': 4}, 'total': 28}</p>
+</blockquote>
+</blockquote>
+</blockquote>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="nestedscales.ScaleProduct" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ScaleProduct</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Named axes (each a named NestedScale) and one data key column per axis.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
+<p>Built with <code>scale_product()</code>. <code>repr()</code> is R's one-line <code>format()</code>,
+<code>str()</code> what R's <code>print()</code> shows, and <code>scale_summary()</code> R's <code>summary()</code>.
+Two products are equal when their axes, keys, joint weights and meta
+are.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="nestedscales.scale_axes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">scale_axes</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_axes</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>All axes (name -&gt; scale), or one axis.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
 
 
     </div>
@@ -967,23 +1273,19 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.as_scale_table" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">as_scale_table</span>
+<h2 id="nestedscales.product_size" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">product_size</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">as_scale_table</span><span class="p">(</span>
-    <span class="n">a</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
-    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"value"</span><span class="p">,</span>
-    <span class="n">frames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">drop_na</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">product_size</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>The long table of a dense array over one frame's units.</p>
+        <p>Leaves per axis (<code>axes</code>) and the size of the never materialised
+product (<code>total</code>), both whole numbers.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
 
 
     </div>
@@ -993,24 +1295,18 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.write_scale_dataset" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">write_scale_dataset</span>
+<h2 id="nestedscales.product_keys" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">product_keys</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_scale_dataset</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span> <span class="o">|</span> <span class="n">ScaleProduct</span><span class="p">,</span>
-    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
-    <span class="n">partitioning</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">compression</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"zstd"</span><span class="p">,</span>
-    <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">product_keys</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Write data and the scales that index it to one folder.</p>
+        <p>Axis -&gt; data key column.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
 
 
     </div>
@@ -1020,17 +1316,18 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.open_scale_dataset" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">open_scale_dataset</span>
+<h2 id="nestedscales.product_frames" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">product_frames</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">open_scale_dataset</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScaleDataset</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">product_frames</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Open a folder written by <code>write_scale_dataset()</code> (from R or Python).</p>
+        <p>Axis -&gt; the frame names of its scale, coarsest first.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
 
 
     </div>
@@ -1040,18 +1337,45 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="nestedscales.scale_dataset_info" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">scale_dataset_info</span>
+<h2 id="nestedscales.product_weights" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">product_weights</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">scale_dataset_info</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">product_weights</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Describe a stored dataset without opening it: kind, axes, keys, files,
-bytes.</p>
+        <p>Axis -&gt; the weight column names of its scale (possibly none).</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="nestedscales.product_coverage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">product_coverage</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">product_coverage</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">ScaleProduct</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Axis -&gt; the fraction of its root parent's weight that the axis still
+carries (<code>scale_coverage()</code>), 1 for an axis that was never subset.</p>
+<p><code>weight</code> names the weight column to read on every axis; None takes each
+axis's default weight, and an axis without weights covers 1. The joint
+coverage of the product is the product of the entries.</p>
+<p>Experimental: this feature may change or be removed in a later version.</p>
 
 
     </div>

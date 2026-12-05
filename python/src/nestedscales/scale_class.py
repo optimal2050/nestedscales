@@ -24,16 +24,23 @@ routes through the leaves. Anything derivable is computed on demand.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import functools
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 import pyarrow as pa
 import pyarrow.compute as pc
 
-from ._utils import _as_str_tuple, _preview, _stop
+from ._utils import (
+    _as_str_tuple,
+    _format_totals,
+    _FrozenDict,
+    _preview,
+    _stop,
+)
 from .frames import RESERVED_COLS, is_valid_frame
 
 
@@ -50,9 +57,41 @@ def _finite_sum(v: list) -> float:
     return float(sum(z for z in v if z is not None and not math.isnan(z)))
 
 
+def _is_numeric_type(ty: pa.DataType) -> bool:
+    """Integer, floating or decimal: the types a value or weight column has."""
+    return (pa.types.is_integer(ty) or pa.types.is_floating(ty)
+            or pa.types.is_decimal(ty))
+
+
 def _is_numeric(t: pa.Table, col: str) -> bool:
-    ty = t.schema.field(col).type
-    return pa.types.is_integer(ty) or pa.types.is_floating(ty)
+    return _is_numeric_type(t.schema.field(col).type)
+
+
+def _same(a: Any, b: Any) -> bool:
+    """Equality of two field values of any type: tables and arrays by
+    content, everything else by `==`."""
+    if a is b:
+        return True
+    if a is None or b is None:
+        return False
+    if isinstance(a, (pa.Table, pa.ChunkedArray, pa.Array, pa.RecordBatch)):
+        return type(a) is type(b) and a.equals(b)
+    try:
+        r = a == b
+    except Exception:
+        return False
+    if isinstance(r, bool):
+        return r
+    if hasattr(r, "all"):  # an array of element-wise comparisons
+        try:
+            return getattr(a, "shape", None) == getattr(b, "shape", None) \
+                and bool(r.all())
+        except Exception:
+            return False
+    try:
+        return bool(r)
+    except Exception:
+        return False
 
 
 # Member attributes, aliases and labels ----------------------------------------
@@ -82,14 +121,20 @@ DEFAULT_VARIANT = "label"
 
 
 def empty_attributes() -> pa.Table:
+    """A table of no attribute rows, with the columns and types of
+    `ATTR_SCHEMA`."""
     return ATTR_SCHEMA.empty_table()
 
 
 def empty_aliases() -> pa.Table:
+    """A table of no alias rows, with the columns and types of
+    `ALIAS_SCHEMA`."""
     return ALIAS_SCHEMA.empty_table()
 
 
 def empty_labels() -> pa.Table:
+    """A table of no label rows, with the columns and types of
+    `LABEL_SCHEMA`."""
     return LABEL_SCHEMA.empty_table()
 
 
@@ -262,8 +307,28 @@ class NestedScale:
     """A nested discrete partition: a table of leaves plus the frames grouping
     them.
 
-    Construct with `scale_from_leaftable()`. Treat as immutable: every verb
-    returns a new object.
+    Construct with `scale_from_leaftable()`. The object is immutable and
+    every verb returns a new one: the fields cannot be assigned, the tables
+    are Arrow tables, `frames` and each entry of `members` are tuples, and
+    `meta` and `members` are read-only dicts (an assignment into them raises
+    `TypeError`; `dict(x.meta)` and `{**x.meta}` give a plain copy). The
+    read-only protection is one level deep: a container held as a value of
+    `meta` is not copied and must not be changed in place. A changed copy
+    is made with `scale_set_props()`.
+
+    Two scales are equal when they are of the same class and every field
+    is equal, a subclass's own fields included.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> s = ns.scale_example()
+    >>> s
+    <NestedScale[sector/class/group/item] leaves=7>
+    >>> s.meta["name"]
+    'example'
+    >>> s == ns.scale_example()
+    True
     """
 
     leaftable: pa.Table
@@ -280,9 +345,15 @@ class NestedScale:
         self._raise_if_invalid(self._errors())
 
     def _errors(self) -> list[str]:
-        """Validation errors. A subclass returns its parents' errors followed by
-        its own -- S7's order, duplicates included."""
-        return _validate(self)
+        """Validation errors: the core's, then those of the validators
+        registered for the classes of the object, parents first -- S7's
+        order, duplicates included."""
+        errs = _validate(self)
+        for klass in reversed(type(self).__mro__):
+            fn = _VALIDATORS.get(klass)
+            if fn is not None:
+                errs = [*errs, *fn(self)]
+        return errs
 
     def _construct(self) -> None:
         """Validate a newly built subclass object as S7's constructor does: the
@@ -295,18 +366,14 @@ class NestedScale:
     def _raise_if_invalid(self, errs: list[str], cls: type | None = None) -> None:
         if not errs:
             return
-        cls = cls or type(self)
-        pkg = getattr(cls, "_r_package", cls.__module__.split(".")[0])
-        if cls is NestedScale:
-            pkg = "nestedscales"
-        _stop("<%s::%s> object is invalid:\n%s", pkg, cls.__name__,
+        _stop("<%s> object is invalid:\n%s", _class_key(cls or type(self)),
               "\n".join("- " + e for e in errs))
 
     def _normalise(self) -> None:
         object.__setattr__(self, "frames", _as_str_tuple(self.frames))
         if isinstance(self.members, Mapping):
-            object.__setattr__(self, "members", {
-                k: _as_str_tuple(v) for k, v in self.members.items()})
+            object.__setattr__(self, "members", _FrozenDict({
+                k: _as_str_tuple(v) for k, v in self.members.items()}))
         if isinstance(self.meta, Mapping):
             meta = dict(self.meta)
             if meta.get("weights") is not None:
@@ -314,7 +381,7 @@ class NestedScale:
             if isinstance(meta.get("residuals"), Mapping):
                 meta["residuals"] = {k: _as_str_tuple(v)
                                      for k, v in meta["residuals"].items()}
-            object.__setattr__(self, "meta", meta)
+            object.__setattr__(self, "meta", _FrozenDict(meta))
         object.__setattr__(self, "attributes", _as_member_table(
             self.attributes, ATTR_SCHEMA, "attributes", ("lower", "upper", "note")))
         object.__setattr__(self, "aliases", _as_member_table(
@@ -335,7 +402,10 @@ class NestedScale:
                 and self.leaftable.equals(other.leaftable)
                 and self.attributes.equals(other.attributes)
                 and self.aliases.equals(other.aliases)
-                and self.labels.equals(other.labels))
+                and self.labels.equals(other.labels)
+                and all(_same(getattr(self, p, None), getattr(other, p, None))
+                        for p in dict.fromkeys([*_payload_fields(self),
+                                                *_payload_fields(other)])))
 
     __hash__ = None  # type: ignore[assignment]
 
@@ -353,6 +423,30 @@ class NestedScale:
 
     def __str__(self) -> str:
         return _format_scale(self)
+
+
+def _payload_fields(x: NestedScale) -> list[str]:
+    """The fields a subclass adds to the core: its dataclass fields and any
+    other public attribute its instances carry."""
+    names = [f.name for f in dataclasses.fields(x)]
+    names += [k for k in vars(x) if not k.startswith("_")]
+    return [n for n in dict.fromkeys(names) if n not in _CORE_PROPS]
+
+
+# Subclass registries ------------------------------------------------------------
+
+_VALIDATORS: dict[type, Callable[[Any], list[str]]] = {}
+_PACKAGES: dict[type, str] = {}
+
+
+def _class_key(cls: type) -> str:
+    """`<package>::<Class>`: how a class is named in messages and in the
+    header of a definition (R: the S7 class name)."""
+    if cls is NestedScale:
+        return "nestedscales::NestedScale"
+    pkg = (_PACKAGES.get(cls) or getattr(cls, "_r_package", None)
+           or cls.__module__.split(".")[0])
+    return "%s::%s" % (pkg, cls.__name__)
 
 
 # Validation ------------------------------------------------------------------
@@ -462,7 +556,7 @@ def _validate(self: NestedScale) -> list[str]:
                 if not _is_numeric(leaftable, w):
                     errs.append("weight column `%s` must be numeric" % w)
                     continue
-                v = [z for z in leaftable[w].to_pylist() if z is not None]
+                v = [float(z) for z in leaftable[w].to_pylist() if z is not None]
                 if any(not math.isfinite(z) and not math.isnan(z) for z in v):
                     errs.append("weight column `%s` must be finite" % w)
                 elif any(z < 0 for z in v if not math.isnan(z)):
@@ -508,9 +602,19 @@ def _validate(self: NestedScale) -> list[str]:
             errs.append("`meta$coverage` values must lie in (0, 1]")
         elif meta.get("parent_totals") is not None:
             pt = meta["parent_totals"]
+            if not isinstance(pt, Mapping) or not all(
+                    isinstance(v, (int, float)) and not isinstance(v, bool)
+                    for v in pt.values()):
+                errs.append("`meta$parent_totals` must be a named numeric over "
+                            "declared weights")
+                pt = {}
             for w in [k for k in cov if k in pt]:
-                got = sum(z for z in leaftable[w].to_pylist()
-                          if z is not None and not math.isnan(z)) / pt[w]
+                if not math.isfinite(pt[w]) or pt[w] <= 0:
+                    errs.append('`meta$parent_totals["%s"]` (%.6g) must be a '
+                                "positive number: the weight total of the "
+                                "parent scale" % (w, pt[w]))
+                    continue
+                got = _finite_sum(leaftable[w].to_pylist()) / pt[w]
                 if abs(got - cov[w]) > 1e-8:
                     errs.append('`meta$coverage["%s"]` (%.6g) does not match the '
                                 "leaftable (%.6g)" % (w, cov[w], got))
@@ -578,7 +682,19 @@ def scale_set_props(x: NestedScale, check: bool = False, **props: Any) -> Nested
     payload hooks of a subclass: a hook receives an object whose parts are
     consistent only once it has finished, so the copy is not validated
     unless `check=True`. Any field of the object may be named, a subclass's
-    own included.
+    own included. `x` is left as it was.
+
+    A field replaced without `check=True` is stored as given: `meta` and
+    `members` become read-only, and the other fields are coerced, when the
+    copy is validated.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> s = ns.scale_example()
+    >>> t = ns.scale_set_props(s, check=True, meta={**s.meta, "source": "demo"})
+    >>> t.meta["source"], "source" in s.meta
+    ('demo', False)
     """
     _check_scale(x)
     out = copy.copy(x)
@@ -592,7 +708,12 @@ def scale_set_props(x: NestedScale, check: bool = False, **props: Any) -> Nested
 def scale_validate(x: NestedScale) -> NestedScale:
     """Normalise and validate `x` in place and return it (R: `S7::validate()`).
 
-    Raises `NestedScalesError` listing every problem.
+    Raises `NestedScalesError` listing every problem. Normalising coerces
+    the fields to their stored forms (tuples, read-only dicts, the member
+    tables' schemas); on an object that was built by a constructor or
+    returned by a verb it changes nothing, so the only objects it alters
+    are those under construction: a copy from `scale_set_props()` that was
+    not checked, or `self` inside a subclass constructor.
     """
     _check_scale(x)
     x._normalise()
@@ -723,9 +844,11 @@ def scale_class() -> type[NestedScale]:
 def _check_scale(x: object, arg: str = "x") -> None:
     if not isinstance(x, NestedScale):
         if type(x).__name__ == "ScaleProduct":
+            # R's message goes on to name `product_leaves()`, which this
+            # binding does not have
             _stop("`%s` is a ScaleProduct, not a single NestedScale. Its leaves "
                   "are not materialised -- use `scale_axes()` for the component "
-                  "scales, or `product_leaves()` to build the grid.", arg)
+                  "scales.", arg)
         _stop("`%s` must be a NestedScale object", arg)
 
 
@@ -833,9 +956,41 @@ def _label_variant(x: NestedScale, variant: str | None = None) -> str:
 
 # Summary ---------------------------------------------------------------------
 
-@dataclass(frozen=True)
+_ATTR_COUNTS = pa.schema([("attribute", pa.string()), ("frame", pa.string()),
+                          ("source", pa.string()), ("n", pa.int32())])
+_ALIAS_COUNTS = pa.schema([("source", pa.string()), ("n", pa.int32())])
+_LABEL_COUNTS = pa.schema([("frame", pa.string()), ("variant", pa.string()),
+                           ("n", pa.int32())])
+
+
+def _counts(t: pa.Table, cols: Sequence[str], schema: pa.Schema,
+            frames: Sequence[str] = ()) -> pa.Table:
+    """Row counts of `t` by `cols`, in the order of R's
+    `as.data.frame(table(...))`: the last column slowest, each sorted, a
+    `frame` column in frame order."""
+    n: dict[tuple, int] = {}
+    for k in zip(*(t[c].to_pylist() for c in cols), strict=True):
+        n[k] = n.get(k, 0) + 1
+    pos = {f: i for i, f in enumerate(frames)}
+
+    def rank(k: tuple) -> tuple:
+        return tuple((pos.get(v, len(pos)), "") if c == "frame" else (0, v)
+                     for c, v in reversed(list(zip(cols, k, strict=True))))
+
+    keys = sorted(n, key=rank)
+    out = {c: [k[i] for k in keys] for i, c in enumerate(cols)}
+    out["n"] = [n[k] for k in keys]
+    return pa.table(out, schema=schema)
+
+
+@dataclass(frozen=True, eq=False)
 class ScaleSummary:
-    """The quantitative view of a scale (R: `summary()` -> `summary_Scale`)."""
+    """The quantitative view of a scale (R: `summary()` -> `summary_Scale`).
+
+    `attributes`, `aliases` and `labels` are tables of row counts: by
+    `attribute`, `frame` and `source`; by `source`; and by `frame` and
+    `variant`. `nesting` has one entry per adjacent pair of frames.
+    """
 
     name: str
     desc: str
@@ -851,6 +1006,17 @@ class ScaleSummary:
     nesting: list[dict] | None
     source: str | None
     vocab: dict[str, str]
+    attributes: pa.Table = field(default_factory=_ATTR_COUNTS.empty_table)
+    aliases: pa.Table = field(default_factory=_ALIAS_COUNTS.empty_table)
+    labels: pa.Table = field(default_factory=_LABEL_COUNTS.empty_table)
+
+    def __eq__(self, other: object) -> bool:
+        if type(other) is not type(self):
+            return NotImplemented
+        return all(_same(getattr(self, f.name), getattr(other, f.name))
+                   for f in dataclasses.fields(self))
+
+    __hash__ = None  # type: ignore[assignment]
 
     def __str__(self) -> str:
         v = self.vocab
@@ -866,12 +1032,10 @@ class ScaleSummary:
             out.append("  unassigned:     " + ", ".join(
                 "%s (%d)" % kv for kv in ua.items()))
         if self.weights:
-            # R formats the totals as one vector: right-justified to a
-            # common width
-            tot = {k: f"{t:,.6g}" for k, t in self.weight_totals.items()}
-            width = max(len(z) for z in tot.values())
+            tot = dict(zip(self.weight_totals, _format_totals(
+                list(self.weight_totals.values())), strict=True))
             out.append("  weight totals:  " + ", ".join(
-                "%s = %s" % (k, z.rjust(width)) for k, z in tot.items())
+                "%s = %s" % (k, z) for k, z in tot.items())
                 + ("  (default: %s)" % self.default_weight
                    if self.default_weight else ""))
         if self.sampled:
@@ -882,15 +1046,49 @@ class ScaleSummary:
             out.append("  nesting:        %s > %s: %s" % (
                 r["parent"], r["child"], "nested" if r["nests"] else
                 "CROSS-CUTTING (%d offender(s))" % r["n_offenders"]))
+        for r in self.attributes.to_pylist():
+            out.append("  attributes:     %s at %s: %d (%s)" % (
+                r["attribute"], r["frame"], r["n"], r["source"]))
+        if self.aliases.num_rows > 0:
+            out.append("  aliases:        " + ", ".join(
+                "%s (%d)" % (r["source"], r["n"])
+                for r in self.aliases.to_pylist()))
+        if self.labels.num_rows > 0:
+            out.append("  labels:         " + ", ".join(
+                "%s [%s] (%d)" % (r["frame"], r["variant"], r["n"])
+                for r in self.labels.to_pylist()))
         if self.source is not None:
             out.append("  source:         %s" % self.source)
         return "\n".join(out)
 
 
-def scale_summary(x: NestedScale) -> ScaleSummary:
-    """Per-weight totals, coverage and the adjacent-frame nesting table."""
+def scale_summary(x: Any) -> Any:
+    """The quantitative view of a scale or of a product (R: `summary()`).
+
+    For a scale, a `ScaleSummary`: per-weight totals, coverage, the
+    adjacent-frame nesting table and the row counts of the attribute, alias
+    and label tables. For a `ScaleProduct`, a `ProductSummary`: one row per
+    axis (`axis`, `scale`, `frames`, `leaves`, `key`, `coverage`), the size
+    of the product and its joint coverage. `str()` of either prints as R
+    does.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> print(ns.scale_summary(ns.scale_example2()))
+    <summary of NestedScale 'example2'>
+      desc:          Synthetic second dimension, for product examples
+      frames:         era (2) / period (4)
+      leaves:         4
+      weight totals:  span = 10  (default: span)
+      nesting:        era > period: nested
+    """
     from .navigate import scale_coverage, scale_nests
 
+    if type(x).__name__ == "ScaleProduct":
+        from .product import _product_summary
+
+        return _product_summary(x)
     _check_scale(x)
     meta, lt, fr = x.meta, x.leaftable, x.frames
     wts = scale_weights(x)
@@ -911,4 +1109,8 @@ def scale_summary(x: NestedScale) -> ScaleSummary:
         default_weight=meta.get("default_weight"), coverage=cov,
         sampled=any(c < 1 for c in cov.values()),
         parent_name=meta.get("parent_name"), nesting=nesting,
-        source=meta.get("source"), vocab=scale_vocab(x))
+        source=meta.get("source"), vocab=scale_vocab(x),
+        attributes=_counts(x.attributes, ("attribute", "frame", "source"),
+                           _ATTR_COUNTS, fr),
+        aliases=_counts(x.aliases, ("source",), _ALIAS_COUNTS),
+        labels=_counts(x.labels, ("frame", "variant"), _LABEL_COUNTS, fr))

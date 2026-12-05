@@ -13,9 +13,10 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.compute as pc
 
-from ._utils import _preview, _stop
-from .attributes import _as_list, _is_string, _unique, scale_attributes
+from ._utils import _match_choice, _preview, _stop
+from .attributes import _is_string, _unique, scale_attributes
 from .backend import backend_of, backend_restore, backend_scan, backend_schema
+from .recast import _values_for
 from .scale_class import (
     NestedScale,
     _check_frame,
@@ -33,9 +34,6 @@ def _parse_uom(uom: str) -> tuple[str, str]:
     return parts[0], parts[1]
 
 
-def _is_numeric_type(ty: pa.DataType) -> bool:
-    return pa.types.is_integer(ty) or pa.types.is_floating(ty)
-
 
 def convert_scale(data: Any, x: NestedScale, attribute: str, from_unit: str,
                   to_unit: str, key: str | None = None, frame: str | None = None,
@@ -44,9 +42,12 @@ def convert_scale(data: Any, x: NestedScale, attribute: str, from_unit: str,
                   na_action: str = "error", collect: bool | None = None) -> Any:
     """Convert the value columns of `data` from `from_unit` to `to_unit` with
     the attribute resolved for each code. Adds `<attribute>` (the factor used)
-    and `<attribute>.origin_frame` (where it was found)."""
-    if na_action not in ("error", "keep"):
-        _stop('`na_action` must be "error" or "keep"')
+    and `<attribute>.origin_frame` (where it was found). The rows of `data`
+    keep their order. A value column must be numeric.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
+    na_action = _match_choice(na_action, ("error", "keep"), "na_action")
     _check_scale(x, "x")
     v = scale_vocab(x)
     if not _is_string(attribute):
@@ -67,16 +68,7 @@ def convert_scale(data: Any, x: NestedScale, attribute: str, from_unit: str,
         key = frame
     if not _is_string(key) or key not in names:
         _stop("the data has no column named `%s`; pass `key=`", key)
-    if values is None:
-        values = [c for c in names
-                  if c != key and _is_numeric_type(schema.field(c).type)]
-        if not values:
-            _stop("no numeric value columns found in `data`; specify `values=`")
-    else:
-        values = _as_list(values)
-        bad = [c for c in values if c not in names]
-        if bad:
-            _stop("value column(s) not in `data`: %s", _preview(bad))
+    values = _values_for(schema, key, (), values, arg="data")
 
     res = scale_attributes(x, attribute, frame=frame, source=source, inherit=True)
     uom = _unique(u for u in res["unit_of_measure"].to_pylist() if u is not None)

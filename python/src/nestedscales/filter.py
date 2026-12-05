@@ -7,18 +7,20 @@ from __future__ import annotations
 
 import copy
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import pyarrow as pa
 import pyarrow.compute as pc
 
-from ._utils import _as_str_tuple, _preview, _stop
+from ._utils import _as_codes, _preview, _stop, _warn
 from .scale_class import (
     NestedScale,
     _check_frame,
     _check_scale,
+    _class_key,
     _finite_sum,
+    _payload_fields,
     _resolve_weight,
     _slice_member_tables,
     _strings,
@@ -43,6 +45,34 @@ def _sample_meta(x: NestedScale, meta: dict, kept: pa.Table, tag: str) -> dict:
     meta.update(parent_totals=dict(totals), coverage=cov, parent_name=base,
                 name=base + tag)
     return meta
+
+
+def _warn_stale_payload(out: NestedScale, hook: Any, n_before: int,
+                        verb: str) -> None:
+    """Warn when a subclass has no method for `hook` and carries a field with
+    one entry per FORMER leaf: nothing cut that field to the leaves that
+    remain, so it no longer lines up with the leaftable."""
+    cls = type(out)
+    if cls is NestedScale or n_before == out.leaftable.num_rows:
+        return
+    if hook.dispatch(cls) is not hook.dispatch(NestedScale):
+        return
+
+    def per_leaf(v: Any) -> bool:
+        if v is None or isinstance(v, (str, bytes, Mapping)):
+            return False
+        try:
+            return len(v) == n_before
+        except TypeError:
+            return False
+
+    stale = [p for p in _payload_fields(out) if per_leaf(getattr(out, p, None))]
+    if stale:
+        _warn("%s() changed the leaves of a <%s> (%d to %d), and the class has "
+              "no %s() method: the field(s) %s still hold one entry per former "
+              "leaf. Register a method that cuts them to the new leaftable.",
+              verb, _class_key(cls), n_before, out.leaftable.num_rows,
+              hook.__name__, _preview(stale))
 
 
 def _rebuild(x: NestedScale, keep: Sequence[int], fr: Sequence[str],
@@ -74,6 +104,8 @@ def _rebuild(x: NestedScale, keep: Sequence[int], fr: Sequence[str],
         object.__setattr__(out, k, v)
     _set_member_tables(out)
     out = scale_payload_slice(out, list(keep))
+    _warn_stale_payload(out, scale_payload_slice, x.leaftable.num_rows,
+                        "filter_scale")
     return scale_validate(out)
 
 
@@ -103,6 +135,7 @@ def _reconstruct(x: NestedScale, leaftable: pa.Table, frames: Sequence[str],
     _set_member_tables(out)
     if map is not None:
         out = scale_payload_collapse(out, list(map))
+        _warn_stale_payload(out, scale_payload_collapse, len(map), "prune_scale")
     return scale_validate(out)
 
 
@@ -125,11 +158,23 @@ def filter_scale(x: NestedScale, frame: str, member: str | Sequence[str],
     A real subset records `coverage` (per weight, of the root parent),
     `parent_totals`, `parent_name`, and is renamed `"parent[frame:codes]"`.
     A filter that keeps every leaf is a no-op. The attribute, alias and label
-    rows of the members that remain are kept.
+    rows of the members that remain are kept. `member` is one code or
+    several; a number is read as its code (`1` as `"1"`).
+
+    A subclass cuts its own per-leaf fields in a `scale_payload_slice()`
+    method; a subclass that has such a field and no method gets a
+    `NestedScalesWarning`, as the field is then left as it was.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> sub = ns.filter_scale(ns.scale_example2(), "era", "E1")
+    >>> sub.meta["name"], ns.scale_members(sub), ns.scale_coverage(sub)
+    ('example2[era:E1]', ['p1', 'p2'], {'span': 0.4})
     """
     _check_scale(x)
     _check_frame(x, frame)
-    member = _as_str_tuple(member)
+    member = _as_codes(member)
     known = set(x.members.get(frame, ()))
     unknown = [u for u in dict.fromkeys(member) if u not in known]
     if unknown:
@@ -156,7 +201,8 @@ def prune_scale(x: NestedScale, frame: str) -> NestedScale:
     parent in `meta["parent_name"]`, every other meta field kept. Leaves with
     no code at `frame` are dropped, and the loss shows in `coverage`. The
     concrete class is kept; a subclass merges its payload through
-    `scale_payload_collapse()`.
+    `scale_payload_collapse()`, and one that has a per-leaf field and no
+    such method gets a `NestedScalesWarning`.
     """
     _check_scale(x)
     _check_frame(x, frame)

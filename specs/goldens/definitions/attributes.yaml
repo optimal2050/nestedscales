@@ -1,0 +1,206 @@
+schema_version: 2
+nestedscales: 0.3.0.9000
+class: nestedscales::NestedScale
+name: fuels
+leaf: fuel
+frames:
+- group
+- phase
+- carrier
+- fuel
+members:
+  group:
+  - Fossil
+  - Bio
+  - Power
+  phase:
+  - solid
+  - liquid
+  - gas
+  carrier:
+  - Coal
+  - Oil
+  - Gas
+  - Biomass
+  - Electricity
+  fuel:
+  - Anthracite
+  - Lignite
+  - Diesel
+  - Gasoline
+  - NaturalGas
+  - Wood
+  - Biodiesel
+  - Biogas
+  - Electricity
+meta:
+  name: fuels
+  desc: ''
+  weights: []
+  default_weight: ~
+tables:
+  leaftable:
+    inline:
+      columns:
+        group:
+        - Fossil
+        - Fossil
+        - Fossil
+        - Fossil
+        - Fossil
+        - Bio
+        - Bio
+        - Bio
+        - Power
+        phase:
+        - solid
+        - solid
+        - liquid
+        - liquid
+        - gas
+        - solid
+        - liquid
+        - gas
+        - .na.character
+        carrier:
+        - Coal
+        - Coal
+        - Oil
+        - Oil
+        - Gas
+        - Biomass
+        - Biomass
+        - Biomass
+        - Electricity
+        fuel:
+        - Anthracite
+        - Lignite
+        - Diesel
+        - Gasoline
+        - NaturalGas
+        - Wood
+        - Biodiesel
+        - Biogas
+        - Electricity
+      types:
+        group: string
+        phase: string
+        carrier: string
+        fuel: string
+  attributes:
+    inline:
+      columns:
+        frame:
+        - fuel
+        - fuel
+        - carrier
+        - group
+        - fuel
+        - carrier
+        member:
+        - Anthracite
+        - Lignite
+        - Oil
+        - Bio
+        - Anthracite
+        - Gas
+        attribute:
+        - lhv
+        - lhv
+        - lhv
+        - lhv
+        - ef_co2
+        - ef_co2
+        kind:
+        - property
+        - property
+        - property
+        - property
+        - factor
+        - factor
+        value:
+        - 26.7
+        - 11.9
+        - 42.5
+        - 15.0
+        - 98300.0
+        - 56100.0
+        lower:
+        - .na.real
+        - 5.5
+        - 40.0
+        - .na.real
+        - 94600.0
+        - 54300.0
+        upper:
+        - .na.real
+        - 21.6
+        - 45.0
+        - .na.real
+        - 101000.0
+        - .na.real
+        unit_of_measure:
+        - GJ/t
+        - GJ/t
+        - GJ/t
+        - GJ/t
+        - kg/TJ
+        - kg/TJ
+        source:
+        - example
+        - example
+        - example
+        - example
+        - example
+        - example
+        note:
+        - .na.character
+        - .na.character
+        - .na.character
+        - .na.character
+        - .na.character
+        - .na.character
+      types:
+        frame: string
+        member: string
+        attribute: string
+        kind: string
+        value: double
+        lower: double
+        upper: double
+        unit_of_measure: string
+        source: string
+        note: string
+  aliases:
+    inline:
+      columns:
+        frame:
+        - fuel
+        - carrier
+        - fuel
+        - carrier
+        - carrier
+        member:
+        - Anthracite
+        - Coal
+        - Electricity
+        - Electricity
+        - Electricity
+        alias:
+        - hard coal
+        - coal
+        - elc
+        - elc
+        - power
+        source:
+        - example
+        - example
+        - example
+        - example
+        - example
+      types:
+        frame: string
+        member: string
+        alias: string
+        source: string
+payload: {}

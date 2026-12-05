@@ -24,6 +24,18 @@ def _blank_to_na(col: pa.ChunkedArray) -> pa.ChunkedArray:
     return pc.if_else(pc.fill_null(blank, False), pa.scalar(None, pa.string()), col)
 
 
+def _check_code_column(lt: pa.Table, col: str, what: str) -> None:
+    """Refuse a column of lists, structs or other nested values: a code
+    column holds one value per leaf."""
+    ty = lt.schema.field(col).type
+    if pa.types.is_dictionary(ty):
+        ty = ty.value_type
+    if pa.types.is_nested(ty) or pa.types.is_binary(ty) \
+            or pa.types.is_large_binary(ty):
+        _stop("the %s column `%s` of `leaftable` is of type %s; it must hold "
+              "one code per leaf (strings or numbers)", what, col, ty)
+
+
 def _nests_in(lt: pa.Table, fine: str, coarse: str) -> bool:
     """Every code of `fine` sits inside exactly one code of `coarse`."""
     if lt[fine].null_count or lt[coarse].null_count:
@@ -64,6 +76,30 @@ def scale_from_leaftable(
     are the member tables (see `attach_attributes_scale()`,
     `attach_aliases_scale()`, `attach_labels_scale()`). Extra keyword
     arguments are merged into `meta` (e.g. `source`).
+
+    A table of any supported type is taken (pyarrow, polars, pandas, a dict
+    of columns). The named levels of a pandas index are read as columns; an
+    unnamed index is dropped. Codes are stored as strings whatever the type
+    of the column, a whole number without a decimal point.
+
+    Examples
+    --------
+    >>> import nestedscales as ns
+    >>> s = ns.scale_from_leaftable(
+    ...     {"region": ["N", "N", "S"], "city": ["a", "b", "c"],
+    ...      "pop": [1.0, 3.0, 4.0]},
+    ...     frames=["region", "city"], name="cities")
+    >>> print(s)
+    NestedScale: cities
+    Frames (2, coarsest first):
+      - region (2)
+        - city (3)
+    Leaves: 3
+    Weights: pop (default: pop)
+    >>> ns.scale_members(s, "region")
+    ['N', 'S']
+    >>> ns.scale_children(s, "region", "N")
+    ['a', 'b']
     """
     from .labels import _as_labels
 
@@ -77,6 +113,7 @@ def scale_from_leaftable(
 
     # Frame columns to character, blanks to null
     for f in frames:
+        _check_code_column(lt, f, "frame")
         lt = lt.set_column(lt.column_names.index(f), f, _blank_to_na(lt[f]))
 
     # Leaf column
@@ -87,6 +124,7 @@ def scale_from_leaftable(
     if leaf not in lt.column_names:
         _stop('`leaf` column "%s" not found in `leaftable`', leaf)
     if leaf not in frames:
+        _check_code_column(lt, leaf, "leaf")
         lt = lt.set_column(lt.column_names.index(leaf), leaf,
                            pc.cast(lt[leaf], pa.string()))
     if any(u is None or u == "" for u in lt[leaf].to_pylist()):
@@ -104,11 +142,18 @@ def scale_from_leaftable(
         _stop("weight column(s) not found in `leaftable`: %s", _preview(bad))
     if default_weight is None and weights:
         default_weight = weights[0]
+    # a decimal weight is a number; the engine computes in doubles
+    for w in weights:
+        if pa.types.is_decimal(lt.schema.field(w).type):
+            lt = lt.set_column(lt.column_names.index(w), w,
+                               pc.cast(lt[w], pa.float64()))
 
     # Members
     if members is None:
         members = {f: [v for v in dict.fromkeys(_strings(lt, f)) if v is not None]
                    for f in frames}
+    elif not isinstance(members, Mapping):
+        _stop("`members` must map each frame to its codes")
     empty = [f for f in frames if len(_as_str_tuple(members.get(f))) == 0]
     if empty:
         _stop("frame(s) with no codes at all: %s", _preview(empty))

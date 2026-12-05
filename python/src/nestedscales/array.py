@@ -15,7 +15,14 @@ import pyarrow.compute as pc
 
 from ._backend import backend_of, scan, schema_of
 from ._utils import _preview, _stop
-from .scale_class import NestedScale, _check_scale, scale_leaf_column, scale_members
+from .recast import _check_value_types
+from .scale_class import (
+    NestedScale,
+    _check_scale,
+    _is_numeric_type,
+    scale_leaf_column,
+    scale_members,
+)
 
 
 def _axis(x: NestedScale, frames: Sequence[str] | str | None,
@@ -31,7 +38,13 @@ def _axis(x: NestedScale, frames: Sequence[str] | str | None,
 def as_scale_array(data: Any, x: NestedScale, value: str | None = None,
                    frames: Sequence[str] | str | None = None, fill: float = np.nan,
                    limit: float = 1e7) -> np.ndarray:
-    """A dense numpy array over the members of one frame (default: leaves)."""
+    """A dense numpy array over the members of one frame (default: leaves).
+
+    The array has one cell per member, in member order; a member without a
+    row holds `fill`. `value` names the column to read and must be numeric.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     bk = backend_of(data, "data")
     schema = schema_of(data, bk)
     key, members = _axis(x, frames, schema.names)
@@ -44,15 +57,15 @@ def as_scale_array(data: Any, x: NestedScale, value: str | None = None,
     if key not in d.column_names:
         _stop("the data has no column(s) %s (one key column per axis)", key)
     if value is None:
-        cand = [c for c in d.column_names if c != key and (
-            pa.types.is_integer(d.schema.field(c).type)
-            or pa.types.is_floating(d.schema.field(c).type))]
+        cand = [c for c in d.column_names
+                if c != key and _is_numeric_type(d.schema.field(c).type)]
         if len(cand) != 1:
             _stop("cannot infer the value column (found: %s); pass `value=`",
                   "none" if not cand else _preview(cand))
         value = cand[0]
-    if value not in d.column_names:
+    if not isinstance(value, str) or value not in d.column_names:
         _stop("`value` column `%s` is not in the data", value)
+    _check_value_types(d.schema, [value])
     pos = {u: i for i, u in enumerate(members)}
     codes = d[key].cast(pa.string()).to_pylist()
     bad = list(dict.fromkeys(c for c in codes if c not in pos))
@@ -62,14 +75,19 @@ def as_scale_array(data: Any, x: NestedScale, value: str | None = None,
     a = np.full(n, fill, dtype=float)
     vals = d[value].to_pylist()
     for c, z in zip(codes, vals, strict=True):
-        a[pos[c]] = np.nan if z is None else z
+        a[pos[c]] = np.nan if z is None else float(z)
     return a
 
 
 def as_scale_table(a: Any, x: NestedScale, value: str = "value",
                    frames: Sequence[str] | str | None = None,
                    drop_na: bool = True) -> pa.Table:
-    """The long table of a dense array over one frame's members."""
+    """The long table of a dense array over one frame's members, one row per
+    member in member order; the cells that are NaN are left out unless
+    `drop_na=False`.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     key, members = _axis(x, frames)
     a = np.asarray(a, dtype=float)
     if a.ndim != 1 or a.shape[0] != len(members):

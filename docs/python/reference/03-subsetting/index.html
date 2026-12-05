@@ -493,6 +493,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="filter_scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.filter_scale--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -550,7 +567,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-conversion/" class="md-nav__link">
+      <a href="../05-the-data-link-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The data link (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-conversion/" class="md-nav__link">
         
   
   
@@ -578,7 +623,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../06-crosswalks/" class="md-nav__link">
+      <a href="../07-crosswalks/" class="md-nav__link">
         
   
   
@@ -606,14 +651,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-products-of-scales/" class="md-nav__link">
+      <a href="../08-products-of-scales-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Products of scales
+    Products of scales (experimental)
   
 
     
@@ -634,7 +679,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../08-definitions-and-catalogue/" class="md-nav__link">
+      <a href="../09-definitions-and-catalogue/" class="md-nav__link">
         
   
   
@@ -662,14 +707,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../09-arrays-and-storage/" class="md-nav__link">
+      <a href="../10-arrays-and-storage-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Arrays and storage
+    Arrays and storage (experimental)
   
 
     
@@ -690,7 +735,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../10-building-a-dimension-package/" class="md-nav__link">
+      <a href="../11-building-a-dimension-package/" class="md-nav__link">
         
   
   
@@ -718,7 +763,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../11-python-only/" class="md-nav__link">
+      <a href="../12-python-only/" class="md-nav__link">
         
   
   
@@ -739,9 +784,64 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-for-packages-built-on-the-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For packages built on the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../r/articles/cheatsheet-nestedscales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -800,6 +900,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -834,6 +961,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="filter_scale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nestedscales.filter_scale--examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -882,17 +1026,33 @@
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">filter_scale</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">NestedScale</span><span class="p">,</span>
     <span class="n">frame</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">drop_empty_frames</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NestedScale</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
 
-        <p>Keep only the atoms belonging to <code>unit</code> at <code>frame</code>.</p>
+        <p>Keep only the leaves belonging to <code>member</code> at <code>frame</code>.</p>
 <p>A real subset records <code>coverage</code> (per weight, of the root parent),
 <code>parent_totals</code>, <code>parent_name</code>, and is renamed <code>"parent[frame:codes]"</code>.
-A filter that keeps every atom is a no-op.</p>
+A filter that keeps every leaf is a no-op. The attribute, alias and label
+rows of the members that remain are kept. <code>member</code> is one code or
+several; a number is read as its code (<code>1</code> as <code>"1"</code>).</p>
+<p>A subclass cuts its own per-leaf fields in a <code>scale_payload_slice()</code>
+method; a subclass that has such a field and no method gets a
+<code>NestedScalesWarning</code>, as the field is then left as it was.</p>
+<h4 id="nestedscales.filter_scale--examples">Examples</h4>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>import nestedscales as ns
+sub = ns.filter_scale(ns.scale_example2(), "era", "E1")
+sub.meta["name"], ns.scale_members(sub), ns.scale_coverage(sub)
+('example2[era:E1]', ['p1', 'p2'], {'span': 0.4})</p>
+</blockquote>
+</blockquote>
+</blockquote>
 
 
     </div>
@@ -912,10 +1072,14 @@ A filter that keeps every atom is a no-op.</p>
 
     <div class="doc doc-contents first">
 
-        <p>Collapse to a coarser frame: <code>frame</code> becomes the atom layer.</p>
-<p>Weights are summed over the collapsed atoms; the result is renamed
-<code>"name@frame"</code>. Atoms with no code at <code>frame</code> are dropped, and the loss
-shows in <code>coverage</code>.</p>
+        <p>Collapse to a coarser frame: <code>frame</code> becomes the leaf layer.</p>
+<p>Weights are summed over the collapsed leaves and the other columns of the
+leaftable are dropped; the result is renamed <code>"name@frame"</code> with the
+parent in <code>meta["parent_name"]</code>, every other meta field kept. Leaves with
+no code at <code>frame</code> are dropped, and the loss shows in <code>coverage</code>. The
+concrete class is kept; a subclass merges its payload through
+<code>scale_payload_collapse()</code>, and one that has a per-leaf field and no
+such method gets a <code>NestedScalesWarning</code>.</p>
 
 
     </div>

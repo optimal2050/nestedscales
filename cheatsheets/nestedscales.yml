@@ -1,6 +1,9 @@
 # Sheet: nestedscales -- one dimension at several resolutions, and moving
 # data between them. Every evaluated snippet runs on scale_example().
-# Code lines: <= 54 characters in the band, <= 42 in a column.
+# The panel titles and their order are shared with the timescales and
+# geoscales sheets; package-specific panels sit in the two extras slots
+# (after "Subset and coarsen", and before "Pitfalls").
+# Code lines: <= 46 characters in the outer band panels, <= 42 in a column.
 title: Nested scales
 subtitle: 'One dimension at several resolutions -- frames, members, leaves -- and data moved between them by explicit rules; the engine under *timescales* (calendars) and *geoscales* (regions)'
 accent: '#3E4A89'
@@ -8,53 +11,91 @@ pages: 2
 base: 7.1
 names_only: true
 py_alias: ns
+stack: false
 
 bands:
-  - widths: [1.3fr, 1.25fr, 1.45fr]
+  - widths: [1.15fr, 1.55fr, 1.3fr]
     panels:
-      - title: A scale from a table
+      - title: The round trip
         items:
           - code: |
               library(nestedscales)
-              places <- scale_from_leaftable(
-                data.frame(
-                  country = c("N", "N", "N", "S", "S"),
-                  region = c("N1", "N1", "N2", "S1", "S1"),
-                  city = c("a", "b", "c", "d", "e"),
-                  people = c(3, 2, 5, 6, 1)),
-                frames = c("country", "region", "city"),
-                name = "places")
-              places
-            output: 9
-            output_width: 60
-            note: 'One row per leaf, one column per frame, coarsest first; numeric columns become weights.'
-      - title: The example scale and its traps
+              s <- scale_example()
+              x <- data.frame(
+                item = c("U1", "U2", "U3",
+                         "U4", "U5", "U6"),
+                cap = c(1, 2, 3, 4, 5, 6),
+                eff = c(.3, .4, .5, .6, .7, .8))
+              recast_scale(x, s, source = "item",
+                target = "class",
+                rule = c(cap = "sum",
+                         eff = "weighted_mean"))
+            output: 4
+            output_width: 46
+            note: 'A ready-made scale, a table keyed by its leaves, one call, one rule per value column: `item` data at `class`. `eff` is weighted by `size`, the default weight.'
+      - title: Drawn
         items:
           - code: |
-              s <- scale_example()
-              scale_leaftable(s)
-            output: 8
-            output_width: 56
-          - bullets:
-              - '`G1` is a `class` **and** a `group`: every lookup names its frame.'
-              - '`GB` holds items of classes `G2` and `S1`: the frames cross-cut.'
-              - '`OTH` has no code above `item`: partial coverage.'
-              - 'Two weights, `size` (the default) and `count`.'
+              tree <- scale_tree(s)
+              tree$note <- ""
+              tree
+            output: 15
+            output_width: 76
+            note: 'The parts of a scale: `fixed` ones enter its identity, `derived` ones follow from them, `mutable` ones can change. `str(s)` prints the tree with its notes; `print(s)` the frames alone. The pictures are drawn by the dimension packages -- see *Plot*.'
       - title: Words
         items:
           - table:
-              - ['**frame**', 'one resolution: `sector`, `class`; `scale_frames()` lists them coarsest first']
-              - ['**member**', 'one code of a frame; `scale_members(s, "class")`']
-              - ['**leaf**', 'one row of the leaftable, identified by the **leaf column**; every recast routes through the leaves']
-              - ['**weight**', 'a numeric leaf column sizing the leaf (area, hours, GVA); several may coexist, one is the default']
-              - ['**attribute**', 'a value per member at any frame (a calorific value); never a weight, never summed']
-              - ['**alias**', 'another spelling to *recognise*; a **label** is a name to *show*']
-              - ['`NA`', 'a leaf without a code at a frame: allowed, not an error']
-            columns: '(auto, 1fr)'
-          - text: 'A scale is a definition, not a container: data stays in ordinary tables and is matched by its codes.'
+              - ['**here**', '**timescales**', '**geoscales**', '']
+              - ['**frame**', 'timeframe', 'geoframe', 'one resolution']
+              - ['**member**', 'timeslice', 'region', 'one code of a frame']
+              - ['**leaf**', 'leaf timeslice', 'geoleaf', 'a member of the finest frame: one row of the leaftable']
+              - ['**weight**', 'weight', 'weight', 'a numeric leaf column sizing the leaf (hours, area)']
+              - ['**share**', 'share', 'share', 'a member''s part of a total weight']
+              - ['**coverage**', 'coverage', 'coverage', 'the part of the full scale a subset keeps']
+            columns: '(auto, auto, auto, 1fr)'
+          - text: 'A scale is a definition, not a container: data stays in ordinary tables and is matched by its codes. Every recast routes through the leaves, so frames need not nest.'
 
 panels:
-  - title: Read the structure
+  - title: Get a ready-made scale
+    items:
+      - fn: scale_example
+        args: []
+        note: 'Four frames, with the traps built in.'
+      - code: |
+          scale_leaftable(s)
+        output: 8
+        output_width: 44
+        note: '`G1` is a class **and** a group; `GB` holds items of two classes (cross-cutting); `OTH` has no code above `item`; two weights, `size` the default.'
+      - fn: scale_example2
+        args: []
+        note: 'A second dimension, `era > period`, for products.'
+      - fn: read_scale
+        args: [path, package, class]
+        py: read_scale   # named: `py_args` alone is partial-matched as `py`
+        py_args: [path, package, cls]
+        note: 'A definition file, a bundle or a catalogue id; `scale_catalog()` lists what installed packages ship.'
+
+  - title: Build from a table
+    items:
+      - fn: scale_from_leaftable
+        args: [leaftable, frames, leaf, weights, default_weight, name]
+        note: 'One row per leaf, one column per frame, coarsest first; numeric columns become weights; `NA`: no code at that frame.'
+      - code: |
+          cities <- data.frame(
+            country = c("N", "N", "N", "S", "S"),
+            region = c("A", "A", "B", "C", "C"),
+            city = c("a", "b", "c", "d", "e"),
+            people = c(3, 2, 5, 6, 1))
+          places <- scale_from_leaftable(cities,
+            frames = c("country", "region", "city"),
+            name = "places")
+          scale_id(places)
+        output: 1
+        output_width: 44
+        note: '`places` prints its frames as a tree, `summary(places)` how they nest.'
+      - text: 'Then `attach_labels_scale()` (names to show), `attach_aliases_scale()` (spellings to recognise), `attach_attributes_scale()` (a value per member, never a weight).'
+
+  - title: Inspect
     items:
       - fn: scale_frames
         args: [x, finest]
@@ -62,39 +103,25 @@ panels:
       - fn: scale_members
         args: [x, frame]
         note: 'Codes at a frame, in canonical order; default the leaves.'
-      - fn: scale_rank
-        args: [x, frame]
-        note: 'Position of a frame: 1 is the coarsest.'
-      - text: 'Also `scale_weights()`, `scale_leaftable()`, `scale_leaf_column()`, `scale_leaf_frame()` (the frame whose members are the leaves).'
+      - text: 'Also `scale_rank()`, `scale_weights()`, `scale_leaftable()`, `scale_leaf_column()`.'
       - fn: scale_id
         args: [x]
-        note: '`"example@c24a3e23"`: the name and a hash of leaf column, frames and memberships; weights, labels and attributes do not enter.'
-      - fn: scale_tree
-        args: [x]
-        note: 'The parts, each `fixed` (in the identity), `derived` or `mutable`; `str(s)` prints it.'
-      - text: '`summary(s)`: members, unassigned leaves, weight totals and how each pair of adjacent frames nests.'
-
-  - title: Relations between frames
-    items:
+        note: '`"example@c24a3e23"`: name and a hash of leaf column, frames and memberships; weights and labels do not enter.'
+      - text: '`summary(s)`: members, unassigned leaves, weight totals, how adjacent frames nest.'
       - fn: scale_nests
         args: [x, parent, child]
         note: 'Does every child code lie in one parent?'
+      - code: |
+          scale_nests(s, "class", "group")
+        output: 3
+        output_width: 44
+        note: 'A verdict with its evidence attached. Nesting is never required.'
       - fn: scale_crosses
         args: [x, a, b]
         note: 'Do the frames form a product (months × hours)?'
       - fn: scale_is_uniform
         args: [x, frame, weight, tolerance]
         note: 'Same leaf count, or weight total, in every member?'
-      - code: |
-          scale_nests(s, "class", "group")
-        output: 3
-        output_width: 44
-        note: 'A verdict with its evidence attached. Nesting is never required.'
-      - code: |
-          scale_is_uniform(s, "class",
-                           weight = "size")
-        output: 4
-        output_width: 44
 
   - title: Navigate
     items:
@@ -115,17 +142,20 @@ panels:
         args: [x]
         note: 'Pairs over all frames, through the leaves: `U5` is under `GB`, which straddles both sectors, yet never under `P`.'
 
-  - title: Subsets and samples
+  - title: Subset and coarsen
     items:
       - fn: filter_scale
         args: [x, frame, member]
         note: 'Keep the leaves under some members; `s["sector", "P"]` is the same.'
+      - fn: scale_coverage
+        args: [x, weight]
+        note: 'The kept share of each weight of the full scale.'
       - code: |
           p <- filter_scale(s, "sector", "P")
           scale_coverage(p)
         output: 2
         output_width: 44
-        note: 'A subset is a sample: the kept share of each root weight; named `example[sector:P]`.'
+        note: 'A subset is a sample, named `example[sector:P]`.'
       - fn: prune_scale
         args: [x, frame]
         note: 'Collapse to a coarser leaf frame, weights summed.'
@@ -139,26 +169,70 @@ panels:
         output_width: 44
       - fn: scale_residuals
         args: [x, frame]
-        note: 'Members that aggregate up but never receive a split ("n.e.c."); declared with `residuals = list(item = ...)` when building.'
+        note: 'Members that aggregate up but never receive a split ("n.e.c.").'
 
-  - title: Recast between frames
+  - title: Build a dimension package
     items:
+      - text: 'A dimension package subclasses the scale (S7) and answers a few hooks; every verb on this sheet then takes its objects.'
+      - fn: scale_class
+        args: []
+        note: 'The parent class; `scale_is()` is true for every subclass.'
+      - fn: scale_vocab
+        args: [x, '...']
+        note: 'The words of the dimension, used in every engine message.'
+      - fn: register_scale_class
+        args: [class]
+        py: register_scale_class
+        py_args: [cls]
+        note: 'In `.onLoad()`: `read_scale()` then returns the subclass; `list_scale_classes()`.'
+
+  - title: A subclass and its hooks
+    items:
+      - code: |
+          lv <- scale_alias_property("frames")
+          Shelf <- S7::new_class("Shelf",
+            parent = scale_class(),
+            properties = list(levels = lv))
+          S7::method(scale_vocab, Shelf) <-
+            function(x, ...) {
+              list(object = "Shelf",
+                frame = "level", frames = "levels",
+                member = "bin", members = "bins",
+                leaves = "bins")
+            }
+          register_scale_class(Shelf)
+          sh <- S7::convert(s, Shelf)
+          scale_is(sh)
+        output: 1
+        output_width: 44
+      - code: |
+          sh@levels
+        output: 2
+        output_width: 44
+        note: '`scale_alias_property()` names an inherited property in the words of the dimension. A subset of `sh` stays a `Shelf`.'
+      - code: |
+          tryCatch(scale_members(sh, "row"),
+                   error = conditionMessage)
+        output: 3
+        output_width: 44
+        note: 'Engine messages speak the vocabulary of the subclass.'
+      - bullets:
+          - '`scale_payload_slice()`, `scale_payload_collapse()`: per-leaf payload (a geometry) when leaves are subset, or merged by `prune_scale()`.'
+          - '`scale_payload_parts()`: rows added to `scale_tree()`.'
+          - '`scale_write_payload()`, `scale_read_payload()`: the payload in definition files.'
+          - '`scale_leaf_pairs()`: the leaf overlaps behind `scale_map()`.'
+          - '`backend_of()` and the other `backend_*()` helpers: any table backend in, the same out.'
+
+  - title: Data onto the scale
+    break: page
+    items:
+      - text: 'Data is an ordinary table: one column of member codes named as its frame, numeric value columns, and identifiers (a year, a technology) kept as groups.'
+      - fn: scale_match
+        args: [x, labels, frame, source]
+        note: 'Labels of a source to member codes: name, then alias, exact and case-insensitive, no fuzzy stage; `frame =` settles an `ambiguous` one.'
       - fn: recast_scale
         args: [data, x, source, target, rule, weight, values]
-        note: 'Data keyed at `source` to `target`, up or down, one rule per value column; other columns are identifiers, kept as groups.'
-      - code: |
-          x <- data.frame(
-            item = c("U1", "U2", "U3",
-                     "U4", "U5", "U6"),
-            cap = c(1, 2, 3, 4, 5, 6),
-            eff = c(.3, .4, .5, .6, .7, .8))
-          recast_scale(x, s, source = "item",
-            target = "class",
-            rule = c(cap = "sum",
-                     eff = "weighted_mean"))
-        output: 4
-        output_width: 44
-        note: '`eff` is weighted by `size`, the default weight.'
+        note: 'Data keyed at `source` to `target`, up or down, one rule per value column.'
       - code: |
           y <- data.frame(sector = c("P", "S"),
                           cap = c(10, 20))
@@ -166,40 +240,43 @@ panels:
             rule = "sum", weight = "size")
         output: 4
         output_width: 44
+        note: 'Down: each sector split by `size`; the source frame is read from the column name.'
+      - fn: convert_scale
+        args: [data, x, attribute, from_unit, to_unit]
+        note: 'Row-wise unit conversion by a member attribute (tonnes to GJ), inherited from the nearest ancestor.'
+      - text: 'Tables: `data.frame`, tibble, `data.table`, returned in kind; dtplyr and arrow are lazy and return a query unless `collect = TRUE`.'
+
+  - title: Recast
+    items:
+      - table:
+          - ['**rule**', '**going up** (fine → coarse)', '**going down** (coarse → fine)']
+          - ['`sum`', 'sum', 'split by weight']
+          - ['`weighted_mean`', 'weighted mean', 'copy']
+          - ['`mean`', 'mean over leaves', 'copy']
+          - ['`copy`', 'the common value', 'copy']
+          - ['`sd`', 'sd over leaves', '--']
+          - ['`share`, `logshare`', 'value / parent total', '--']
+        columns: '(auto, 1fr, 1fr)'
+      - text: '`SCALE_RULES` lists them. `copy` errors when values differ. A share stays keyed at `source` and does not mix with other rules.'
+      - table:
+          - ['`values`', 'default every numeric non-key column']
+          - ['`weight`', 'per column; else registered, else the default weight']
+          - ['`na_action`', 'leaves without a code: `"drop"` (warned), `"error"`, `"keep"` (an `NA` row)']
+          - ['`missing_sources`', '`"na"`: a target with absent sources is `NA`; `"ignore"` sums what is there']
+          - ['`parent`', 'the frame shares are taken within']
+        columns: '(auto, 1fr)'
       - code: |
           recast_scale(x[1:3, 1:2], s,
             target = "sector", rule = "sum")
         output: 3
         output_width: 44
         note: '`U4`-`U6` absent: both sectors `NA`, with a warning.'
-      - table:
-          - ['**rule**', '**up**', '**down**']
-          - ['`sum`', 'sum', 'split by weight']
-          - ['`weighted_mean`', 'weighted mean', 'copy']
-          - ['`mean`', 'mean over leaves', 'copy']
-          - ['`copy`', 'the common value', 'copy']
-          - ['`sd`', 'sd over leaves', '--']
-          - ['`share`, `logshare`', 'value / parent total, kept at `source`', '--']
-        columns: '(auto, 1fr, auto)'
-      - text: '`SCALE_RULES` lists them. `copy` errors when values differ; share rules do not mix with others.'
-
-  - title: Recast arguments
-    items:
-      - table:
-          - ['`values`', 'default every numeric non-key column -- a `year` too']
-          - ['`weight`', 'per column; else registered, else default; no weights: an equal split, warned']
-          - ['`na_action`', 'leaves without a code: `"drop"` (warned), `"error"`, `"keep"` (an `NA` row)']
-          - ['`missing_sources`', '`"na"`: a target with absent sources is `NA`; `"ignore"` sums what is there']
-          - ['`parent`', 'the frame shares are taken within']
-          - ['`diagnostics`', '`"auto"`: data checks on eager inputs only']
-          - ['`batch`, `batch_by`', 'chunks of an identifier, same numbers']
-          - ['`collect`', 'lazy input: `TRUE` materialises']
-        columns: '(auto, 1fr)'
       - fn: recast
         args: [x, scale, '...']
-        note: 'The pipeline verb, dispatching on the scale: a `NestedScale`, a product, a `Calendar`, a `GeoScale`.'
+        note: 'The pipeline verb: data first, dispatching on the scale.'
+      - text: 'The two halves: `recast_to_leaves()` (one row per leaf, with its `weight`) and `recast_from_leaves()` (leaf-keyed data up to a frame of any scale sharing the leaf codes).'
 
-  - title: Rule registry
+  - title: Rules and crosswalks
     items:
       - fn: register_scale_rule
         args: [param, rule, weight, scope]
@@ -208,19 +285,11 @@ panels:
           register_scale_rule("cap", "sum")
           register_scale_rule("eff",
             "weighted_mean", weight = "count")
-          recast(x, s, target = "sector")
+          x |>
+            recast(s, target = "sector")
         output: 3
         output_width: 44
       - text: '`get_scale_rule()`, `list_scale_rules()`, `clear_scale_rules()`. A column with no rule is an error, never a guess.'
-
-  - title: 'Reconcile (experimental)'
-    items:
-      - fn: reconcile_scale
-        args: [data, x, source, target, totals, balance]
-        note: 'Aggregate, compare with independent totals: a gap table, or the data balanced `"proportional"` or onto a declared `"residual"`.'
-
-  - title: Through the leaves, and across scales
-    items:
       - fn: scale_map
         args: [x, source, target, weight, by]
         note: 'The crosswalk of two frames: leaves and weight of each overlap.'
@@ -229,35 +298,17 @@ panels:
         output: 5
         output_width: 46
         note: '`sum` splits a source by `w / w_from`; `weighted_mean` weighs by `w`.'
-      - fn: recast_to_leaves
-        args: [data, x, source, rule, weight]
-        note: 'Down to one row per leaf, with a `weight` column.'
-      - fn: recast_from_leaves
-        args: [data, x, target, rule, na_rm]
-        note: 'Leaf-keyed data up to a frame, of any scale sharing the leaf codes.'
-      - code: |
-          o <- scale_from_leaftable(data.frame(
-            big = rep(c("X", "Y", "Z"), c(2, 4, 1)),
-            item = scale_members(s)),
-            c("big", "item"), name = "other")
-          lv <- recast_to_leaves(x[1:2], s,
-                                 rule = "sum")
-          recast_from_leaves(lv, o, "big",
-                             rule = "sum")
-        output: 4
-        output_width: 44
-        note: '`Z` holds only `OTH`, absent from the data: `NA`.'
       - fn: scale_map_between
         args: [source, target, weight]
-        note: 'The crosswalk of two named scales, by shared leaf codes. `recast_scale(target = o)` recasts onto the leaves of `o`.'
+        note: 'The crosswalk of two named scales, by shared leaf codes; `recast_scale(target = other)` uses it.'
       - fn: recast_crosswalk
         args: [data, map, source, target, rule, by]
-        note: 'The engine on a crosswalk built elsewhere: `n_from`, `n_overlap`, optional `w`, `w_from`.'
+        note: 'The engine on a crosswalk built elsewhere.'
       - fn: register_scale_map
         args: [x, source, target, map]
         note: 'An audited crosswalk in place of the derived one; also `register_scale_map_between()`, `get_scale_map()`, `list_scale_maps()`, `clear_scale_maps()`.'
 
-  - title: Attach to data
+  - title: Join to data
     items:
       - fn: join_scale
         args: [data, x, key, frame, attach, meta, labels]
@@ -273,121 +324,78 @@ panels:
         output: 3
         output_width: 44
         note: 'Codes come as factors; an existing column is never overwritten.'
+      - fn: scale_label
+        args: [x, members, frame, variant]
+        note: 'Display names of codes; a code without a label comes back as itself.'
 
-  - title: Labels
+  - title: Plot
     items:
-      - fn: attach_labels_scale
-        args: [x, labels, variant, default]
-        note: 'Display names by `frame`, `member`, `variant`; `member = NA` names the frame. `scale_labels()` reads them.'
-      - code: |
-          sl <- attach_labels_scale(s,
-            data.frame(frame = "sector",
-              member = c("P", "S"),
-              label = c("Primary", "Second")))
-          scale_label(sl, c("S", "P", "T"),
-                      frame = "sector")
-        output: 1
-        output_width: 44
-        note: 'A code without a label comes back as itself.'
+      - text: 'A bare scale has no picture: the plots live in the dimension packages -- `gg_calendar()` in timescales, `gg_geoscale()` in geoscales. Here `print()`, `str()` and `summary()` describe a scale in text.'
 
-  - title: Aliases and matching
+  - title: Dimension packages
     items:
-      - fn: attach_aliases_scale
-        args: [x, aliases, source]
-        note: 'Other spellings by `frame`, `member`, `alias`; `scale_aliases()` reads them.'
-      - fn: scale_match
-        args: [x, labels, frame, source]
-        note: 'Member name, then alias, both exact and case-insensitive; no fuzzy stage.'
+      - bullets:
+          - 'A `Calendar` (timescales) and a `GeoScale` (geoscales) are subclasses of `NestedScale`: every `scale_*` verb here takes them, and errors speak their words.'
+          - 'Each dimension recasts in turn; the other dimension''s key rides along as an identifier.'
       - code: |
-          scale_match(s,
-            c("P", "G1", "u1", "nope"))[1:4]
-        output: 5
-        output_width: 44
-        note: '`ambiguous` lists its candidates; `frame =` settles it.'
-
-  - title: Attributes and conversion
-    items:
-      - fn: attach_attributes_scale
-        args: [x, attributes, source, kind]
-        note: 'Rows of `frame`, `member`, `attribute`, `value`, `unit_of_measure`; `kind` `"property"` (invertible) or `"factor"` (one-way).'
+          library(timescales)
+          library(geoscales)
+          cal <- calendar("m12")
+          gs <- geoscale_example()
+          scale_frames(gs)
+          use <- expand.grid(
+            cell = scale_members(gs),
+            timeslice = scale_members(cal),
+            stringsAsFactors = FALSE)
+          use$tj <- 1
+          use |>
+            recast(gs, target = "country",
+                   rule = "sum") |>
+            recast(cal, target = calendar("q4"),
+                   year = 2024, rule = "sum")
+        eval: false
+        note: 'Cells to countries, then months to quarters.'
       - code: |
-          sa <- attach_attributes_scale(s,
-            data.frame(frame = c("sector", "item"),
-              member = c("P", "U5"),
-              attribute = "pack", value = c(20, 30),
-              unit_of_measure = "pieces/box"),
-            source = "ex", kind = "property")
-          boxes <- data.frame(item = c("U1", "U5"),
-                              n = c(10, 5))
-          convert_scale(boxes, sa, "pack",
-            from_unit = "box", to_unit = "pieces")
-        output: 3
-        output_width: 46
-        note: '`U1` takes its sector''s value, `U5` its own. Units match as strings, no prefixes; `"pieces"` to `"box"` divides.'
-      - fn: scale_attributes
-        args: [x, attribute, frame, source, inherit]
-        note: 'With `frame =`: one value per member, its own or the nearest ancestor''s, with the origin. Two sources for one member is an error: `source =` chooses.'
-      - fn: convert_scale
-        args: [data, x, attribute, from_unit, to_unit, na_action]
-        note: 'A member without a value is an error unless `na_action = "keep"`.'
-
-  - title: 'The data link (experimental)'
-    items:
-      - fn: bind_scale
-        args: [data, x, cols]
-        note: 'Record on the code columns which scale and frame they are on (`scale_link()`; `unbind_scale()` drops it). The verbs then read the source frame from it and refuse another scale:'
-      - code: |
-          bd <- bind_scale(k, s)
-          tryCatch(recast_scale(bd,
-              s["sector", "P"],
-              target = "sector", rule = "sum"),
-            error = conditionMessage)
-        output: 4
-        output_width: 44
-      - fn: as_scale_member
-        args: [x, scale, frame]
-        note: 'Codes bound to one frame; `is_scale_member()` tests. Lost on conversion to factor or plain character.'
-
-  - title: 'Products of scales (experimental)'
-    items:
-      - fn: scale_product
-        args: ['...', name, keys]
-        note: 'Named scales as the axes of one index; the product of leaves is never built.'
-      - code: |
-          p <- scale_product(a = s,
-                             b = scale_example2())
-          pd <- merge(
-            data.frame(item = x$item),
-            data.frame(period = paste0("p", 1:4)))
-          pd$cap <- 1
-          recast_product(pd, p, rules = "sum",
-            target = list(a = "sector",
-                          b = "era"))
-        output: 5
-        output_width: 44
-      - fn: recast_product
-        args: [data, x, target, rules, weights]
-        note: 'One pass per named axis, the others pass through; per-axis rules as `list(cap = c(a = "sum", b = "mean"))`.'
-      - text: '`filter_product()`, `join_product()`; accessors `scale_axes()`, `product_keys()`, `product_frames()`, `product_size()`, `product_weights()`, `product_coverage()`; `product_leaves()` builds the grid, up to a `limit`. `as_scale_array()` makes a dense array over the axes, `as_scale_table()` a long table again.'
+          grid <- scale_product(space = gs,
+                                time = cal)
+          recast_product(use, grid, rules = "sum",
+            target = list(space = "country"))
+        eval: false
+        note: 'The same through a product of scales (experimental): one pass per named axis.'
 
   - title: Python
     items:
+      - code: |
+          pip install "git+https://github.com/
+            optimal2050/nestedscales
+            #subdirectory=python"
+        lang: text
+        eval: false
+        note: 'One line, no breaks.'
       - code: |
           import pyarrow as pa
           import nestedscales as ns
           s = ns.scale_example()
           d = pa.table({"item": ["U1", "U2"],
-                        "capacity": [1.0, 2]})
+                        "cap": [1.0, 2.0]})
           ns.recast_scale(d, s, source="item",
-            target="sector", rule="sum")
+            target="sector", rule={"cap": "sum"})
           ns.scale_id(s)  # "example@c24a3e23"
         lang: text
         eval: false
+      - table:
+          - ['**R**', '**Python**']
+          - ['`s@frames`', '`s.frames`']
+          - ['`c(cap = "sum")`', '`{"cap": "sum"}`']
+          - ['`NULL`, `TRUE`', '`None`, `True`']
+          - ['`read_scale(class = )`', '`read_scale(cls=)`']
+          - ['`summary(s)`', '`ns.scale_summary(s)`']
+          - ['a data frame', '`pyarrow.Table`; pandas, polars or a dict in, the same out']
+          - ['an S7 method on a hook', '`hook.register(Class)`, from `nestedscales.extend`']
+        columns: '(auto, 1fr)'
       - bullets:
-          - 'Same names and argument order; `py` marks a twin.'
-          - 'Tables: `pyarrow`, pandas, polars, a dict, returned in kind; lazy: `pyarrow.dataset.Dataset`, polars `LazyFrame`.'
-          - '`summary()` is `scale_summary()`, a named vector a `dict`, a verdict a `Verdict`.'
-          - 'Same files and stores. R only: data link, product verbs, reconcile, distances, clusters.'
+          - 'Same names, argument order, messages and `scale_id()`; `py` marks a twin. Arguments after `...` are keyword-only.'
+          - 'R only: clusters and distances, the data link, `reconcile_scale()`, the product verbs (`recast_product()`, `filter_product()`, `join_product()`).'
 
   - title: Clusters as a new frame
     items:
@@ -405,51 +413,35 @@ panels:
         output: 1
         output_width: 44
         note: 'Named by representative; assignment in `attr(cl, "clustering")`.'
-      - fn: cluster_contiguous
-        args: [data, x, k, adjacency, circular]
-        note: 'Merge only neighbours: blocks in member order, or an adjacency graph.'
-      - fn: cluster_sweep
-        args: [data, x, ks, FUN]
-        note: 'Within-cluster distance, silhouette and smallest cluster per `k`.'
-      - fn: cluster_medoids
-        args: [x, frame]
-        note: 'The representative of each cluster: a real member.'
-      - fn: scale_distance
-        args: [data, x, frame, method, scale_members]
-        note: '`SCALE_DISTANCES`: level (`euclidean`, `manhattan`, `maximum`), shape (`correlation`, `spearman`, `cosine`); `register_scale_distance()`.'
+      - text: '`cluster_contiguous()` merges only neighbours; `cluster_sweep()` scores a range of `k`; `cluster_medoids()` gives the representatives; `scale_distance()` and `SCALE_DISTANCES` the distances.'
 
-  - title: Definition files and stores
+  - title: Definition files and more
     items:
       - fn: write_scale
         args: [x, path, format, tables]
-        note: 'JSON (or YAML), tables inline or in a bundle as Arrow or CSV.'
-      - fn: read_scale
-        args: [path, package, class]
-        py: read_scale   # named: `py_args` alone is partial-matched as `py`
-        py_args: [path, package, cls]
-        note: 'A file, a bundle or a catalogue id.'
-      - fn: scale_catalog
-        args: []
-        note: 'Definitions shipped by installed packages, registered with `register_scale_dir()`.'
-      - fn: write_scale_dataset
-        args: [data, x, path, partitioning]
-        note: 'Data as a partitioned Arrow dataset, with its scales.'
-      - fn: open_scale_dataset
-        args: [path]
-        note: 'Both back: `$data` (lazy) and `$scale`; `scale_dataset_info()` describes a store.'
-
-  - title: Backends
-    items:
-      - table:
-          - ['`data.frame`, tibble, `data.table`', 'eager; the result in the same class']
-          - ['dtplyr; arrow Table, Dataset, query', 'lazy: a query unless `collect = TRUE`, observed targets only']
-        columns: '(1fr, 1.3fr)'
-      - text: 'For dimension packages: `backend_of()`, `backend_is_lazy()`, `backend_schema()`, `backend_lazy()`, `backend_pull()`, `backend_restore()`, `backend_bind_rows()`.'
+        note: 'JSON or YAML, tables inline or in a bundle (Arrow, CSV); the same file reads in R and Python.'
+      - code: |
+          f <- tempfile(fileext = ".json")
+          write_scale(s, f)
+          read_scale(f) |>
+            scale_id()
+        output: 1
+        output_width: 44
+        note: 'The identity survives the file.'
+      - text: '`write_scale_dataset()` stores data with its scales as a partitioned Arrow dataset; `open_scale_dataset()` gives both back.'
+      - bullets:
+          - '**Products** (experimental): `scale_product()` makes named scales the axes of one index; `recast_product()`, `filter_product()`, `join_product()`, `as_scale_array()`.'
+          - '**Reconcile** (experimental): `reconcile_scale()` compares aggregates with independent totals and balances the gap.'
+          - '**Data link** (experimental): `bind_scale()` records on a table which scale and frame its codes are on; the verbs then refuse another scale.'
 
   - title: Pitfalls
     items:
       - bullets:
           - 'A numeric `year` is a value column unless `values =` names the real ones: it gets summed.'
+          - 'A code may repeat across frames (`G1`): name the frame, never rely on the code alone.'
           - '`missing_sources = "ignore"` turns incomplete data into a plausible number.'
+          - 'Leaves without a code at the target are dropped with a warning: `na_action = "keep"` conserves the total.'
           - 'Numeric leaftable columns become weights: per-member values go in `attributes =`.'
           - '`prune_scale()` to a frame needs the frames above it to nest.'
+
+see_also: [timescales, geoscales]

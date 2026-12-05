@@ -117,7 +117,10 @@ def _axis_header(s: NestedScale, axis: str, sdir: Path, codec: str | None) -> di
 def write_scale_dataset(data: Any, x: NestedScale | ScaleProduct, path: str | Path,
                         partitioning: str | Sequence[str] | None = None,
                         compression: str = "zstd", overwrite: bool = False) -> Path:
-    """Write data and the scales that index it to one folder."""
+    """Write data and the scales that index it to one folder.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     from . import __version__
 
     is_prod = isinstance(x, ScaleProduct)
@@ -176,7 +179,10 @@ def write_scale_dataset(data: Any, x: NestedScale | ScaleProduct, path: str | Pa
 
 @dataclass(frozen=True)
 class ScaleDataset:
-    """An opened store: `data` (a lazily read pyarrow Dataset) and `scale`."""
+    """An opened store: `data` (a lazily read pyarrow Dataset) and `scale`.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
 
     data: ds.Dataset
     scale: NestedScale | ScaleProduct
@@ -206,7 +212,10 @@ def _read_manifest(path: Path) -> tuple[dict, bool]:
 
 
 def open_scale_dataset(path: str | Path) -> ScaleDataset:
-    """Open a folder written by `write_scale_dataset()` (from R or Python)."""
+    """Open a folder written by `write_scale_dataset()` (from R or Python).
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     path = Path(path)
     manifest, legacy = _read_manifest(path)
     sdir = path / "_scales"
@@ -228,7 +237,10 @@ def open_scale_dataset(path: str | Path) -> ScaleDataset:
 
 def scale_dataset_info(path: str | Path) -> dict[str, Any]:
     """Describe a stored dataset without opening it: kind, axes, keys, files,
-    bytes."""
+    bytes.
+
+    Experimental: this feature may change or be removed in a later version.
+    """
     path = Path(path)
     manifest, _ = _read_manifest(path)
     files = [f for f in (path / "data").rglob("*") if f.is_file()]

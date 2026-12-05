@@ -539,7 +539,35 @@
   
   
     <li class="md-nav__item">
-      <a href="05-conversion/" class="md-nav__link">
+      <a href="05-the-data-link-experimental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The data link (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="06-conversion/" class="md-nav__link">
         
   
   
@@ -567,7 +595,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-crosswalks/" class="md-nav__link">
+      <a href="07-crosswalks/" class="md-nav__link">
         
   
   
@@ -595,14 +623,14 @@
   
   
     <li class="md-nav__item">
-      <a href="07-products-of-scales/" class="md-nav__link">
+      <a href="08-products-of-scales-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Products of scales
+    Products of scales (experimental)
   
 
     
@@ -623,7 +651,7 @@
   
   
     <li class="md-nav__item">
-      <a href="08-definitions-and-catalogue/" class="md-nav__link">
+      <a href="09-definitions-and-catalogue/" class="md-nav__link">
         
   
   
@@ -651,14 +679,14 @@
   
   
     <li class="md-nav__item">
-      <a href="09-arrays-and-storage/" class="md-nav__link">
+      <a href="10-arrays-and-storage-experimental/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Arrays and storage
+    Arrays and storage (experimental)
   
 
     
@@ -679,7 +707,7 @@
   
   
     <li class="md-nav__item">
-      <a href="10-building-a-dimension-package/" class="md-nav__link">
+      <a href="11-building-a-dimension-package/" class="md-nav__link">
         
   
   
@@ -707,7 +735,7 @@
   
   
     <li class="md-nav__item">
-      <a href="11-python-only/" class="md-nav__link">
+      <a href="12-python-only/" class="md-nav__link">
         
   
   
@@ -728,9 +756,64 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="13-for-packages-built-on-the-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For packages built on the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../r/articles/cheatsheet-nestedscales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -777,6 +860,33 @@
     
   
     Cross-language API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All languages
   
 
     
@@ -849,20 +959,22 @@
 <h1 id="reference">Reference</h1>
 <p>The functions of the Python binding, grouped as in the <a href="../../r/reference/index.html">R reference</a>. Names and argument order match R. See also the <a href="../../r/API.html">cross-language table</a>.</p>
 <ul>
-<li><a href="01-scales/">Scales</a> -- <code>scale_from_leaftable</code>, <code>scale_example</code>, <code>scale_example2</code>, <code>NestedScale</code>, <code>scale_class</code>, <code>scale_product_class</code>, <code>scale_is</code>, <code>scale_is_product</code>, <code>scale_frames</code>, <code>scale_units</code>, <code>scale_key</code>, <code>scale_leaftable</code>, <code>scale_weights</code>, <code>scale_rank</code>, <code>scale_atom_level</code>, <code>scale_residuals</code>, <code>is_valid_frame</code>, <code>scale_summary</code></li>
+<li><a href="01-scales/">Scales</a> -- <code>scale_from_leaftable</code>, <code>scale_example</code>, <code>scale_example2</code>, <code>NestedScale</code>, <code>scale_class</code>, <code>scale_product_class</code>, <code>scale_is</code>, <code>scale_is_product</code>, <code>scale_frames</code>, <code>scale_members</code>, <code>scale_leaf_column</code>, <code>scale_leaftable</code>, <code>scale_weights</code>, <code>scale_rank</code>, <code>scale_leaf_frame</code>, <code>scale_residuals</code>, <code>is_valid_frame</code>, <code>scale_summary</code>, <code>scale_tree</code></li>
 <li><a href="02-navigation-and-shares/">Navigation and shares</a> -- <code>scale_children</code>, <code>scale_parents</code>, <code>scale_descendants</code>, <code>scale_ancestors</code>, <code>scale_family</code>, <code>scale_ancestry</code>, <code>scale_nests</code>, <code>scale_crosses</code>, <code>scale_is_uniform</code>, <code>scale_share</code>, <code>scale_coverage</code></li>
 <li><a href="03-subsetting/">Subsetting</a> -- <code>filter_scale</code>, <code>prune_scale</code></li>
-<li><a href="04-attributes-and-aliases/">Attributes and aliases</a> -- <code>attach_attributes_scale</code>, <code>scale_attributes</code>, <code>SCALE_ATTRIBUTE_KINDS</code>, <code>attach_aliases_scale</code>, <code>scale_aliases</code>, <code>scale_match</code>, <code>convert_scale</code></li>
-<li><a href="05-conversion/">Conversion</a> -- <code>recast_scale</code>, <code>recast</code>, <code>recast_to_atoms</code>, <code>recast_from_atoms</code>, <code>recast_crosswalk</code>, <code>join_scale</code>, <code>SCALE_RULES</code>, <code>register_scale_rule</code>, <code>get_scale_rule</code>, <code>list_scale_rules</code>, <code>clear_scale_rules</code></li>
-<li><a href="06-crosswalks/">Crosswalks</a> -- <code>scale_map</code>, <code>scale_map_between</code>, <code>register_scale_map</code>, <code>register_scale_map_between</code>, <code>get_scale_map</code>, <code>get_scale_map_between</code>, <code>list_scale_maps</code>, <code>clear_scale_maps</code></li>
-<li><a href="07-products-of-scales/">Products of scales</a> -- <code>scale_product</code>, <code>ScaleProduct</code>, <code>scale_axes</code>, <code>product_size</code>, <code>product_keys</code>, <code>product_frames</code>, <code>product_weights</code>, <code>product_coverage</code></li>
-<li><a href="08-definitions-and-catalogue/">Definitions and catalogue</a> -- <code>write_scale</code>, <code>read_scale</code>, <code>scale_catalog</code>, <code>register_scale_dir</code>, <code>list_scale_dirs</code>, <code>clear_scale_dirs</code></li>
-<li><a href="09-arrays-and-storage/">Arrays and storage</a> -- <code>as_scale_array</code>, <code>as_scale_table</code>, <code>write_scale_dataset</code>, <code>open_scale_dataset</code>, <code>scale_dataset_info</code></li>
-<li><a href="10-building-a-dimension-package/">Building a dimension package</a> -- <code>scale_alias_property</code>, <code>scale_vocab</code>, <code>scale_payload_slice</code>, <code>scale_write_payload</code>, <code>scale_read_payload</code>, <code>register_scale_class</code>, <code>list_scale_classes</code>, <code>scale_atom_pairs</code>, <code>backend_bind_rows</code>, <code>backend_distinct</code>, <code>backend_is_lazy</code>, <code>backend_of</code>, <code>backend_pull</code>, <code>backend_restore</code>, <code>backend_scan</code>, <code>backend_schema</code></li>
-<li><a href="11-python-only/">Python only</a> -- <code>ALIAS_SCHEMA</code>, <code>ATTR_SCHEMA</code>, <code>Backend</code>, <code>NestedScalesError</code>, <code>NestedScalesWarning</code>, <code>ScaleDataset</code>, <code>ScaleSummary</code>, <code>Verdict</code>, <code>empty_aliases</code>, <code>empty_attributes</code></li>
+<li><a href="04-attributes-and-aliases/">Attributes and aliases</a> -- <code>attach_attributes_scale</code>, <code>scale_attributes</code>, <code>SCALE_ATTRIBUTE_KINDS</code>, <code>attach_aliases_scale</code>, <code>scale_aliases</code>, <code>scale_match</code>, <code>attach_labels_scale</code>, <code>scale_labels</code>, <code>scale_label</code>, <code>convert_scale</code></li>
+<li><a href="05-the-data-link-experimental/">The data link (experimental)</a> -- <code>scale_id</code></li>
+<li><a href="06-conversion/">Conversion</a> -- <code>recast_scale</code>, <code>recast</code>, <code>recast_to_leaves</code>, <code>recast_from_leaves</code>, <code>recast_crosswalk</code>, <code>join_scale</code>, <code>SCALE_RULES</code>, <code>register_scale_rule</code>, <code>get_scale_rule</code>, <code>list_scale_rules</code>, <code>clear_scale_rules</code></li>
+<li><a href="07-crosswalks/">Crosswalks</a> -- <code>scale_map</code>, <code>scale_map_between</code>, <code>register_scale_map</code>, <code>register_scale_map_between</code>, <code>get_scale_map</code>, <code>get_scale_map_between</code>, <code>list_scale_maps</code>, <code>clear_scale_maps</code></li>
+<li><a href="08-products-of-scales-experimental/">Products of scales (experimental)</a> -- <code>scale_product</code>, <code>ScaleProduct</code>, <code>scale_axes</code>, <code>product_size</code>, <code>product_keys</code>, <code>product_frames</code>, <code>product_weights</code>, <code>product_coverage</code></li>
+<li><a href="09-definitions-and-catalogue/">Definitions and catalogue</a> -- <code>write_scale</code>, <code>read_scale</code>, <code>scale_catalog</code>, <code>register_scale_dir</code>, <code>list_scale_dirs</code>, <code>clear_scale_dirs</code></li>
+<li><a href="10-arrays-and-storage-experimental/">Arrays and storage (experimental)</a> -- <code>as_scale_array</code>, <code>as_scale_table</code>, <code>write_scale_dataset</code>, <code>open_scale_dataset</code>, <code>scale_dataset_info</code></li>
+<li><a href="11-building-a-dimension-package/">Building a dimension package</a> -- <code>scale_alias_property</code>, <code>scale_vocab</code>, <code>scale_payload_slice</code>, <code>scale_payload_collapse</code>, <code>scale_payload_parts</code>, <code>scale_write_payload</code>, <code>scale_read_payload</code>, <code>register_scale_class</code>, <code>list_scale_classes</code>, <code>scale_leaf_pairs</code>, <code>backend_bind_rows</code>, <code>backend_is_lazy</code>, <code>backend_of</code>, <code>backend_pull</code>, <code>backend_restore</code>, <code>backend_schema</code></li>
+<li><a href="12-python-only/">Python only</a> -- <code>Backend</code>, <code>NestedScalesError</code>, <code>NestedScalesWarning</code>, <code>ProductSummary</code>, <code>RESERVED_AXES</code>, <code>ScaleDataset</code>, <code>ScaleSummary</code>, <code>ScaleTree</code>, <code>Verdict</code>, <code>scale_set_props</code>, <code>scale_validate</code></li>
+<li><a href="13-for-packages-built-on-the-engine/">For packages built on the engine</a> -- the module <code>nestedscales.extend</code>: <code>scale_init</code>, <code>scale_construct</code>, <code>scale_errors</code>, <code>register_scale_validator</code>, <code>set_scale_package</code>, <code>backend_scan</code>, <code>backend_distinct</code>, <code>join_na</code>, <code>recast_complete</code>, <code>group_parts</code>, <code>group_result</code>, <code>format_totals</code>, <code>empty_attributes</code>, <code>empty_aliases</code>, <code>empty_labels</code></li>
 </ul>
 <h2 id="r-only">R only</h2>
-<p>Not in the binding yet: <code>reconcile_scale</code>, <code>product_atoms</code>, <code>recast_product</code>, <code>join_product</code>, <code>filter_product</code>, <code>cluster_scale</code>, <code>cluster_contiguous</code>, <code>cluster_medoids</code>, <code>cluster_sweep</code>, <code>scale_distance</code>, <code>SCALE_DISTANCES</code>, <code>register_scale_distance</code>, <code>shipped_scales</code>, <code>scale_payload_collapse</code>.</p>
+<p>Not in the binding yet: <code>str.NestedScale</code>, <code>bind_scale</code>, <code>as_scale_member</code>, <code>reconcile_scale</code>, <code>product_leaves</code>, <code>recast_product</code>, <code>join_product</code>, <code>filter_product</code>, <code>cluster_scale</code>, <code>cluster_contiguous</code>, <code>cluster_medoids</code>, <code>cluster_sweep</code>, <code>scale_distance</code>, <code>SCALE_DISTANCES</code>, <code>register_scale_distance</code>.</p>
 
 
 
