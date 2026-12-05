@@ -482,7 +482,7 @@ write_scale(x, path)
 cat(head(readLines(path), 12), sep = "\n")
 #> {
 #>   "schema_version": 2,
-#>   "nestedscales": "0.3.0",
+#>   "nestedscales": "0.3.0.9000",
 #>   "class": "nestedscales::NestedScale",
 #>   "name": "industries",
 #>   "leaf": "class",

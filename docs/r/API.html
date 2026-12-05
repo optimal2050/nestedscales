@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">nestedscales</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -17,6 +17,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="articles/nestedscales.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/cheatsheet-nestedscales.html">Cheat sheet</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/anatomy.html">The NestedScale object</a></li>
@@ -27,6 +28,8 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Roadmap</h6></li>
     <li><a class="dropdown-item" href="articles/roadmap.html">Roadmap</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -93,13 +96,24 @@
 <td><code><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning()</a></code></td>
 <td><code>NestedScalesWarning</code></td>
 </tr><tr><td>summary</td>
-<td><code>summary(x)</code></td>
-<td><code>scale_summary(x)</code></td>
+<td>
+<code>summary(x)</code> of a scale or a product</td>
+<td>
+<code>scale_summary(x)</code>: a <code>ScaleSummary</code> or a <code>ProductSummary</code>
+</td>
 </tr><tr><td>print</td>
 <td><code>print(x)</code></td>
 <td>
 <code>str(x)</code>; <code>repr(x)</code> is the one-line <code><a href="https://rdrr.io/r/base/format.html" class="external-link">format()</a></code>
 </td>
+</tr><tr><td>reserved word as argument name</td>
+<td><code>class</code></td>
+<td>
+<code>cls</code> (<code>read_scale(cls=)</code>, <code>register_scale_class(cls)</code>)</td>
+</tr><tr><td>arguments after <code>...</code>
+</td>
+<td>named</td>
+<td>keyword-only</td>
 </tr><tr><td>subclass hook</td>
 <td>S7 generic</td>
 <td><code>functools.singledispatch</code></td>
@@ -128,12 +142,46 @@
 <td>
 <code>numpy.ndarray</code>; labels are <code><a href="reference/scale_members.html">scale_members()</a></code>
 </td>
-</tr></tbody></table><p>Rows of returned tables are sorted by code point in Python and by the session locale in R, so row order is not part of the contract. Code vocabularies (<code>scale_members</code>, children, parents) are in canonical member order everywhere.</p>
+</tr></tbody></table><p>Code vocabularies (<code>scale_members</code>, children, parents) are in canonical member order everywhere.</p>
+<p>Row order. The data verbs return rows in an order that is part of the contract, the same in every binding:</p>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Verb</th>
+<th>Row order</th>
+</tr></thead><tbody><tr><td>
+<code>recast_scale</code>, <code>recast_from_leaves</code>, <code>recast_crosswalk(targets=)</code>
+</td>
+<td>completed to the full target vocabulary: identifier groups in their order of first appearance in the data, target codes in member order (the order of <code>targets</code>), a missing-target row last</td>
+</tr><tr><td>
+<code>recast_scale</code> with a share rule</td>
+<td>the same, over the members of <code>source</code>
+</td>
+</tr><tr><td>
+<code>recast_crosswalk</code> without <code>targets</code>
+</td>
+<td>the observed targets, sorted by the identifier columns and then by the target code</td>
+</tr><tr><td><code>recast_to_leaves</code></td>
+<td>the rows of the data in their order, and for each the leaves of its member in leaftable order</td>
+</tr><tr><td>
+<code>join_scale</code>, <code>convert_scale</code>
+</td>
+<td>the rows of the data, unchanged</td>
+</tr><tr><td><code>as_scale_table</code></td>
+<td>member order</td>
+</tr><tr><td>any of them on a lazy input without <code>collect = TRUE</code>
+</td>
+<td>the observed rows only, in no defined order (R returns the query)</td>
+</tr></tbody></table><p>Where a table is sorted by codes rather than by position – the structure tables (<code>scale_family</code>, <code>scale_ancestry</code>, <code>scale_map</code>, <code>scale_share</code>), the registries, and <code>recast_crosswalk</code> without <code>targets</code> – Python sorts by code point and R in the session locale, so two bindings can differ in the order of codes that mix cases or non-ASCII letters; compare such rows as sets.</p>
 <p>Error and warning messages are kept verbatim across bindings.</p>
-<p>Missing values follow R: an aggregate over a group containing a missing value is missing, and a target whose sources are only partly present in the data is missing (the partial-source law). A lazy input returns the observed target members only unless <code>collect = TRUE</code>; a materialised result is completed to the full target vocabulary, identifier groups in first-appearance order and target codes in member order, a missing-target row last.</p>
+<p>Choice arguments (<code>na_action</code>, <code>diagnostics</code>, <code>missing_sources</code>, <code>tables</code>, <code>format</code>, <code>class</code>, a rule name) take an exact value or a unique prefix of one, as R’s <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code> does, in every function of both bindings. Anything else is an error that lists the choices; Python’s names the argument.</p>
+<p>Member codes are strings. Where a function takes member codes, a number is read as its code (<code>1</code> as <code>"1"</code>), as the columns of a leaftable are.</p>
+<p>Missing values follow R: an aggregate over a group containing a missing value is missing, and a target whose sources are only partly present in the data is missing (the partial-source law). A lazy input returns the observed target members only unless <code>collect = TRUE</code>; a materialised result is completed to the full target vocabulary.</p>
 <p>Known differences:</p>
 <ul><li>a filtered scale whose codes are too long to list is named with a hash of them; R uses <code><a href="https://rlang.r-lib.org/reference/hash.html" class="external-link">rlang::hash()</a></code>, which cannot be reproduced outside R, so such names differ between bindings;</li>
-<li>R’s YAML writer stores named numbers (<code>coverage</code>, <code>parent_totals</code>, a Calendar’s <code>tokens</code>) as bare sequences rounded to 7 digits; the Python reader maps them back onto the declared weights and recomputes coverage from the parent totals, and the Python writer stores named mappings at full precision.</li>
+<li>R’s YAML writer stores named numbers (<code>coverage</code>, <code>parent_totals</code>, a Calendar’s <code>tokens</code>) as bare sequences rounded to 7 digits; the Python reader maps them back onto the declared weights and recomputes coverage from the parent totals, and the Python writer stores named mappings at full precision;</li>
+<li>a YAML definition holds numbers at 7 significant digits when R writes it, which is coarser than the tolerance the coverage of a sample is checked with: Python restores a coverage that is within that rounding of the leaftable’s share of the parent total, and so reads YAML definitions of samples that R itself refuses;</li>
+<li>a value column that is not numeric is refused by Python before any computation (<code>value column(s) must be numeric</code>); in R the same call fails inside the aggregation;</li>
+<li>an infinite number in <code>meta</code>, or in a table written inline, is an error in Python (<code><a href="reference/write_scale.html">write_scale()</a></code>); R writes it as <code>null</code>;</li>
+<li>a scale function given a product reports it in both bindings; R’s message goes on to name <code><a href="reference/product_leaves.html">product_leaves()</a></code>, which Python does not have, and Python’s stops before that;</li>
+<li>Python reads the named levels of a pandas index as columns, ahead of the others; an unnamed index is not data.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a></h2>
@@ -150,8 +198,14 @@
 <th>Returns</th>
 <th>R</th>
 <th>Py</th>
-</tr></thead><tbody><tr><td><code>scale_from_leaftable</code></td>
-<td><code>leaftable, frames, leaf=NULL, weights=NULL, default_weight=NULL, members=NULL, name="", desc="", attributes=NULL, aliases=NULL, ...</code></td>
+</tr></thead><tbody><tr><td><code>NestedScale</code></td>
+<td><code>leaftable, frames, members, leaf="leaf", meta, attributes, aliases, labels</code></td>
+<td>the class; built with <code><a href="reference/scale_from_leaftable.html">scale_from_leaftable()</a></code>
+</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_from_leaftable</code></td>
+<td><code>leaftable, frames, leaf=NULL, weights=NULL, default_weight=NULL, members=NULL, name="", desc="", attributes=NULL, aliases=NULL, labels=NULL, ...</code></td>
 <td>scale</td>
 <td>✓</td>
 <td>✓</td>
@@ -237,6 +291,34 @@
 <td>alias property for subclasses</td>
 <td>✓</td>
 <td>✓</td>
+</tr><tr><td><code>scale_id</code></td>
+<td><code>x</code></td>
+<td>
+<code>"&lt;name&gt;@&lt;hash&gt;"</code>: the name and the first 8 hex digits of the MD5 of the canonical structure text (the same string in every binding)</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_tree</code></td>
+<td><code>x</code></td>
+<td>table <code>part, parent, kind, shape, mark, verb, note</code>; <code>mark</code> = <code>fixed</code>, <code>derived</code>, <code>mutable</code>
+</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_payload_parts</code></td>
+<td><code>x</code></td>
+<td>rows a subclass adds to <code><a href="reference/scale_tree.html">scale_tree()</a></code> (subclass hook; default none)</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_set_props</code></td>
+<td><code>x, check=FALSE, ...</code></td>
+<td>a copy of <code>x</code> with fields replaced, not validated unless asked; for subclass hooks</td>
+<td><code>S7::set_props(.check = FALSE)</code></td>
+<td>✓</td>
+</tr><tr><td><code>scale_validate</code></td>
+<td><code>x</code></td>
+<td>
+<code>x</code>, validated</td>
+<td><code><a href="https://rconsortium.github.io/S7/reference/validate.html" class="external-link">S7::validate()</a></code></td>
+<td>✓</td>
 </tr><tr><td><code>scale_is</code></td>
 <td><code>x</code></td>
 <td>logical</td>
@@ -251,7 +333,7 @@
 <code>summary</code> / <code>scale_summary</code>
 </td>
 <td><code>x</code></td>
-<td>summary object</td>
+<td>summary object of a scale (<code>name, desc, frames, unassigned, n_leaves, weights, weight_totals, default_weight, coverage, sampled, parent_name, nesting, attributes, aliases, labels, source, vocab</code>; the three member tables as row counts) or of a product (<code>name, desc, axes, total, coverage, joint_coverage, joint_weights</code>; <code>axes</code> a table <code>axis, scale, frames, leaves, key, coverage</code>)</td>
 <td>✓</td>
 <td>✓</td>
 </tr></tbody></table></div>
@@ -438,7 +520,9 @@
 <td>dispatches on the scale</td>
 <td>✓</td>
 <td>✓</td>
-</tr></tbody></table></div>
+</tr></tbody></table><p>A method of <code>recast</code> for a subclass is an S7 method on <code>(x, scale)</code> in R. In Python it is registered with <code>recast.register(TheClass)</code> and receives the scale first: <code>method(scale, x, ...)</code>.</p>
+<p>A value column is numeric (integer, floating, decimal or logical). <code>values</code> defaults to every numeric column other than the key and the frame columns.</p>
+</div>
 <div class="section level3">
 <h3 id="subset-collapse-attach">Subset, collapse, attach<a class="anchor" aria-label="anchor" href="#subset-collapse-attach"></a></h3>
 <table class="table"><colgroup><col width="20%"><col width="20%"><col width="20%"><col width="20%"><col width="20%"></colgroup><thead><tr><th>Function</th>
@@ -462,9 +546,10 @@
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>join_scale</code></td>
-<td><code>data, x, key=NULL, frame=NULL, attach=NULL, meta=FALSE, weight=NULL, as_factor=TRUE, collect=NULL, diagnostics="auto"</code></td>
+<td><code>data, x, key=NULL, frame=NULL, attach=NULL, meta=FALSE, weight=NULL, as_factor=TRUE, collect=NULL, diagnostics="auto", labels=NULL</code></td>
 <td>
-<code>data</code> plus attached columns</td>
+<code>data</code> plus attached columns; <code>labels</code> adds <code>&lt;name&gt;.label</code>
+</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>as_scale_array</code></td>
@@ -525,17 +610,17 @@
 <td>
 <code>x</code> with display names added; table columns <code>frame, member, variant, label</code>, <code>member</code> = NA names the frame</td>
 <td>✓</td>
-<td></td>
+<td>✓</td>
 </tr><tr><td><code>scale_labels</code></td>
 <td><code>x, frame=NULL, variant=NULL</code></td>
 <td>label rows</td>
 <td>✓</td>
-<td></td>
+<td>✓</td>
 </tr><tr><td><code>scale_label</code></td>
 <td><code>x, members, frame, variant=NULL</code></td>
 <td>one display name per code; the code where there is none</td>
 <td>✓</td>
-<td></td>
+<td>✓</td>
 </tr><tr><td><code>convert_scale</code></td>
 <td><code>data, x, attribute, from_unit, to_unit, key=NULL, frame=NULL, values=NULL, source=NULL, na_action="error", collect=NULL</code></td>
 <td>
@@ -569,9 +654,9 @@
 <td>✓</td>
 </tr><tr><td><code>backend_scan</code></td>
 <td><code>data, backend=NULL, columns=NULL, filter=NULL</code></td>
-<td>the needed columns and rows</td>
-<td>✓</td>
-<td>✓</td>
+<td>the needed columns and rows, in memory</td>
+<td>internal</td>
+<td><code>nestedscales.extend</code></td>
 </tr><tr><td><code>backend_pull</code></td>
 <td><code>table</code></td>
 <td>an in-memory table</td>
@@ -583,20 +668,89 @@
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>backend_bind_rows</code></td>
-<td><code>parts</code></td>
+<td>
+<code>parts</code> (R also <code>use_dt</code>)</td>
 <td>one table</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>backend_distinct</code></td>
 <td><code>data, columns, backend=NULL</code></td>
-<td>distinct rows, first-appearance order</td>
-<td>✓</td>
-<td>✓</td>
+<td>distinct rows of <code>columns</code>, first-appearance order, in memory</td>
+<td>internal</td>
+<td><code>nestedscales.extend</code></td>
 </tr><tr><td><code>backend_lazy</code></td>
 <td><code>data, backend=NULL</code></td>
 <td>a dplyr carrier for a pipeline (R’s lazy lift; Python has no need for it)</td>
 <td>✓</td>
 <td>—</td>
+</tr></tbody></table><p><code>backend_scan</code> and <code>backend_distinct</code> are not exported by R (they are internal there) and are not top-level exports in Python: they live in <code>nestedscales.extend</code> (and in <code>nestedscales.backend</code>), see the next section.</p>
+</div>
+<div class="section level3">
+<h3 id="for-packages-built-on-the-engine">For packages built on the engine<a class="anchor" aria-label="anchor" href="#for-packages-built-on-the-engine"></a></h3>
+<p>A dimension package subclasses the scale, registers methods on the hooks (<code>scale_vocab</code>, <code>scale_payload_slice</code>, <code>scale_payload_collapse</code>, <code>scale_payload_parts</code>, <code>scale_write_payload</code>, <code>scale_read_payload</code>, <code>scale_leaf_pairs</code>, <code>recast</code>) and reuses pieces of the recast engine. In R it does so with S7 (<code>S7::new_class(parent = scale_class(), package =, validator =)</code>) and the package’s internal functions. In Python everything it needs is in one public module, <code>nestedscales.extend</code>, which re-exports the hooks, the <code>backend_*</code> functions and the member-table schemas, and adds:</p>
+<table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th>Function (<code>nestedscales.extend</code>)</th>
+<th>Arguments</th>
+<th>Returns</th>
+<th>R counterpart</th>
+</tr></thead><tbody><tr><td><code>scale_init</code></td>
+<td><code>x, **fields</code></td>
+<td>nothing; stores the fields of an object under construction (a scale is frozen)</td>
+<td>the S7 constructor</td>
+</tr><tr><td><code>scale_construct</code></td>
+<td><code>x</code></td>
+<td>nothing; normalises and validates, as the core class and then as the subclass</td>
+<td>the S7 constructor</td>
+</tr><tr><td><code>scale_errors</code></td>
+<td><code>x</code></td>
+<td>the validation messages, none when valid</td>
+<td>the validators, unraised</td>
+</tr><tr><td><code>register_scale_validator</code></td>
+<td><code>cls, validator=None</code></td>
+<td>the validator; runs after the core’s and the parents’, also a decorator</td>
+<td>
+<code>validator =</code> of <code><a href="https://rconsortium.github.io/S7/reference/new_class.html" class="external-link">S7::new_class()</a></code>
+</td>
+</tr><tr><td><code>set_scale_package</code></td>
+<td><code>cls, package</code></td>
+<td>
+<code>cls</code>; the <code>&lt;package&gt;::&lt;Class&gt;</code> of messages and definition headers</td>
+<td>
+<code>package =</code> of <code><a href="https://rconsortium.github.io/S7/reference/new_class.html" class="external-link">S7::new_class()</a></code>
+</td>
+</tr><tr><td><code>join_na</code></td>
+<td><code>left, right, keys, join_type="left outer"</code></td>
+<td>a join in which missing keys match</td>
+<td><code>dplyr::left_join(na_matches = "na")</code></td>
+</tr><tr><td><code>recast_complete</code></td>
+<td><code>res, idc, out_keys, key, id_cols, values</code></td>
+<td>a result completed to the full target vocabulary, in contract row order</td>
+<td>internal</td>
+</tr><tr><td><code>group_parts</code></td>
+<td><code>rule, val, ww, na_rm</code></td>
+<td>the columns and aggregates of one value column under one rule</td>
+<td>internal</td>
+</tr><tr><td><code>group_result</code></td>
+<td><code>rule, g, na_rm</code></td>
+<td>the aggregate, from the grouped columns of <code>group_parts</code>
+</td>
+<td>internal</td>
+</tr><tr><td><code>format_totals</code></td>
+<td><code>values, digits=6</code></td>
+<td>the numbers formatted as one vector, as a summary prints them</td>
+<td>internal</td>
+</tr><tr><td>
+<code>ATTR_SCHEMA</code>, <code>ALIAS_SCHEMA</code>, <code>LABEL_SCHEMA</code>
+</td>
+<td></td>
+<td>the Arrow schemas of the member tables</td>
+<td>the columns of <code><a href="reference/scale_attributes.html">scale_attributes()</a></code>, <code><a href="reference/scale_aliases.html">scale_aliases()</a></code>, <code><a href="reference/scale_labels.html">scale_labels()</a></code>
+</td>
+</tr><tr><td>
+<code>empty_attributes</code>, <code>empty_aliases</code>, <code>empty_labels</code>
+</td>
+<td></td>
+<td>a member table of no rows</td>
+<td>internal</td>
 </tr></tbody></table></div>
 <div class="section level3">
 <h3 id="store">Store<a class="anchor" aria-label="anchor" href="#store"></a></h3>
@@ -626,7 +780,9 @@
 </div>
 <div class="section level3">
 <h3 id="definitions-and-catalogue">Definitions and catalogue<a class="anchor" aria-label="anchor" href="#definitions-and-catalogue"></a></h3>
-<p>A definition is a language-neutral file: a JSON header (<code>schema_version</code>, <code>class</code>, <code>name</code>, <code>leaf</code>, <code>frames</code>, <code>members</code>, <code>meta</code>, <code>tables</code>, <code>payload</code>) with the leaftable, attribute and alias tables inline (column-wise, typed) or, in a <code>&lt;name&gt;.scale/</code> bundle directory, as Arrow IPC or CSV files. YAML is accepted as input and optional output. The core ships no definitions and reads them from every registered directory. Schema version 2 names the leaf column <code>leaf</code> in the header and the code column of the attribute, alias and label tables <code>member</code>; version 1 named them <code>key</code> and <code>unit</code>. Version 2 is written and both are read.</p>
+<p>A definition is a language-neutral file: a JSON header (<code>schema_version</code>, <code>class</code>, <code>name</code>, <code>leaf</code>, <code>frames</code>, <code>members</code>, <code>meta</code>, <code>tables</code>, <code>payload</code>) with the leaftable, attribute, alias and label tables inline (column-wise, typed) or, in a <code>&lt;name&gt;.scale/</code> bundle directory, as Arrow IPC or CSV files. YAML is accepted as input and optional output. The core ships no definitions and reads them from every registered directory. Schema version 2 names the leaf column <code>leaf</code> in the header and the code column of the attribute, alias and label tables <code>member</code>; version 1 named them <code>key</code> and <code>unit</code>. Version 2 is written and both are read.</p>
+<p>A YAML header written by one binding is read by the other. The two YAML libraries differ, and a reader allows for the other’s writer: a missing value is <code>.na.character</code>, <code>.na.real</code>, <code>.na.integer</code> or <code>.na</code> from R and <code>null</code> from Python; R writes a sequence of one element as a scalar (one frame, a frame with one member, a table of one row); and where the header holds strings (frames, member codes, names, the columns typed <code>string</code>) a scalar is taken as the text that was written, whatever the library would resolve it to (<code>1_000</code>, <code>0b11</code>, <code>y</code>). The Python writer quotes every string that is not plainly a word.</p>
+<p>In <code>meta</code>, a vector of length one is a scalar: R writes it unboxed, and a Python list of one scalar is written as that scalar and reads back as one.</p>
 <table class="table"><colgroup><col width="20%"><col width="20%"><col width="20%"><col width="20%"><col width="20%"></colgroup><thead><tr><th>Function</th>
 <th>Arguments</th>
 <th>Returns</th>
@@ -640,7 +796,8 @@
 <td>✓</td>
 </tr><tr><td><code>read_scale</code></td>
 <td><code>path, package=NULL, class="stored"</code></td>
-<td>the scale (a registered subclass, or the core with <code>class="core"</code>); <code>path</code> may be a catalogue id</td>
+<td>the scale (a registered subclass, or the core with <code>class="core"</code>); <code>path</code> may be a catalogue id; Python spells the argument <code>cls</code>
+</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>scale_catalog</code></td>
@@ -656,7 +813,8 @@
 <td>✓</td>
 </tr><tr><td><code>list_scale_dirs</code></td>
 <td></td>
-<td>registered directories</td>
+<td>table <code>package, path</code>
+</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>clear_scale_dirs</code></td>
@@ -666,7 +824,8 @@
 <td>✓</td>
 </tr><tr><td><code>register_scale_class</code></td>
 <td><code>class</code></td>
-<td>registry key (qualified class name)</td>
+<td>registry key (qualified class name); Python spells the argument <code>cls</code>
+</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>list_scale_classes</code></td>
@@ -692,23 +851,56 @@
 <th>Returns</th>
 <th>R</th>
 <th>Py</th>
-</tr></thead><tbody><tr><td><code>scale_product</code></td>
+</tr></thead><tbody><tr><td><code>ScaleProduct</code></td>
+<td><code>axes, keys, joint_weights=NULL, meta</code></td>
+<td>the class; built with <code><a href="reference/scale_product.html">scale_product()</a></code>
+</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_product</code></td>
 <td><code>..., name="", desc="", keys=NULL, joint_weights=NULL</code></td>
-<td>product</td>
+<td>product; the axes are named arguments, so <code>name</code>, <code>desc</code>, <code>keys</code> and <code>joint_weights</code> cannot be axis names (Python: <code>RESERVED_AXES</code>)</td>
 <td>✓</td>
 <td>✓</td>
-</tr><tr><td>
-<code>scale_axes</code>, <code>product_keys</code>, <code>product_frames</code>, <code>product_size</code>, <code>product_weights</code>, <code>product_coverage</code>
-</td>
-<td><code>x, ...</code></td>
-<td>accessors</td>
+</tr><tr><td><code>scale_axes</code></td>
+<td><code>x, axis=NULL</code></td>
+<td>axis → scale, or one scale</td>
 <td>✓</td>
 <td>✓</td>
-</tr><tr><td>
-<code>scale_is_product</code>, <code>scale_product_class</code>
-</td>
+</tr><tr><td><code>product_keys</code></td>
+<td><code>x</code></td>
+<td>axis → key column</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>product_frames</code></td>
+<td><code>x</code></td>
+<td>axis → frame names</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>product_weights</code></td>
+<td><code>x</code></td>
+<td>axis → weight column names</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>product_size</code></td>
+<td><code>x</code></td>
+<td>
+<code>axes</code> (leaves per axis) and <code>total</code>, whole numbers (integers in Python)</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>product_coverage</code></td>
+<td><code>x, weight=NULL</code></td>
+<td>axis → fraction</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_is_product</code></td>
+<td><code>x</code></td>
+<td>logical</td>
+<td>✓</td>
+<td>✓</td>
+</tr><tr><td><code>scale_product_class</code></td>
 <td></td>
-<td></td>
+<td>the class</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td>
@@ -718,10 +910,15 @@
 <td></td>
 <td>✓</td>
 <td>—</td>
-</tr></tbody></table></div>
+</tr></tbody></table><p>A product prints (<code>print</code> / <code>str</code>), formats in one line (<code>format</code> / <code>repr</code>: <code>&lt;ScaleProduct[a x b] leaves=28&gt;</code>) and summarises (<code>summary</code> / <code>scale_summary</code>) alike in both bindings. <code>scale_tree</code> takes a product too.</p>
+</div>
+<div class="section level3">
+<h3 id="python-only">Python only<a class="anchor" aria-label="anchor" href="#python-only"></a></h3>
+<p>Types that stand for R values (see the type mapping): <code>Verdict</code>, <code>ScaleSummary</code>, <code>ProductSummary</code>, <code>ScaleTree</code> (the <code>scale_tree</code> table with its header; <code>lines(ascii=)</code> draws it), <code>ScaleDataset</code> (what <code>open_scale_dataset</code> returns), <code>Backend</code> (what <code>backend_of</code> returns), <code>NestedScalesError</code>, <code>NestedScalesWarning</code>. Functions for what R gets from S7 or base R: <code>scale_summary</code>, <code>scale_set_props</code>, <code>scale_validate</code>. The constant <code>RESERVED_AXES</code>. The module <code>nestedscales.extend</code>.</p>
+</div>
 <div class="section level3">
 <h3 id="r-only-for-now">R only for now<a class="anchor" aria-label="anchor" href="#r-only-for-now"></a></h3>
-<p><code>reconcile_scale</code>, <code>cluster_scale</code>, <code>cluster_medoids</code>, <code>cluster_contiguous</code>, <code>cluster_sweep</code>, <code>scale_distance</code> and its registry.</p>
+<p><code>reconcile_scale</code>, <code>cluster_scale</code>, <code>cluster_medoids</code>, <code>cluster_contiguous</code>, <code>cluster_sweep</code>; <code>scale_distance</code> and its registry (<code>SCALE_DISTANCES</code>, <code>register_scale_distance</code>, <code>get_scale_distance</code>, <code>list_scale_distances</code>, <code>clear_scale_distances</code>); the data link (<code>bind_scale</code>, <code>unbind_scale</code>, <code>scale_link</code>, <code>as_scale_member</code>, <code>is_scale_member</code>); the product verbs listed above; <code>backend_lazy</code>.</p>
 </div>
 </div>
 </div>

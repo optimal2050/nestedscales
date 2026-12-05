@@ -1,6 +1,10 @@
 # Changelog
 
+## nestedscales (development version)
+
 ## nestedscales 0.3.0
+
+CRAN release: 2026-11-22
 
 ### Breaking changes
 

@@ -88,7 +88,7 @@ if (requireNamespace("arrow", quietly = TRUE)) {
 #> Use 'read_ipc_file' instead.
 #> See help("Deprecated")
 #> Warning: `format = "feather"` is deprecated; use `format = "ipc"` instead.
-#> <scale_dataset> C:\Users\admin\AppData\Local\Temp\RtmpaYWn4w/store 
+#> <scale_dataset> C:\Users\admin\AppData\Local\Temp\RtmpcTXfzx/store 
 #>   rows:  4
 #>   files: 1 (1 KB)
 #>   scale: product over a x b

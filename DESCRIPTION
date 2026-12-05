@@ -57,7 +57,7 @@ Config/testthat/edition: 3
 Config/Needs/website: pkgdown, rmarkdown, ggplot2, optimal2050/timescales,
     optimal2050/geoscales, optimal2050/energypal
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Collate: 
     'scale-class.R'
     'aliases.R'

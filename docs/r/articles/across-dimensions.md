@@ -99,7 +99,7 @@ names(labelled)
 #>  [1] "cell"             "timeslice"        "fuel"             "kt"              
 #>  [5] "carriers.group"   "carriers.carrier" "carriers"         "example.country" 
 #>  [9] "example.state"    "example.zone"     "example"          "m12"             
-#> [13] "m12.share"        "m12.weight"
+#> [13] "m12.share"        "m12.width"        "m12.weight"       "m12.total"
 head(labelled, 3)
 #>   cell timeslice       fuel        kt carriers.group carriers.carrier
 #> 1   A1       m01 Anthracite 0.7225806    FossilFuels       FossilCoal
@@ -109,10 +109,10 @@ head(labelled, 3)
 #> 1 Anthracite               N            N1           N1      A1 m01 0.08493151
 #> 2 Anthracite               N            N1           N1      A2 m01 0.08493151
 #> 3 Anthracite               N            N2           ZB      A3 m01 0.08493151
-#>   m12.weight
-#> 1        744
-#> 2        744
-#> 3        744
+#>   m12.width m12.weight  m12.total
+#> 1         1          1 0.08493151
+#> 2         1          1 0.08493151
+#> 3         1          1 0.08493151
 ```
 
 `carriers.carrier` and `carriers.group` come from the fuel scale,
