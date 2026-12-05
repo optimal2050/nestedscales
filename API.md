@@ -191,10 +191,10 @@ target does not cover. The split share of `sum` disaggregation is
 
 | Function | Arguments | Returns | R | Py |
 |---|---|---|---|---|
-| `recast_scale` | `data, x, source=NULL, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_action="drop", parent=NULL, collect=NULL, diagnostics="auto", missing_sources="na", batch=NULL, batch_by=NULL, ...` | table keyed at `target` (`source` for the share rules) | ✓ | ✓ |
+| `recast_scale` | `data, x, source=NULL, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_action="drop", parent=NULL, collect=NULL, diagnostics="auto", missing_sources="na", batch=NULL, batch_by=NULL, ids=NULL, ...` | table keyed at `target` (`source` for the share rules) | ✓ | ✓ |
 | `recast_crosswalk` | `data, map, source, target, key=source, values=NULL, rule=NULL, ids=NULL, by=character(), targets=NULL, missing_sources="na", member="member", collect=NULL` | table keyed at `target` | ✓ | ✓ |
-| `recast_to_leaves` | `data, x, source=NULL, key=NULL, values=NULL, rule=NULL, weight=NULL, attach_weight=TRUE, collect=NULL` | table keyed at the leaves | ✓ | ✓ |
-| `recast_from_leaves` | `data, x, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_rm=FALSE, na_action="drop", collect=NULL` | table keyed at `target` | ✓ | ✓ |
+| `recast_to_leaves` | `data, x, source=NULL, key=NULL, values=NULL, rule=NULL, weight=NULL, attach_weight=TRUE, collect=NULL, ids=NULL` | table keyed at the leaves | ✓ | ✓ |
+| `recast_from_leaves` | `data, x, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_rm=FALSE, na_action="drop", collect=NULL, ids=NULL` | table keyed at `target` | ✓ | ✓ |
 | `recast` | `x, scale, ...` | dispatches on the scale | ✓ | ✓ |
 
 A method of `recast` for a subclass is an S7 method on `(x, scale)` in R. In
@@ -202,7 +202,13 @@ Python it is registered with `recast.register(TheClass)` and receives the
 scale first: `method(scale, x, ...)`.
 
 A value column is numeric (integer, floating, decimal or logical). `values`
-defaults to every numeric column other than the key and the frame columns.
+defaults to every numeric column other than the key, the frame columns, the
+columns named in `ids` and the registered identifiers. An identifier is
+registered with `register_scale_rule(param, "identifier")`; `year` is one
+unless a rule is registered for it. With `values` not given, one unnamed
+`rule` for more than one such column is an error: the value columns are named
+in `values`, or the numeric identifiers in `ids`. A column in both is an
+error. `"identifier"` is a registry entry only and is not in `SCALE_RULES`.
 
 ### Subset, collapse, attach
 

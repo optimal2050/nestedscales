@@ -101,3 +101,27 @@ def test_registry_supplies_weight():
     ns.register_scale_rule("eff", "weighted_mean", weight="size")
     assert _rules_for(["eff"])["eff"]["weight"] == "size"
     assert _rules_for(["eff"], weight="count")["eff"]["weight"] == "count"
+
+
+def test_identifier_is_registered_looked_up_and_cleared():
+    assert ns.get_scale_rule("year")["rule"] == "identifier"
+    assert ns.get_scale_rule("vintage") is None
+    ns.register_scale_rule("vintage", "identifier")
+    assert ns.get_scale_rule("vintage")["rule"] == "identifier"
+    with pytest.raises(NestedScalesError, match="takes no `weight`"):
+        ns.register_scale_rule("vintage", "identifier", weight="w")
+    assert "identifier" not in ns.SCALE_RULES
+    ns.clear_scale_rules("vintage")
+
+
+def test_a_rule_for_year_replaces_the_builtin_identifier():
+    ns.register_scale_rule("year", "mean")
+    assert ns.get_scale_rule("year")["rule"] == "mean"
+    ns.clear_scale_rules("year")
+    assert ns.get_scale_rule("year")["rule"] == "identifier"
+
+
+def test_an_identifier_named_in_values_needs_a_rule():
+    with pytest.raises(NestedScalesError, match="is an identifier column"):
+        _rules_for(["cap", "year"], {"cap": "sum"})
+    assert _rules_for(["year"], "mean")["year"]["rule"] == "mean"

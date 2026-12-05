@@ -35,7 +35,7 @@ from ._backend import (
 from ._backend import restore as _restore
 from ._utils import _as_str_tuple, _match_choice, _preview, _stop, _warn
 from .map import _map_weight, scale_map
-from .rules import _SHARE_RULES, _rules_for
+from .rules import _SHARE_RULES, _is_identifier, _rules_for
 from .scale_class import (
     NestedScale,
     _check_frame,
@@ -139,23 +139,43 @@ def _agg(t: pa.Table, keys: Sequence[str], specs: list) -> pa.Table:
 
 
 def _values_for(schema: pa.Schema, key: str, drop_cols: Sequence[str],
-                values: object, arg: str = "x") -> list[str]:
+                values: object, arg: str = "x", rule: object = None,
+                ids: Sequence[str] | None = None, scope: str | None = None,
+                identifiers: bool = True) -> list[str]:
     """Value columns: the given ones, or every numeric non-key column.
+
+    Without `values`: every numeric column that is not the key, a dropped
+    column, one of `ids` or (with `identifiers`) a registered identifier.
+    One unnamed `rule` for more than one such column is refused: nothing
+    tells a value column from a numeric identifier there.
 
     A named column must be numeric (integer, floating, decimal or boolean):
     a column of another type is refused, never parsed into numbers.
     """
     names = schema.names
+    ids = [] if ids is None else list(ids)
+    absent = [c for c in ids if c not in names]
+    if absent:
+        _stop("identifier column(s) not in `%s`: %s", arg, _preview(absent))
     if values is None:
         out = [c for c in names if c != key and c not in drop_cols
-               and _is_numeric_type(schema.field(c).type)]
+               and c not in ids and _is_numeric_type(schema.field(c).type)]
+        if identifiers:
+            out = [c for c in out if not _is_identifier(c, scope)]
         if not out:
             _stop("no numeric value columns found in `%s`; specify `values=`", arg)
+        if len(out) > 1 and isinstance(rule, str):
+            _stop('`rule = "%s"` would apply to %d numeric columns (%s): name the '
+                  "value columns in `values=` or the identifier columns in `ids=`",
+                  rule, len(out), _preview(out))
         return out
     values = list(_as_str_tuple(values))
     missing = [v for v in values if v not in names]
     if missing:
         _stop("value column(s) not in `%s`: %s", arg, _preview(missing))
+    both = [v for v in values if v in ids]
+    if both:
+        _stop("column(s) in both `values` and `ids`: %s", _preview(both))
     _check_value_types(schema, values)
     return values
 
@@ -453,7 +473,8 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
                  collect: bool | None = None, diagnostics: Diagnostics = "auto",
                  missing_sources: MissingSources = "na",
                  batch: int | None = None,
-                 batch_by: str | None = None, **kwargs: Any) -> Any:
+                 batch_by: str | None = None,
+                 ids: str | Sequence[str] | None = None, **kwargs: Any) -> Any:
     """Recast values from one resolution to another.
 
     The central conversion verb. Takes a table keyed by member code at frame
@@ -483,10 +504,13 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
         The code column of `data`. Defaults to `source` when that column
         exists, else the scale's leaf column.
     values
-        Value columns. Default: every numeric column other than the key and
-        the frame columns; numeric identifiers (`year`) must be excluded by
-        naming the values. A named column must be numeric: a column of
-        strings is an error, never parsed.
+        Value columns. Default: every numeric column other than the key, the
+        frame columns, the columns in `ids` and the registered identifiers
+        (`year`, and any column registered with
+        `register_scale_rule(param, "identifier")`). With one rule given as
+        a string and more than one such column the call is an error: name
+        the value columns here, or the identifiers in `ids`. A named column
+        must be numeric: a column of strings is an error, never parsed.
     rule
         One of `SCALE_RULES` for every value column, or a dict per column.
         None looks each column up with `get_scale_rule()`; a column with no
@@ -514,6 +538,10 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
         Process in chunks of at most `batch` values of the identifier column
         `batch_by` (default: the first identifier). Chunking by an identifier
         leaves the numbers unchanged.
+    ids
+        Numeric columns that are identifiers, not values: they are preserved
+        as groups. Non-numeric columns are identifiers without being named.
+        A column in both `values` and `ids` is an error.
     **kwargs
         Passed to `scale_map()`.
 
@@ -569,13 +597,16 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
             _stop('rule "share" needs a parent frame of the same scale; it cannot '
                   "recast across objects")
         g = recast_to_leaves(data, x, source=source, key=key, values=values,
-                            rule=rule, weight=weight, collect=collect)
+                            rule=rule, weight=weight, collect=collect, ids=ids)
         return recast_from_leaves(g, target, target=_leaf_frame(target), values=values,
-                                 rule=rule, na_action=na_action, collect=collect)
+                                 rule=rule, na_action=na_action, collect=collect,
+                                 ids=ids)
     _check_frame(x, target, "target")
 
     frames_all = list(x.frames)
-    values = _values_for(schema, key, frames_all, values)
+    ids = None if ids is None else list(_as_str_tuple(ids))
+    values = _values_for(schema, key, frames_all, values, rule=rule, ids=ids,
+                         scope=_scale_scope(x))
     id_cols = [c for c in schema.names
                if c != key and c not in values and c not in frames_all]
     rules = _rules_for(values, rule, weight, scope=_scale_scope(x),
@@ -901,7 +932,7 @@ def recast_crosswalk(data: Any, map: Any, source: str, target: str,
         _stop("the data has no column named `%s`; pass `key=`", key)
 
     ids = None if ids is None else list(_as_str_tuple(ids))
-    values = _values_for(schema, key, ids or [], values)
+    values = _values_for(schema, key, [], values, rule=rule, ids=ids)
     if ids is None:
         ids = [c for c in schema.names if c != key and c not in values]
     bad_by = [c for c in by if c not in ids]
@@ -953,7 +984,8 @@ def recast_to_leaves(data: Any, x: NestedScale, source: str | None = None,
                     values: str | Sequence[str] | None = None,
                     rule: str | Mapping[str, str] | None = None,
                     weight: str | Mapping[str, str] | None = None,
-                    attach_weight: bool = True, collect: bool | None = None) -> Any:
+                    attach_weight: bool = True, collect: bool | None = None,
+                    ids: str | Sequence[str] | None = None) -> Any:
     """Project member-keyed data DOWN to the leaf layer (one row per leaf).
 
     Extensive columns (rule `sum`) are split across a member's leaves by weight
@@ -962,6 +994,8 @@ def recast_to_leaves(data: Any, x: NestedScale, source: str | None = None,
 
     The rows follow the data: one block per data row, in data order, and
     within a block the member's leaves in leaftable order.
+
+    `values`, `rule` and `ids` are as in `recast_scale()`.
     """
     _check_scale(x, "x")
     bk = backend_of(data, "data")
@@ -976,7 +1010,9 @@ def recast_to_leaves(data: Any, x: NestedScale, source: str | None = None,
         _stop("the data has no column named `%s`; pass `key=`", key)
 
     frames_all = list(x.frames)
-    values = _values_for(schema, key, frames_all, values)
+    ids = None if ids is None else list(_as_str_tuple(ids))
+    values = _values_for(schema, key, frames_all, values, rule=rule, ids=ids,
+                         scope=_scale_scope(x))
     id_cols = [c for c in schema.names
                if c != key and c not in values and c not in frames_all]
     rules = _rules_for(values, rule, weight, scope=_scale_scope(x),
@@ -1072,7 +1108,8 @@ def recast_from_leaves(data: Any, x: NestedScale, target: str, key: str | None =
                       rule: str | Mapping[str, str] | None = None,
                       weight: str | None = None, na_rm: bool = False,
                       na_action: NaAction = "drop",
-                      collect: bool | None = None) -> Any:
+                      collect: bool | None = None,
+                      ids: str | Sequence[str] | None = None) -> Any:
     """Aggregate leaf-keyed data UP into the members of frame `target`.
 
     `weight` names a column of the data to weight by (so it may vary by
@@ -1080,6 +1117,8 @@ def recast_from_leaves(data: Any, x: NestedScale, target: str, key: str | None =
     declared weight. With `na_rm=True` a null member says nothing rather than
     making its group null. Unlike `recast_scale()`, a missing leaf simply
     does not contribute (no partial-source poisoning).
+
+    `values`, `rule` and `ids` are as in `recast_scale()`.
     """
     na_action = _match_choice(na_action, ("drop", "error", "keep"), "na_action")
     _check_scale(x, "x")
@@ -1100,7 +1139,9 @@ def recast_from_leaves(data: Any, x: NestedScale, target: str, key: str | None =
 
     frames_all = list(x.frames)
     drop = [*frames_all, "weight", *([wt_col] if wt_col else [])]
-    values = _values_for(schema, key, drop, values)
+    ids = None if ids is None else list(_as_str_tuple(ids))
+    values = _values_for(schema, key, drop, values, rule=rule, ids=ids,
+                         scope=_scale_scope(x))
     id_cols = [c for c in schema.names
                if c != key and c not in values and c not in drop]
     rules = _rules_for(values, rule, None, scope=_scale_scope(x),

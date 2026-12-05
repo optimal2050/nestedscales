@@ -56,6 +56,20 @@ SCALE_RULES <- c(
 #' @noRd
 .SHARE_RULES <- c("share", "logshare")
 
+#' The registry entry that marks a column as an identifier, not a value
+#' @noRd
+.IDENTIFIER_RULE <- "identifier"
+
+#' Columns that are identifiers unless a rule is registered for them
+#' @noRd
+.BUILTIN_IDENTIFIERS <- "year"
+
+#' Whether a column is a registered (or built-in) identifier
+#' @noRd
+.is_identifier <- function(param, scope = NULL) {
+  identical(get_scale_rule(param, scope = scope)$rule, .IDENTIFIER_RULE)
+}
+
 #' @noRd
 .RULE_REGISTRY <- new.env(parent = emptyenv())
 
@@ -71,8 +85,12 @@ SCALE_RULES <- c(
 #' column, so callers of [`recast_scale()`] need not repeat it. Downstream
 #' packages register their own parameter maps at load time.
 #'
+#' `rule = "identifier"` registers a numeric column as an identifier: it is
+#' never taken as a value column by default and is preserved as a group. The
+#' column `year` is an identifier unless a rule is registered for it.
+#'
 #' @param param Name of the value column.
-#' @param rule One of [`SCALE_RULES`].
+#' @param rule One of [`SCALE_RULES`], or `"identifier"`.
 #' @param weight Optional weight column name used by `sum` (down) and
 #'   `weighted_mean` (up). `NULL` means the scale's default weight.
 #' @param scope Optional dimension namespace (e.g. `"calendar"`,
@@ -84,16 +102,20 @@ SCALE_RULES <- c(
 #' register_scale_rule("capacity", "sum")
 #' register_scale_rule("eff", "weighted_mean", weight = "count")
 #' get_scale_rule("eff")
-#' clear_scale_rules(c("capacity", "eff"))
+#' register_scale_rule("vintage", "identifier")
+#' clear_scale_rules(c("capacity", "eff", "vintage"))
 #' @export
 register_scale_rule <- function(param, rule, weight = NULL, scope = NULL) {
   if (!is.character(param) || length(param) != 1L || is.na(param) ||
     !nzchar(param)) {
     .stop("`param` must be a single non-empty string")
   }
-  rule <- match.arg(rule, SCALE_RULES)
+  rule <- match.arg(rule, c(SCALE_RULES, .IDENTIFIER_RULE))
   if (!is.null(weight) && (!is.character(weight) || length(weight) != 1L)) {
     .stop("`weight` must be a single string or NULL")
+  }
+  if (identical(rule, .IDENTIFIER_RULE) && !is.null(weight)) {
+    .stop("an identifier takes no `weight`")
   }
   if (!is.null(scope) && (!is.character(scope) || length(scope) != 1L)) {
     .stop("`scope` must be a single string or NULL")
@@ -106,7 +128,8 @@ register_scale_rule <- function(param, rule, weight = NULL, scope = NULL) {
 #' Look up a registered rule
 #'
 #' A scoped lookup prefers the entry registered for that scope and falls back
-#' to an unscoped one.
+#' to an unscoped one. `year` without an entry gives the built-in identifier
+#' entry.
 #'
 #' @param param Name of the value column.
 #' @param scope Optional dimension namespace.
@@ -128,6 +151,9 @@ get_scale_rule <- function(param, scope = NULL) {
     if (exists(k, envir = .RULE_REGISTRY, inherits = FALSE)) {
       return(get(k, envir = .RULE_REGISTRY, inherits = FALSE))
     }
+  }
+  if (param %in% .BUILTIN_IDENTIFIERS) {
+    return(list(rule = .IDENTIFIER_RULE, weight = NULL, scope = NULL))
   }
   NULL
 }
@@ -272,6 +298,12 @@ clear_scale_rules <- function(name = NULL, scope = NULL) {
       if (is.null(entry)) {
         missing <- c(missing, v)
         next
+      }
+      if (identical(entry$rule, .IDENTIFIER_RULE)) {
+        .stop(paste0(
+          "`%s` is an identifier column, not a value column: pass `rule=` ",
+          "to recast it"
+        ), v)
       }
       r <- entry$rule
       if (is.null(w)) w <- entry$weight

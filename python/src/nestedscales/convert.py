@@ -68,7 +68,7 @@ def convert_scale(data: Any, x: NestedScale, attribute: str, from_unit: str,
         key = frame
     if not _is_string(key) or key not in names:
         _stop("the data has no column named `%s`; pass `key=`", key)
-    values = _values_for(schema, key, (), values, arg="data")
+    values = _values_for(schema, key, (), values, arg="data", identifiers=False)
 
     res = scale_attributes(x, attribute, frame=frame, source=source, inherit=True)
     uom = _unique(u for u in res["unit_of_measure"].to_pylist() if u is not None)

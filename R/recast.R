@@ -43,14 +43,38 @@ utils::globalVariables(c(
 # shared internals
 # -----------------------------------------------------------------------------
 
-#' Auto-detect numeric value columns of `x` (given its zero-row schema)
+#' The value columns of `x` (given its zero-row schema)
+#'
+#' Without `values`: every numeric column that is not the key, a dropped
+#' column, one of `ids` or a registered identifier. One unnamed `rule` for
+#' more than one such column is refused: nothing tells a value column from a
+#' numeric identifier there.
 #' @noRd
-.values_for <- function(schema, key, drop_cols, values) {
+.values_for <- function(schema, key, drop_cols, values, rule = NULL,
+                        ids = NULL, scope = NULL) {
+  if (!is.null(ids)) {
+    if (!is.character(ids) || anyNA(ids)) {
+      .stop("`ids` must be a character vector of column names")
+    }
+    if (!all(ids %in% names(schema))) {
+      .stop(
+        "identifier column(s) not in `x`: %s",
+        .preview(setdiff(ids, names(schema)))
+      )
+    }
+  }
   if (is.null(values)) {
-    candidates <- setdiff(names(schema), c(key, drop_cols))
+    candidates <- setdiff(names(schema), c(key, drop_cols, ids))
     values <- candidates[vapply(schema[candidates], is.numeric, logical(1))]
+    values <- values[!vapply(values, .is_identifier, logical(1), scope = scope)]
     if (length(values) == 0L) {
       .stop("no numeric value columns found in `x`; specify `values=`")
+    }
+    if (length(values) > 1L && length(rule) == 1L && is.null(names(rule))) {
+      .stop(paste0(
+        "`rule = \"%s\"` would apply to %d numeric columns (%s): name the ",
+        "value columns in `values=` or the identifier columns in `ids=`"
+      ), rule, length(values), .preview(values))
     }
     return(values)
   }
@@ -59,6 +83,10 @@ utils::globalVariables(c(
       "value column(s) not in `x`: %s",
       .preview(setdiff(values, names(schema)))
     )
+  }
+  both <- intersect(values, ids)
+  if (length(both) > 0L) {
+    .stop("column(s) in both `values` and `ids`: %s", .preview(both))
   }
   values
 }
@@ -317,8 +345,11 @@ utils::globalVariables(c(
 #' @param key Name of the code column in `data`. Defaults to `source` when that
 #'   column exists, otherwise the name of the scale's leaf column.
 #' @param values Character vector of value columns to convert. Default: all
-#'   numeric columns other than the key and the scale's frame columns. Numeric
-#'   identifiers (e.g. `year`) must be excluded explicitly.
+#'   numeric columns other than the key, the scale's frame columns, the
+#'   columns in `ids` and the registered identifiers (`year`, and any column
+#'   registered with `register_scale_rule(param, "identifier")`). With one
+#'   unnamed `rule` and more than one such column the call is an error:
+#'   name the value columns here, or the identifiers in `ids`.
 #' @param rule One of [`SCALE_RULES`] applied to every value column, or a
 #'   named vector with one entry per column; `NULL` (default) looks each
 #'   column up with [`get_scale_rule()`]. A column with neither an explicit
@@ -339,6 +370,9 @@ utils::globalVariables(c(
 #'   `source`, else the frame immediately above `source`.
 #' @param collect For lazy inputs: materialise the result (`TRUE`) or return
 #'   the uncollected query (default).
+#' @param ids Character vector of numeric columns that are identifiers, not
+#'   values: they are preserved as groups. Non-numeric columns are identifiers
+#'   without being named. A column in both `values` and `ids` is an error.
 #' @param diagnostics Whether to run the checks that need a scan of the data:
 #'   unknown source codes, dropped shares, and source members missing from the
 #'   data. `"auto"` (default) runs them on eager inputs and skips them on
@@ -412,6 +446,7 @@ recast_scale <- function(data, x, source = NULL, target,
                          diagnostics = c("auto", "on", "off"),
                          missing_sources = c("na", "ignore"),
                          batch = NULL, batch_by = NULL,
+                         ids = NULL,
                          ...) {
   .check_scale(x, "x")
   link <- .link_enter(data, x, key = key, source = source)
@@ -420,6 +455,7 @@ recast_scale <- function(data, x, source = NULL, target,
     rule = rule, weight = weight, na_action = na_action, parent = parent,
     collect = collect, diagnostics = diagnostics,
     missing_sources = missing_sources, batch = batch, batch_by = batch_by,
+    ids = ids,
     ...
   )
   new <- if (S7::S7_inherits(target, NestedScale)) {
@@ -446,6 +482,7 @@ recast_scale <- function(data, x, source = NULL, target,
                           diagnostics = c("auto", "on", "off"),
                           missing_sources = c("na", "ignore"),
                           batch = NULL, batch_by = NULL,
+                          ids = NULL,
                           ...) {
   na_action <- match.arg(na_action)
   diagnostics <- match.arg(diagnostics)
@@ -476,18 +513,20 @@ recast_scale <- function(data, x, source = NULL, target,
     }
     g <- recast_to_leaves(data, x,
       source = source, key = key, values = values,
-      rule = rule, weight = weight, collect = collect
+      rule = rule, weight = weight, collect = collect, ids = ids
     )
     return(recast_from_leaves(g, target,
       target = .leaf_frame(target),
       values = values, rule = rule,
-      na_action = na_action, collect = collect
+      na_action = na_action, collect = collect, ids = ids
     ))
   }
   .check_frame(x, target, "target")
 
   frames_all <- S7::prop(x, "frames")
-  values <- .values_for(schema, key, frames_all, values)
+  values <- .values_for(schema, key, frames_all, values,
+    rule = rule, ids = ids, scope = .scale_scope(x)
+  )
   id_cols <- setdiff(names(schema), c(key, values, frames_all))
   rules <- .rules_for(values, rule, weight,
     scope = .scale_scope(x), hint = .rule_hint(x)
@@ -1093,7 +1132,7 @@ recast_scale <- function(data, x, source = NULL, target,
 #' @param source,target Names of the source and target code columns of `map`.
 #' @param key Name of the code column of `data`. Defaults to `source`.
 #' @param values Value columns. Default: every numeric column that is neither
-#'   `key` nor in `ids`.
+#'   `key`, in `ids`, nor a registered identifier (see [recast_scale()]).
 #' @param rule One of [`SCALE_RULES`] other than the share rules, for every
 #'   value column, or a named vector with one entry per column. `NULL` looks
 #'   each column up with [`get_scale_rule()`].
@@ -1147,7 +1186,9 @@ recast_crosswalk <- function(data, map, source, target, key = source,
     .stop("the data has no column named `%s`; pass `key=`", key)
   }
 
-  values <- .values_for(schema, key, ids %||% character(), values)
+  values <- .values_for(schema, key, character(), values,
+    rule = rule, ids = ids
+  )
   if (is.null(ids)) ids <- setdiff(names(schema), c(key, values))
   bad_by <- setdiff(by, ids)
   if (length(bad_by) > 0L) {
@@ -1228,7 +1269,7 @@ recast_crosswalk <- function(data, map, source, target, key = source,
 #'   (default) is inferred as in [`recast_scale()`].
 #' @param target `from_leaves` only: target frame name.
 #' @param key The key column; defaults as in [`recast_scale()`].
-#' @param values,rule As in [`recast_scale()`].
+#' @param values,rule,ids As in [`recast_scale()`].
 #' @param weight `to_leaves`: a declared weight column of `x`. `from_leaves`:
 #'   the name of a column of `data` to weight by, so the weight may vary by
 #'   identifier. `NULL` uses a `weight` column of the data if present, else
@@ -1262,12 +1303,13 @@ recast_crosswalk <- function(data, map, source, target, key = source,
 #' @export
 recast_to_leaves <- function(data, x, source = NULL, key = NULL, values = NULL,
                             rule = NULL, weight = NULL, attach_weight = TRUE,
-                            collect = NULL) {
+                            collect = NULL, ids = NULL) {
   .check_scale(x, "x")
   link <- .link_enter(data, x, key = key, source = source)
   out <- .recast_to_leaves(link$data, x,
     source = link$source, key = link$key, values = values, rule = rule,
-    weight = weight, attach_weight = attach_weight, collect = collect
+    weight = weight, attach_weight = attach_weight, collect = collect,
+    ids = ids
   )
   .link_exit(out, link, stats::setNames(
     list(list(scale = x, frame = .leaf_frame(x))), scale_leaf_column(x)
@@ -1277,7 +1319,8 @@ recast_to_leaves <- function(data, x, source = NULL, key = NULL, values = NULL,
 #' @noRd
 .recast_to_leaves <- function(data, x, source = NULL, key = NULL,
                              values = NULL, rule = NULL, weight = NULL,
-                             attach_weight = TRUE, collect = NULL) {
+                             attach_weight = TRUE, collect = NULL,
+                             ids = NULL) {
   backend <- backend_of(data, "data")
   schema <- backend_schema(data)
   .check_ms_cols(schema)
@@ -1292,7 +1335,9 @@ recast_to_leaves <- function(data, x, source = NULL, key = NULL, values = NULL,
   }
 
   frames_all <- S7::prop(x, "frames")
-  values <- .values_for(schema, key, frames_all, values)
+  values <- .values_for(schema, key, frames_all, values,
+    rule = rule, ids = ids, scope = .scale_scope(x)
+  )
   id_cols <- setdiff(names(schema), c(key, values, frames_all))
   rules <- .rules_for(values, rule, weight,
     scope = .scale_scope(x),
@@ -1362,12 +1407,13 @@ recast_to_leaves <- function(data, x, source = NULL, key = NULL, values = NULL,
 recast_from_leaves <- function(data, x, target, key = NULL, values = NULL,
                               rule = NULL, weight = NULL, na_rm = FALSE,
                               na_action = c("drop", "error", "keep"),
-                              collect = NULL) {
+                              collect = NULL, ids = NULL) {
   .check_scale(x, "x")
   link <- .link_enter(data, x, key = key, infer = FALSE)
   out <- .recast_from_leaves(link$data, x,
     target = target, key = key, values = values, rule = rule,
-    weight = weight, na_rm = na_rm, na_action = na_action, collect = collect
+    weight = weight, na_rm = na_rm, na_action = na_action, collect = collect,
+    ids = ids
   )
   .link_exit(out, link, stats::setNames(
     list(list(scale = x, frame = target)), target
@@ -1378,7 +1424,7 @@ recast_from_leaves <- function(data, x, target, key = NULL, values = NULL,
 .recast_from_leaves <- function(data, x, target, key = NULL, values = NULL,
                                rule = NULL, weight = NULL, na_rm = FALSE,
                                na_action = c("drop", "error", "keep"),
-                               collect = NULL) {
+                               collect = NULL, ids = NULL) {
   na_action <- match.arg(na_action)
   .check_frame(x, target, "target")
   backend <- backend_of(data, "data")
@@ -1401,7 +1447,9 @@ recast_from_leaves <- function(data, x, target, key = NULL, values = NULL,
   }
 
   frames_all <- S7::prop(x, "frames")
-  values <- .values_for(schema, key, c(frames_all, "weight", wt_col), values)
+  values <- .values_for(schema, key, c(frames_all, "weight", wt_col), values,
+    rule = rule, ids = ids, scope = .scale_scope(x)
+  )
   id_cols <- setdiff(
     names(schema),
     c(key, values, frames_all, "weight", wt_col)

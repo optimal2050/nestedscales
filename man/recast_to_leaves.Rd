@@ -14,7 +14,8 @@ recast_to_leaves(
   rule = NULL,
   weight = NULL,
   attach_weight = TRUE,
-  collect = NULL
+  collect = NULL,
+  ids = NULL
 )
 
 recast_from_leaves(
@@ -27,7 +28,8 @@ recast_from_leaves(
   weight = NULL,
   na_rm = FALSE,
   na_action = c("drop", "error", "keep"),
-  collect = NULL
+  collect = NULL,
+  ids = NULL
 )
 }
 \arguments{
@@ -41,7 +43,7 @@ recast_from_leaves(
 
 \item{key}{The key column; defaults as in \code{\link[=recast_scale]{recast_scale()}}.}
 
-\item{values, rule}{As in \code{\link[=recast_scale]{recast_scale()}}.}
+\item{values, rule, ids}{As in \code{\link[=recast_scale]{recast_scale()}}.}
 
 \item{weight}{\code{to_leaves}: a declared weight column of \code{x}. \code{from_leaves}:
 the name of a column of \code{data} to weight by, so the weight may vary by

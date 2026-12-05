@@ -145,22 +145,26 @@ for (dn in down) {
     for (r in RULES) {
       for (na in c("drop", "keep")) {
         call("recast_scale", ex, dn[[1]], source = dn[[2]], target = target, rule = r,
-             na_action = na)
+             values = CV, na_action = na)
       }
     }
     call("recast_scale", ex, dn[[1]], source = dn[[2]], target = target, rule = "sum",
-         weight = "count")
+         values = CV, weight = "count")
   }
 }
 
 # residuals --------------------------------------------------------------------
 
-call("recast_scale", ex_res, d_class, source = "class", target = "item", rule = "sum")
 call("recast_scale", ex_res, d_class, source = "class", target = "item", rule = "sum",
-     weight = "count")
-call("recast_scale", ex_res, d_sector, source = "sector", target = "item", rule = "sum")
-call("recast_scale", ex_res, d_unit6, source = "item", target = "class", rule = "sum")
-call("recast_scale", ex_dead, d_class, source = "class", target = "item", rule = "sum")
+     values = CV)
+call("recast_scale", ex_res, d_class, source = "class", target = "item", rule = "sum",
+     values = CV, weight = "count")
+call("recast_scale", ex_res, d_sector, source = "sector", target = "item", rule = "sum",
+     values = CV)
+call("recast_scale", ex_res, d_unit6, source = "item", target = "class", rule = "sum",
+     values = CV)
+call("recast_scale", ex_dead, d_class, source = "class", target = "item", rule = "sum",
+     values = CV)
 
 # share ------------------------------------------------------------------------
 
@@ -176,9 +180,10 @@ call("recast_scale", ex, d_unit6, source = "item", target = "sector", rule = "sh
      values = CV, parent = "class")
 call("recast_scale", ex, d_panel, source = "item", target = "class", rule = "logshare",
      values = CV, na_action = "keep")
-call("recast_scale", ex, d_group, source = "group", target = "sector", rule = "share")
+call("recast_scale", ex, d_group, source = "group", target = "sector", rule = "share",
+     values = CV)
 call("recast_scale", ex, d_class, source = "class", target = "sector", rule = "share",
-     weight = "size")
+     values = CV, weight = "size")
 call("recast_scale", ex, d_unit, source = "item", target = "class",
      rule = list(cap = "share", eff = "sum"))
 call("recast_scale", ex, d_unit, source = "item", target = "class", rule = "sum",
@@ -190,7 +195,25 @@ call("recast_scale", noweights, d_nw, source = "grp", target = "item", rule = "s
 call("recast_scale", noweights, d_nw, source = "grp", target = "item", rule = "copy")
 call("recast_scale", ex, d_unit, source = "item", to_scale = other, rule = "sum",
      values = CV)
-call("recast_scale", ex, d_class, source = "class", to_scale = other, rule = "sum")
+call("recast_scale", ex, d_class, source = "class", to_scale = other, rule = "sum",
+     values = CV)
+
+# value columns, identifiers ---------------------------------------------------
+
+d_plant <- data.frame(class = c("G1", "G2", "S1", "G1", "G2", "S1"),
+                      cap = c(3, 7, 11, 30, 70, 110),
+                      plant = c(1, 1, 1, 2, 2, 2))
+call("recast_scale", ex, d_class, source = "class", target = "item", rule = "sum")
+call("recast_scale", ex, d_partial_panel, source = "item", target = "class",
+     rule = "sum")
+call("recast_scale", ex, d_plant, source = "class", target = "sector", rule = "sum",
+     ids = "plant")
+call("recast_scale", ex, d_plant, source = "class", target = "sector", rule = "sum",
+     values = c("cap", "plant"), ids = "plant")
+call("recast_scale", ex, d_plant, source = "class", target = "sector", rule = "sum",
+     ids = "nope")
+call("recast_scale", ex, d_panel, source = "item", target = "class",
+     values = c("cap", "year"), rule = list(cap = "sum"))
 
 # recast_crosswalk -------------------------------------------------------------
 
@@ -205,6 +228,9 @@ call("recast_crosswalk", NULL, d_month, map = cw, source = "month", target = "qu
      targets = c("Q1", "Q2", NA))
 cw_w <- transform(cw, w = c(1, 3), w_from = c(1, 3))
 call("recast_crosswalk", NULL, d_month, map = cw_w, source = "month",
+     target = "quarter", values = c("energy", "price"), rule = "sum",
+     ordered = FALSE)
+call("recast_crosswalk", NULL, d_month, map = cw_w, source = "month",
      target = "quarter", rule = "sum", ordered = FALSE)
 cw_y <- rbind(cbind(cw, year = 2020), cbind(transform(cw, quarter = "Q2"),
                                             year = 2021))
@@ -213,18 +239,23 @@ call("recast_crosswalk", NULL, d_month_y, map = cw_y, source = "month",
      target = "quarter", values = c("energy", "price"), rule = "sum", by = "year",
      ordered = FALSE)
 call("recast_crosswalk", NULL, d_month[1, ], map = cw, source = "month",
-     target = "quarter", rule = "sum", ordered = FALSE)
+     target = "quarter", values = c("energy", "price"), rule = "sum",
+     ordered = FALSE)
 call("recast_crosswalk", NULL, d_month, map = cw, source = "month", target = "quarter",
-     rule = "share", ordered = FALSE)
+     values = c("energy", "price"), rule = "share", ordered = FALSE)
 
 # the leaf halves --------------------------------------------------------------
 
 call("recast_to_leaves", ex, d_sector, source = "sector", rule = "sum",
-     weight = "size", ordered = FALSE)
+     values = CV, weight = "size", ordered = FALSE)
+call("recast_to_leaves", ex, d_sector, source = "sector", rule = "sum",
+     ordered = FALSE)
+call("recast_to_leaves", ex, d_plant, source = "class", rule = "sum", ids = "plant",
+     ordered = FALSE)
 call("recast_to_leaves", ex, d_class, source = "class",
      rule = list(cap = "sum", eff = "weighted_mean"), ordered = FALSE)
 call("recast_to_leaves", ex, d_group, source = "group", rule = "sum",
-     attach_weight = FALSE, ordered = FALSE)
+     values = CV, attach_weight = FALSE, ordered = FALSE)
 call("recast_to_leaves", ex, d_unit, source = "item", rule = "sum", values = CV,
      ordered = FALSE)
 for (r in RULES) {
@@ -242,5 +273,7 @@ leaf_data <- recast_to_leaves(d_class, scale_example(), source = "class",
 call("recast_from_leaves", ex, leaf_data, target = "class",
      rule = list(cap = "sum", eff = "weighted_mean"))
 call("recast_from_leaves", ex, d_partial, target = "class", rule = "sum")
+call("recast_from_leaves", ex, d_panel, target = "class", rule = "sum")
+call("recast_from_leaves", ex, d_panel, target = "class", rule = "sum", ids = "eff")
 
 write_golden(calls, "recast.json")

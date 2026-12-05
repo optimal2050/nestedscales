@@ -20,6 +20,7 @@ recast_scale(
   missing_sources = c("na", "ignore"),
   batch = NULL,
   batch_by = NULL,
+  ids = NULL,
   ...
 )
 }
@@ -41,8 +42,11 @@ the target is that object's leaf layer, matched on shared leaf codes.}
 column exists, otherwise the name of the scale's leaf column.}
 
 \item{values}{Character vector of value columns to convert. Default: all
-numeric columns other than the key and the scale's frame columns. Numeric
-identifiers (e.g. \code{year}) must be excluded explicitly.}
+numeric columns other than the key, the scale's frame columns, the
+columns in \code{ids} and the registered identifiers (\code{year}, and any column
+registered with \code{register_scale_rule(param, "identifier")}). With one
+unnamed \code{rule} and more than one such column the call is an error:
+name the value columns here, or the identifiers in \code{ids}.}
 
 \item{rule}{One of \code{\link{SCALE_RULES}} applied to every value column, or a
 named vector with one entry per column; \code{NULL} (default) looks each
@@ -90,6 +94,10 @@ aggregation groups exactly, so the numbers are unchanged; any other
 column is refused. Applies only when materialising, and turns off
 per-chunk diagnostics, which would otherwise report sources as missing
 merely because they fall in another chunk.}
+
+\item{ids}{Character vector of numeric columns that are identifiers, not
+values: they are preserved as groups. Non-numeric columns are identifiers
+without being named. A column in both \code{values} and \code{ids} is an error.}
 
 \item{...}{Passed to \code{\link[=scale_map]{scale_map()}} (e.g. \code{year} for a calendar).}
 }

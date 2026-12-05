@@ -17,7 +17,8 @@ A list with elements \code{rule}, \code{weight} and \code{scope}, or \code{NULL}
 }
 \description{
 A scoped lookup prefers the entry registered for that scope and falls back
-to an unscoped one.
+to an unscoped one. \code{year} without an entry gives the built-in identifier
+entry.
 }
 \examples{
 register_scale_rule("demand", "sum")

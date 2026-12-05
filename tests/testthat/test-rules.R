@@ -134,3 +134,24 @@ test_that("the registry supplies the weight when the caller does not", {
   r2 <- nestedscales:::.rules_for("eff", weight = "count")
   expect_identical(r2$eff$weight, "count")
 })
+
+test_that("an identifier is registered, looked up and cleared", {
+  on.exit(clear_scale_rules("vintage"))
+  expect_identical(get_scale_rule("year")$rule, "identifier")
+  expect_null(get_scale_rule("vintage"))
+  register_scale_rule("vintage", "identifier")
+  expect_identical(get_scale_rule("vintage")$rule, "identifier")
+  expect_error(
+    register_scale_rule("vintage", "identifier", weight = "w"),
+    "takes no `weight`"
+  )
+  expect_false("identifier" %in% SCALE_RULES)
+})
+
+test_that("a rule registered for `year` replaces the built-in identifier", {
+  on.exit(clear_scale_rules("year"))
+  register_scale_rule("year", "mean")
+  expect_identical(get_scale_rule("year")$rule, "mean")
+  clear_scale_rules("year")
+  expect_identical(get_scale_rule("year")$rule, "identifier")
+})

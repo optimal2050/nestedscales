@@ -216,3 +216,20 @@ test_that("a cross-object recast goes through the shared leaf keys", {
   expect_equal(sum(out$leaf %in% scale_members(b)), 4L)
   expect_equal(sum(out$cap, na.rm = TRUE), 10)
 })
+
+test_that("the leaf routes take `ids` and refuse one rule for several columns", {
+  a <- tidy_scale("a")
+  d <- data.frame(
+    mid = c("M1", "M2"), cap = c(4, 6), plant = c(7, 9),
+    stringsAsFactors = FALSE
+  )
+  expect_error(
+    recast_to_leaves(d, a, source = "mid", rule = "sum"),
+    "would apply to 2 numeric columns"
+  )
+  g <- recast_to_leaves(d, a, source = "mid", rule = "sum", ids = "plant")
+  expect_setequal(unique(g$plant), c(7, 9))
+  expect_equal(sum(g$cap), 10)
+  up <- recast_from_leaves(g, a, target = "mid", rule = "sum", ids = "plant")
+  expect_equal(sort(up$cap), c(4, 6))
+})

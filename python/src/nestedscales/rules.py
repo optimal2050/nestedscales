@@ -32,6 +32,12 @@ SCALE_RULES = ("sum", "weighted_mean", "mean", "copy", "sd", "share", "logshare"
 
 _SHARE_RULES = ("share", "logshare")
 
+#: The registry entry that marks a column as an identifier, not a value.
+_IDENTIFIER_RULE = "identifier"
+
+#: Columns that are identifiers unless a rule is registered for them.
+_BUILTIN_IDENTIFIERS = ("year",)
+
 _RULE_REGISTRY: dict[str, dict] = {}
 
 
@@ -52,12 +58,20 @@ def _match_rule(rule: object, arg: str = "rule") -> str:
 
 def register_scale_rule(param: str, rule: str, weight: str | None = None,
                         scope: str | None = None) -> dict:
-    """Record the rule (and optionally the weight) for a value column."""
+    """Record the rule (and optionally the weight) for a value column.
+
+    `rule="identifier"` registers a numeric column as an identifier: it is
+    never taken as a value column by default and is preserved as a group.
+    The column `year` is an identifier unless a rule is registered for it.
+    """
     if not isinstance(param, str) or param == "":
         _stop("`param` must be a single non-empty string")
-    rule = _match_rule(rule)
+    if rule != _IDENTIFIER_RULE:
+        rule = _match_rule(rule)
     if weight is not None and not isinstance(weight, str):
         _stop("`weight` must be a single string or NULL")
+    if rule == _IDENTIFIER_RULE and weight is not None:
+        _stop("an identifier takes no `weight`")
     if scope is not None and not isinstance(scope, str):
         _stop("`scope` must be a single string or NULL")
     entry = {"rule": rule, "weight": weight, "scope": scope}
@@ -69,13 +83,22 @@ def get_scale_rule(param: str, scope: str | None = None) -> dict | None:
     """The registered entry (`rule`, `weight`, `scope`), or None.
 
     A scoped lookup prefers its own scope and falls back to unscoped.
+    `year` without an entry gives the built-in identifier entry.
     """
     if not isinstance(param, str):
         return None
     for k in dict.fromkeys([_rule_key(param, scope), param]):
         if k in _RULE_REGISTRY:
             return dict(_RULE_REGISTRY[k])
+    if param in _BUILTIN_IDENTIFIERS:
+        return {"rule": _IDENTIFIER_RULE, "weight": None, "scope": None}
     return None
+
+
+def _is_identifier(param: str, scope: str | None = None) -> bool:
+    """Whether a column is a registered (or built-in) identifier."""
+    entry = get_scale_rule(param, scope=scope)
+    return entry is not None and entry["rule"] == _IDENTIFIER_RULE
 
 
 def list_scale_rules(scope: str | None = None) -> pa.Table:
@@ -146,6 +169,9 @@ def _rules_for(values: Sequence[str], rule: object = None, weight: object = None
             if entry is None:
                 missing.append(v)
                 continue
+            if entry["rule"] == _IDENTIFIER_RULE:
+                _stop("`%s` is an identifier column, not a value column: pass "
+                      "`rule=` to recast it", v)
             r = entry["rule"]
             if w is None:
                 w = entry["weight"]

@@ -9,7 +9,7 @@ register_scale_rule(param, rule, weight = NULL, scope = NULL)
 \arguments{
 \item{param}{Name of the value column.}
 
-\item{rule}{One of \code{\link{SCALE_RULES}}.}
+\item{rule}{One of \code{\link{SCALE_RULES}}, or \code{"identifier"}.}
 
 \item{weight}{Optional weight column name used by \code{sum} (down) and
 \code{weighted_mean} (up). \code{NULL} means the scale's default weight.}
@@ -25,9 +25,15 @@ Records the rule (and optionally the weight) to use for a named value
 column, so callers of \code{\link[=recast_scale]{recast_scale()}} need not repeat it. Downstream
 packages register their own parameter maps at load time.
 }
+\details{
+\code{rule = "identifier"} registers a numeric column as an identifier: it is
+never taken as a value column by default and is preserved as a group. The
+column \code{year} is an identifier unless a rule is registered for it.
+}
 \examples{
 register_scale_rule("capacity", "sum")
 register_scale_rule("eff", "weighted_mean", weight = "count")
 get_scale_rule("eff")
-clear_scale_rules(c("capacity", "eff"))
+register_scale_rule("vintage", "identifier")
+clear_scale_rules(c("capacity", "eff", "vintage"))
 }

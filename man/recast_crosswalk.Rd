@@ -31,7 +31,7 @@ or more numeric value columns.}
 \item{key}{Name of the code column of \code{data}. Defaults to \code{source}.}
 
 \item{values}{Value columns. Default: every numeric column that is neither
-\code{key} nor in \code{ids}.}
+\code{key}, in \code{ids}, nor a registered identifier (see \code{\link[=recast_scale]{recast_scale()}}).}
 
 \item{rule}{One of \code{\link{SCALE_RULES}} other than the share rules, for every
 value column, or a named vector with one entry per column. \code{NULL} looks

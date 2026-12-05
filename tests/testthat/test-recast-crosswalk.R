@@ -71,7 +71,7 @@ test_that("identifiers are kept as groups and `by` matches crosswalk columns", {
   expect_error(
     recast_crosswalk(.xd(), map,
       source = "month", target = "quarter",
-      rule = "sum", by = "year"
+      values = "energy", rule = "sum", by = "year"
     ),
     "not identifier columns"
   )
@@ -117,15 +117,30 @@ test_that("copy errors in the caller's vocabulary", {
 test_that("share rules and malformed crosswalks are refused", {
   expect_error(recast_crosswalk(.xd(), .xw(),
     source = "month", target = "quarter",
-    rule = "share"
+    values = "energy", rule = "share"
   ), "not supported")
   expect_error(
     recast_crosswalk(.xd(), .xw()[1:3],
       source = "month",
-      target = "quarter", rule = "sum"
+      target = "quarter", values = "energy", rule = "sum"
     ),
     "missing column"
   )
+})
+
+test_that("one rule for several numeric columns is refused", {
+  expect_error(
+    recast_crosswalk(.xd(), .xw(),
+      source = "month", target = "quarter", rule = "sum"
+    ),
+    "would apply to 2 numeric columns"
+  )
+  d <- transform(.xd(), year = 2020L)[c("month", "energy", "year")]
+  out <- recast_crosswalk(d, .xw(),
+    source = "month", target = "quarter", rule = "sum"
+  )
+  expect_named(out, c("quarter", "year", "energy"))
+  expect_equal(unique(out$year), 2020L)
 })
 
 test_that("a lazy input returns a query", {

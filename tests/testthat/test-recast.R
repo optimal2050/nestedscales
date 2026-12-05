@@ -350,3 +350,69 @@ test_that("recast() dispatches to recast_scale()", {
     recast_scale(.d6(), s, target = "sector", rule = "sum")
   )
 })
+
+test_that("`year` is an identifier without being named", {
+  s <- scale_example()
+  d <- rbind(cbind(.d6(), year = 2020), cbind(.d6(c(2, 4, 6, 8, 10, 12)),
+    year = 2021
+  ))
+  out <- recast_scale(d, s, source = "item", target = "sector", rule = "sum")
+  expect_setequal(unique(out$year), c(2020, 2021))
+  expect_equal(out$value[out$sector == "P" & out$year == 2021], 20)
+})
+
+test_that("one rule for several numeric columns is refused", {
+  s <- scale_example()
+  d <- cbind(.d6(), plant = rep(c(101, 102), 3))
+  expect_error(
+    recast_scale(d, s, source = "item", target = "sector", rule = "sum"),
+    "would apply to 2 numeric columns"
+  )
+  by_ids <- recast_scale(d, s,
+    source = "item", target = "sector", rule = "sum", ids = "plant"
+  )
+  by_values <- recast_scale(d, s,
+    source = "item", target = "sector", rule = "sum", values = "value"
+  )
+  expect_equal(by_ids, by_values)
+  expect_setequal(unique(by_ids$plant), c(101, 102))
+  # a named rule says which columns are values
+  expect_no_error(recast_scale(d, s,
+    source = "item", target = "sector",
+    rule = c(value = "sum", plant = "mean")
+  ))
+})
+
+test_that("a registered identifier is never a value column by default", {
+  s <- scale_example()
+  on.exit(clear_scale_rules("plant"))
+  register_scale_rule("plant", "identifier")
+  d <- cbind(.d6(), plant = rep(c(101, 102), 3))
+  out <- recast_scale(d, s, source = "item", target = "sector", rule = "sum")
+  expect_setequal(unique(out$plant), c(101, 102))
+  expect_error(
+    recast_scale(d, s,
+      source = "item", target = "sector", values = c("value", "plant"),
+      rule = c(value = "sum")
+    ),
+    "is an identifier column"
+  )
+})
+
+test_that("`ids` is checked against the data and against `values`", {
+  s <- scale_example()
+  d <- cbind(.d6(), plant = rep(c(101, 102), 3))
+  expect_error(
+    recast_scale(d, s,
+      source = "item", target = "sector", rule = "sum", ids = "nope"
+    ),
+    "identifier column.s. not in"
+  )
+  expect_error(
+    recast_scale(d, s,
+      source = "item", target = "sector", rule = "sum",
+      values = c("value", "plant"), ids = "plant"
+    ),
+    "both `values` and `ids`"
+  )
+})

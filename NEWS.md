@@ -1,5 +1,20 @@
 # nestedscales (development version)
 
+## Breaking changes
+
+* `recast_scale()`, `recast_to_leaves()`, `recast_from_leaves()` and
+  `recast_crosswalk()` stop when `values` is not given and one unnamed `rule`
+  would apply to more than one numeric column. Name the value columns in
+  `values`, or the numeric identifiers in `ids`.
+
+## New features
+
+* New `ids` argument of `recast_scale()`, `recast_to_leaves()` and
+  `recast_from_leaves()` names numeric columns that are identifiers.
+* `register_scale_rule(param, "identifier")` registers a numeric column as an
+  identifier, which is never a value column by default. `year` is an
+  identifier unless a rule is registered for it.
+
 # nestedscales 0.3.0
 
 ## Breaking changes
