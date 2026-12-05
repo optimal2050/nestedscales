@@ -11,7 +11,6 @@ pages: 2
 base: 7.1
 names_only: true
 py_alias: ns
-stack: false
 
 bands:
   - widths: [1.15fr, 1.55fr, 1.3fr]

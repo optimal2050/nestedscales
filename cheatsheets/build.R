@@ -793,30 +793,15 @@ resolve_panel <- function(p, where) {
 }
 
 # ------------------------------------------------------- stack and see also --
-# `stack.yml` (next to this file, the same in every repo) lists the packages of
-# the stack in layers, bottom to top, and the page each one's sheets start at.
-# A sheet carries the strip in its footer, its own package marked. `stack:` in
-# a spec limits it: `false` for none, or the names of the packages to show.
+# `stack.yml` (next to this file, the same in every repo) gives, for each
+# package of the stack, the page its sheets start at.
 # `see_also:` in a spec names other sheets of this package (by file name) or
 # packages of the stack; an unknown name stops the build.
 stack_cfg <- local({
   f <- file.path(cs_dir, "stack.yml")
-  if (file.exists(f)) yaml::read_yaml(f) else list(layers = list(), sheets = list())
+  if (file.exists(f)) yaml::read_yaml(f) else list(sheets = list())
 })
 stack_url <- function(p) { u <- stack_cfg$sheets[[p]]; if (is.null(u)) "" else u }
-stack_show <- NULL
-stack_layers <- function() {
-  if (is.null(stack_show)) return(stack_cfg$layers)
-  l <- lapply(stack_cfg$layers, function(l) intersect(unlist(l), stack_show))
-  l[lengths(l) > 0L]
-}
-stack_typ <- function() {
-  layers <- vapply(stack_layers(), function(l) {
-    paste0("(", paste0("(", typ_str(unlist(l)), ", ", typ_str(vapply(unlist(l), stack_url, "")), "),", collapse = " "), ")")
-  }, "")
-  if (!length(layers)) return("()")
-  paste0("(", paste0(layers, ",", collapse = " "), ")")
-}
 see_also <- function(names) {
   lapply(unlist(names), function(n) {
     f <- file.path(cs_dir, paste0(n, ".yml"))
@@ -833,16 +818,8 @@ see_also_typ <- function(see) {
                      vapply(see, function(s) typ_str(s$url), ""), "),", collapse = " "), ")")
 }
 foot_html <- function(see) {
-  layers <- vapply(stack_layers(), function(l) {
-    paste(vapply(unlist(l), function(p) {
-      u <- stack_url(p)
-      if (identical(p, pkg)) paste0("<b class=\"here\">", p, "</b>")
-      else if (nzchar(u)) paste0("<a href=\"", u, "\">", p, "</a>") else p
-    }, ""), collapse = " &middot; ")
-  }, "")
   sa <- vapply(see, function(s) paste0("<a href=\"", s$url, "\">", html_esc(s$title), "</a>"), "")
   c("<footer class=\"cs-foot\">",
-    if (length(layers)) paste0("<span class=\"cs-stack\">", paste(layers, collapse = " &rarr; "), "</span>"),
     if (length(sa)) paste0("<span class=\"cs-see\">See also: ", paste(sa, collapse = " &middot; "), "</span>"),
     "</footer>")
 }
@@ -878,11 +855,6 @@ build_sheet <- function(spec_file) {
   py_alias <<- if (is.null(spec$py_alias)) pkg else spec$py_alias
   py_url <<- if (!length(py_all)) NULL else if (!is.null(spec$py_url)) spec$py_url else
     if (grepl("/r/?$", pkg_url)) sub("/r/?$", "/python/", pkg_url) else NULL
-  stack_show <<- if (is.null(spec$stack) || isTRUE(spec$stack)) NULL else {
-    bad <- setdiff(as.character(unlist(spec$stack)), c("FALSE", unlist(stack_cfg$layers)))
-    if (length(bad)) stop(current_sheet, ": `stack:` names ", paste(bad, collapse = ", "), ", not in stack.yml", call. = FALSE)
-    if (isFALSE(spec$stack)) character() else as.character(unlist(spec$stack))
-  }
   message("== ", current_sheet)
   reset_eval(spec$setup, spec$fixture)
   where <- current_sheet
@@ -911,13 +883,13 @@ build_sheet <- function(spec_file) {
   see <- see_also(spec$see_also)
   typ <- c(
     "#import \"template.typ\": *",
-    sprintf("#show: sheet.with(title: %s, subtitle: %s, pkg: %s, version: %s, dev: %s, url: %s, date: %s, accent: rgb(%s), logo: %s, ncol: %d, base: %spt, pkgs: %s, seealso: %s)",
+    sprintf("#show: sheet.with(title: %s, subtitle: %s, pkg: %s, version: %s, dev: %s, url: %s, date: %s, accent: rgb(%s), logo: %s, ncol: %d, base: %spt, seealso: %s)",
             typ_str(spec$title), md_typ(spec$subtitle), typ_str(pkg), typ_str(pkg_version),
             if (pkg_dev) "true" else "false",
             typ_str(pkg_url), typ_str(format(Sys.Date())), typ_str(accent),
             if (has_logo) "\"logo.png\"" else "none", ncol,
             if (is.null(spec$base)) "6.8" else format(spec$base),
-            stack_typ(), see_also_typ(see)),
+            see_also_typ(see)),
     band_t,
     vapply(flow, `[[`, "", "typ")
   )
