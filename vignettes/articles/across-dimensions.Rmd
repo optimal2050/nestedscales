@@ -75,14 +75,14 @@ size of each region scales its use.
 use <- expand.grid(
   cell = geoscale_regions(gs)[geoscale_regions(gs) != "ROW"],
   timeslice = calendar_timeslices(cal),
-  fuel = c("Anthracite", "Lignite", "DistillateFuelOil", "NaturalGas",
+  fuel = c("Anthracite", "Lignite", "Diesel", "ConventionalGas",
            "Biodiesel"),
   stringsAsFactors = FALSE
 )
-base <- c(Anthracite = 2, Lignite = 6, DistillateFuelOil = 1.5,
-          NaturalGas = 4, Biodiesel = 0.3)
-seasonal <- c(Anthracite = 0.6, Lignite = 0.6, DistillateFuelOil = 0.1,
-              NaturalGas = 0.8, Biodiesel = 0)
+base <- c(Anthracite = 2, Lignite = 6, Diesel = 1.5,
+          ConventionalGas = 4, Biodiesel = 0.3)
+seasonal <- c(Anthracite = 0.6, Lignite = 0.6, Diesel = 0.1,
+              ConventionalGas = 0.8, Biodiesel = 0)
 size <- geoscale_leaftable(gs) |>
   transmute(cell, size = km2 / mean(km2))
 use <- use |>
@@ -130,10 +130,10 @@ es <- attach_attributes_scale(
     attribute = rep(c("lhv", "ef_co2"), each = length(fuels)),
     kind = rep(c("property", "factor"), each = length(fuels)),
     value = unname(c(
-      c(Anthracite = 28, Lignite = 10, DistillateFuelOil = 43,
-        NaturalGas = 50, Biodiesel = 37)[fuels],
-      c(Anthracite = 95000, Lignite = 100000, DistillateFuelOil = 74000,
-        NaturalGas = 55000, Biodiesel = 70000)[fuels]
+      c(Anthracite = 28, Lignite = 10, Diesel = 43,
+        ConventionalGas = 50, Biodiesel = 37)[fuels],
+      c(Anthracite = 95000, Lignite = 100000, Diesel = 74000,
+        ConventionalGas = 55000, Biodiesel = 70000)[fuels]
     )),
     unit_of_measure = rep(c("GJ/t", "kg/TJ"), each = length(fuels))
   ),
