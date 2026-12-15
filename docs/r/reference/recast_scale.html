@@ -98,6 +98,7 @@ derivation.</p>
 <span>  missing_sources <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"na"</span>, <span class="st">"ignore"</span><span class="op">)</span>,</span>
 <span>  batch <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  batch_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ids <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -134,8 +135,11 @@ column exists, otherwise the name of the scale's leaf column.</p></dd>
 
 <dt id="arg-values">values<a class="anchor" aria-label="anchor" href="#arg-values"></a></dt>
 <dd><p>Character vector of value columns to convert. Default: all
-numeric columns other than the key and the scale's frame columns. Numeric
-identifiers (e.g. <code>year</code>) must be excluded explicitly.</p></dd>
+numeric columns other than the key, the scale's frame columns, the
+columns in <code>ids</code> and the registered identifiers (<code>year</code>, and any column
+registered with <code>register_scale_rule(param, "identifier")</code>). With one
+unnamed <code>rule</code> and more than one such column the call is an error:
+name the value columns here, or the identifiers in <code>ids</code>.</p></dd>
 
 
 <dt id="arg-rule">rule<a class="anchor" aria-label="anchor" href="#arg-rule"></a></dt>
@@ -199,6 +203,12 @@ aggregation groups exactly, so the numbers are unchanged; any other
 column is refused. Applies only when materialising, and turns off
 per-chunk diagnostics, which would otherwise report sources as missing
 merely because they fall in another chunk.</p></dd>
+
+
+<dt id="arg-ids">ids<a class="anchor" aria-label="anchor" href="#arg-ids"></a></dt>
+<dd><p>Character vector of numeric columns that are identifiers, not
+values: they are preserved as groups. Non-numeric columns are identifiers
+without being named. A column in both <code>values</code> and <code>ids</code> is an error.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

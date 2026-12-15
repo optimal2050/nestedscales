@@ -494,7 +494,7 @@
 <th>R</th>
 <th>Py</th>
 </tr></thead><tbody><tr><td><code>recast_scale</code></td>
-<td><code>data, x, source=NULL, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_action="drop", parent=NULL, collect=NULL, diagnostics="auto", missing_sources="na", batch=NULL, batch_by=NULL, ...</code></td>
+<td><code>data, x, source=NULL, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_action="drop", parent=NULL, collect=NULL, diagnostics="auto", missing_sources="na", batch=NULL, batch_by=NULL, ids=NULL, ...</code></td>
 <td>table keyed at <code>target</code> (<code>source</code> for the share rules)</td>
 <td>✓</td>
 <td>✓</td>
@@ -505,12 +505,12 @@
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>recast_to_leaves</code></td>
-<td><code>data, x, source=NULL, key=NULL, values=NULL, rule=NULL, weight=NULL, attach_weight=TRUE, collect=NULL</code></td>
+<td><code>data, x, source=NULL, key=NULL, values=NULL, rule=NULL, weight=NULL, attach_weight=TRUE, collect=NULL, ids=NULL</code></td>
 <td>table keyed at the leaves</td>
 <td>✓</td>
 <td>✓</td>
 </tr><tr><td><code>recast_from_leaves</code></td>
-<td><code>data, x, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_rm=FALSE, na_action="drop", collect=NULL</code></td>
+<td><code>data, x, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_rm=FALSE, na_action="drop", collect=NULL, ids=NULL</code></td>
 <td>table keyed at <code>target</code>
 </td>
 <td>✓</td>
@@ -521,7 +521,7 @@
 <td>✓</td>
 <td>✓</td>
 </tr></tbody></table><p>A method of <code>recast</code> for a subclass is an S7 method on <code>(x, scale)</code> in R. In Python it is registered with <code>recast.register(TheClass)</code> and receives the scale first: <code>method(scale, x, ...)</code>.</p>
-<p>A value column is numeric (integer, floating, decimal or logical). <code>values</code> defaults to every numeric column other than the key and the frame columns.</p>
+<p>A value column is numeric (integer, floating, decimal or logical). <code>values</code> defaults to every numeric column other than the key, the frame columns, the columns named in <code>ids</code> and the registered identifiers. An identifier is registered with <code>register_scale_rule(param, "identifier")</code>; <code>year</code> is one unless a rule is registered for it. With <code>values</code> not given, one unnamed <code>rule</code> for more than one such column is an error: the value columns are named in <code>values</code>, or the numeric identifiers in <code>ids</code>. A column in both is an error. <code>"identifier"</code> is a registry entry only and is not in <code>SCALE_RULES</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="subset-collapse-attach">Subset, collapse, attach<a class="anchor" aria-label="anchor" href="#subset-collapse-attach"></a></h3>

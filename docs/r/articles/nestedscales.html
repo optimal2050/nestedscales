@@ -230,6 +230,23 @@ and are preserved as groups, so a panel of several years or scenarios
 converts in one call. A rule may also be registered once for a named
 value column with <code><a href="../reference/register_scale_rule.html">register_scale_rule()</a></code>, after which
 <code>rule =</code> can be omitted for that column.</p>
+<p><code><a href="../reference/recast_frames.html">recast_frames()</a></code> recasts to several frames in one call
+and returns them in one table, with the frame of each row in
+<code>frame</code> and its code in <code>member</code>. The section
+totals then stand next to the classes they are made of:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/recast_frames.html">recast_frames</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">ind</span>,</span>
+<span>  frames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"section"</span>, <span class="st">"class"</span><span class="op">)</span>,</span>
+<span>  rule <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>jobs <span class="op">=</span> <span class="st">"sum"</span>, wage <span class="op">=</span> <span class="st">"weighted_mean"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;     frame member jobs     wage</span></span>
+<span><span class="co">#&gt; 1 section      C   25 29.61224</span></span>
+<span><span class="co">#&gt; 2 section      D   50 43.33333</span></span>
+<span><span class="co">#&gt; 3   class   C101   12 31.00000</span></span>
+<span><span class="co">#&gt; 4   class   C102    8 29.00000</span></span>
+<span><span class="co">#&gt; 5   class   C110    5 27.00000</span></span>
+<span><span class="co">#&gt; 6   class   D351   30 45.00000</span></span>
+<span><span class="co">#&gt; 7   class   D352   20 40.00000</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="the-same-on-time">The same on time<a class="anchor" aria-label="anchor" href="#the-same-on-time"></a>
@@ -239,7 +256,7 @@ other: minutes group into hours and hours into days. The scale below is
 built from a table generated in code, two days of 24 hours of 60
 minutes, with one row per minute. The codes of the hours and of the
 minutes include the day, so that every code names one member.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">59</span>, h <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">23</span>, d <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">clock</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  day    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"d%d"</span>, <span class="va">grid</span><span class="op">$</span><span class="va">d</span><span class="op">)</span>,</span>
@@ -258,7 +275,7 @@ minutes include the day, so that every code names one member.</p>
 <p>A series recorded per minute is recast to hours and to days. A count,
 here the visitors entering a shop, is summed; a reading, here the
 temperature of the room, is averaged. Both series are invented.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">series</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  minute   <span class="op">=</span> <span class="va">clock</span><span class="op">$</span><span class="va">minute</span>,</span>
 <span>  visitors <span class="op">=</span> <span class="va">grid</span><span class="op">$</span><span class="va">h</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%/%</a></span> <span class="fl">6</span> <span class="op">+</span> <span class="fl">1</span>,</span>
@@ -285,7 +302,7 @@ temperature of the room, is averaged. Both series are invented.</p>
 <span><span class="co">#&gt; 2  d2     3600 20.875</span></span></code></pre></div>
 <p>The hourly table moves on in the same way, since <code>hour</code> is
 a frame like any other:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/recast_scale.html">recast_scale</a></span><span class="op">(</span><span class="va">hourly</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hour"</span>, <span class="st">"visitors"</span><span class="op">)</span><span class="op">]</span>, <span class="va">time</span>,</span>
 <span>             source <span class="op">=</span> <span class="st">"hour"</span>, target <span class="op">=</span> <span class="st">"day"</span>, rule <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   day visitors</span></span>
@@ -303,7 +320,7 @@ length and typical or sampled periods.</p>
 the member at the keyed frame, optionally the coarser frames
 (<code>attach =</code>) and the member’s share and weight
 (<code>meta =</code>):</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/join_scale.html">join_scale</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">ind</span>, frame <span class="op">=</span> <span class="st">"class"</span>, attach <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   class jobs wage nace.section nace.division nace</span></span>
 <span><span class="co">#&gt; 1  C101   12   31            C           C10 C101</span></span>
@@ -319,7 +336,7 @@ the member at the keyed frame, optionally the coarser frames
 result records what fraction of each weight it retains.
 <code><a href="../reference/prune_scale.html">prune_scale()</a></code> collapses a scale to a coarser leaf
 frame.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">manufacturing</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/filter_scale.html">filter_scale</a></span><span class="op">(</span><span class="va">ind</span>, <span class="st">"section"</span>, <span class="st">"C"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/scale_members.html">scale_members</a></span><span class="op">(</span><span class="va">manufacturing</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "C101" "C102" "C110"</span></span>
@@ -347,7 +364,7 @@ of cities shows all three: seven cities in three regions in two
 countries, with a household size for region <code>N1</code> and for city
 <code>e</code>, and a longer name for city <code>a</code>. The values
 are invented.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_from_leaftable.html">scale_from_leaftable</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>    country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"North"</span>, <span class="st">"North"</span>, <span class="st">"North"</span>, <span class="st">"South"</span>, <span class="st">"South"</span>, <span class="st">"South"</span><span class="op">)</span>,</span>
@@ -401,7 +418,7 @@ binding reads as well. <code><a href="../reference/write_scale.html">write_scale
 <code><a href="../reference/write_scale.html">read_scale()</a></code> exchange them, and
 <code><a href="../reference/scale_catalog.html">scale_catalog()</a></code> lists the definitions installed packages
 ship:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"nace.json"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/write_scale.html">write_scale</a></span><span class="op">(</span><span class="va">ind</span>, <span class="va">path</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/scale_frames.html">scale_frames</a></span><span class="op">(</span><span class="fu"><a href="../reference/write_scale.html">read_scale</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span><span class="op">)</span></span>
@@ -418,7 +435,7 @@ multi-dimensional index without materialising the product of their
 leaves. <code><a href="../reference/recast_product.html">recast_product()</a></code>, <code><a href="../reference/join_product.html">join_product()</a></code> and
 <code><a href="../reference/filter_product.html">filter_product()</a></code> apply the single-scale operations axis by
 axis.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_product.html">scale_product</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fu"><a href="../reference/scale_example.html">scale_example</a></span><span class="op">(</span><span class="op">)</span>, b <span class="op">=</span> <span class="fu"><a href="../reference/scale_example2.html">scale_example2</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/product_size.html">product_size</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $axes</span></span>

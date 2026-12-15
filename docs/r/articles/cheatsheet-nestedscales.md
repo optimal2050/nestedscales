@@ -6,7 +6,7 @@ data moved between them by explicit rules; the engine under *timescales*
 
 [PDF, A4, 2
 pages](https://optimal2050.github.io/nestedscales/r/cheatsheets/nestedscales-cheatsheet.pdf)
-· nestedscales 0.3.0.9000 (dev) · 2026-12-05
+· nestedscales 0.3.0.9000 (dev) · 2026-12-13
 
 The round trip
 
@@ -745,8 +745,9 @@ gives both back.
 
 Pitfalls
 
-- A numeric `year` is a value column unless `values =` names the real
-  ones: it gets summed.
+- One `rule` for several numeric columns is an error: name the value
+  columns in `values =` or the numeric identifiers in `ids =`. `year` is
+  an identifier by default.
 - A code may repeat across frames (`G1`): name the frame, never rely on
   the code alone.
 - `missing_sources = "ignore"` turns incomplete data into a plausible

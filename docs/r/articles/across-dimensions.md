@@ -33,12 +33,12 @@ gs  <- geoscale_example()             # regions: country > state > zone > cell
 cal <- calendar("m12")                 # time:    MONTH
 
 scale_members(es, "carrier")
-#>  [1] "FossilCoal"          "FossilOil"           "FossilGas"          
-#>  [4] "Bioenergy"           "Hydro"               "Wind"               
-#>  [7] "Solar"               "Geothermal"          "OtherRenewables"    
-#> [10] "Nuclear"             "Hydrogen"            "HydrogenDerivatives"
-#> [13] "SyntheticFuels"      "Storage"             "Electricity"        
-#> [16] "Heat"                "Other"
+#>  [1] "FossilCoal"         "FossilOil"          "FossilGas"         
+#>  [4] "Bioenergy"          "Hydrogen"           "HydrogenBasedFuels"
+#>  [7] "Hydro"              "Wind"               "Solar"             
+#> [10] "Geothermal"         "Ocean"              "OtherRenewables"   
+#> [13] "Nuclear"            "Electricity"        "Heat"              
+#> [16] "Other"
 geoscale_regions(gs, "country")
 #> [1] "N" "S"
 calendar_timeslices(cal)
@@ -56,14 +56,14 @@ season, the size of each region scales its use.
 use <- expand.grid(
   cell = geoscale_regions(gs)[geoscale_regions(gs) != "ROW"],
   timeslice = calendar_timeslices(cal),
-  fuel = c("Anthracite", "Lignite", "DistillateFuelOil", "NaturalGas",
+  fuel = c("Anthracite", "Lignite", "Diesel", "ConventionalGas",
            "Biodiesel"),
   stringsAsFactors = FALSE
 )
-base <- c(Anthracite = 2, Lignite = 6, DistillateFuelOil = 1.5,
-          NaturalGas = 4, Biodiesel = 0.3)
-seasonal <- c(Anthracite = 0.6, Lignite = 0.6, DistillateFuelOil = 0.1,
-              NaturalGas = 0.8, Biodiesel = 0)
+base <- c(Anthracite = 2, Lignite = 6, Diesel = 1.5,
+          ConventionalGas = 4, Biodiesel = 0.3)
+seasonal <- c(Anthracite = 0.6, Lignite = 0.6, Diesel = 0.1,
+              ConventionalGas = 0.8, Biodiesel = 0)
 size <- geoscale_leaftable(gs) |>
   transmute(cell, size = km2 / mean(km2))
 use <- use |>
@@ -136,10 +136,10 @@ es <- attach_attributes_scale(
     attribute = rep(c("lhv", "ef_co2"), each = length(fuels)),
     kind = rep(c("property", "factor"), each = length(fuels)),
     value = unname(c(
-      c(Anthracite = 28, Lignite = 10, DistillateFuelOil = 43,
-        NaturalGas = 50, Biodiesel = 37)[fuels],
-      c(Anthracite = 95000, Lignite = 100000, DistillateFuelOil = 74000,
-        NaturalGas = 55000, Biodiesel = 70000)[fuels]
+      c(Anthracite = 28, Lignite = 10, Diesel = 43,
+        ConventionalGas = 50, Biodiesel = 37)[fuels],
+      c(Anthracite = 95000, Lignite = 100000, Diesel = 74000,
+        ConventionalGas = 55000, Biodiesel = 70000)[fuels]
     )),
     unit_of_measure = rep(c("GJ/t", "kg/TJ"), each = length(fuels))
   ),
@@ -183,8 +183,8 @@ by_carrier <- co2 |>
   recast_scale(es, source = "fuel", target = "carrier",
                missing_sources = "ignore") |>
   filter(!is.na(tj))
-#> Warning: 66 source member(s) present in the scale but missing from the data
-#> (e.g. Ammonia, AssociatedGas, Battery, ... (66 total)); produced NAs
+#> Warning: 48 source member(s) present in the scale but missing from the data
+#> (e.g. Ammonia, AssociatedGas, Biogas, ... (48 total)); produced NAs
 head(by_carrier, 3)
 #>      carrier cell timeslice       tj   kt_co2
 #> 1 FossilCoal   A1       m01 41.90968 4.089806
@@ -209,8 +209,8 @@ by_country <- co2 |>
   recast(es, target = "carrier", missing_sources = "ignore") |>
   filter(!is.na(tj)) |>
   recast(gs, target = "country")
-#> Warning: 66 source member(s) present in the scale but missing from the data
-#> (e.g. Ammonia, AssociatedGas, Battery, ... (66 total)); produced NAs
+#> Warning: 48 source member(s) present in the scale but missing from the data
+#> (e.g. Ammonia, AssociatedGas, Biogas, ... (48 total)); produced NAs
 by_country |>
   group_by(country) |>
   summarise(tj = sum(tj), kt_co2 = sum(kt_co2))

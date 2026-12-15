@@ -79,7 +79,7 @@ packages register their own parameter maps at load time.</p>
 
 
 <dt id="arg-rule">rule<a class="anchor" aria-label="anchor" href="#arg-rule"></a></dt>
-<dd><p>One of <code><a href="SCALE_RULES.html">SCALE_RULES</a></code>.</p></dd>
+<dd><p>One of <code><a href="SCALE_RULES.html">SCALE_RULES</a></code>, or <code>"identifier"</code>.</p></dd>
 
 
 <dt id="arg-weight">weight<a class="anchor" aria-label="anchor" href="#arg-weight"></a></dt>
@@ -96,6 +96,12 @@ packages register their own parameter maps at load time.</p>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Invisibly, the registered entry.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p><code>rule = "identifier"</code> registers a numeric column as an identifier: it is
+never taken as a value column by default and is preserved as a group. The
+column <code>year</code> is an identifier unless a rule is registered for it.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -111,7 +117,8 @@ packages register their own parameter maps at load time.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $scope</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="fu"><a href="clear_scale_rules.html">clear_scale_rules</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"capacity"</span>, <span class="st">"eff"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">register_scale_rule</span><span class="op">(</span><span class="st">"vintage"</span>, <span class="st">"identifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="clear_scale_rules.html">clear_scale_rules</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"capacity"</span>, <span class="st">"eff"</span>, <span class="st">"vintage"</span><span class="op">)</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

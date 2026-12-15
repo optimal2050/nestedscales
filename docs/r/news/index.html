@@ -56,6 +56,18 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="nestedscales-development-version">nestedscales (development version)<a class="anchor" aria-label="anchor" href="#nestedscales-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/recast_scale.html">recast_scale()</a></code>, <code><a href="../reference/recast_to_leaves.html">recast_to_leaves()</a></code>, <code><a href="../reference/recast_to_leaves.html">recast_from_leaves()</a></code> and <code><a href="../reference/recast_crosswalk.html">recast_crosswalk()</a></code> stop when <code>values</code> is not given and one unnamed <code>rule</code> would apply to more than one numeric column. Name the value columns in <code>values</code>, or the numeric identifiers in <code>ids</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>New <code><a href="../reference/recast_frames.html">recast_frames()</a></code> recasts data to several frames in one call and returns them in one table with <code>frame</code> and <code>member</code> columns, so a parent and its children can sit side by side.</li>
+<li>New <code>ids</code> argument of <code><a href="../reference/recast_scale.html">recast_scale()</a></code>, <code><a href="../reference/recast_to_leaves.html">recast_to_leaves()</a></code> and <code><a href="../reference/recast_to_leaves.html">recast_from_leaves()</a></code> names numeric columns that are identifiers.</li>
+<li>
+<code>register_scale_rule(param, "identifier")</code> registers a numeric column as an identifier, which is never a value column by default. <code>year</code> is an identifier unless a rule is registered for it.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="nestedscales-030">nestedscales 0.3.0<a class="anchor" aria-label="anchor" href="#nestedscales-030"></a></h2><p class="text-muted">CRAN release: 2026-11-22</p>

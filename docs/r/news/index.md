@@ -2,6 +2,34 @@
 
 ## nestedscales (development version)
 
+### Breaking changes
+
+- [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md),
+  [`recast_to_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.md),
+  [`recast_from_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.md)
+  and
+  [`recast_crosswalk()`](https://optimal2050.github.io/nestedscales/r/reference/recast_crosswalk.md)
+  stop when `values` is not given and one unnamed `rule` would apply to
+  more than one numeric column. Name the value columns in `values`, or
+  the numeric identifiers in `ids`.
+
+### New features
+
+- New
+  [`recast_frames()`](https://optimal2050.github.io/nestedscales/r/reference/recast_frames.md)
+  recasts data to several frames in one call and returns them in one
+  table with `frame` and `member` columns, so a parent and its children
+  can sit side by side.
+- New `ids` argument of
+  [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md),
+  [`recast_to_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.md)
+  and
+  [`recast_from_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.md)
+  names numeric columns that are identifiers.
+- `register_scale_rule(param, "identifier")` registers a numeric column
+  as an identifier, which is never a value column by default. `year` is
+  an identifier unless a rule is registered for it.
+
 ## nestedscales 0.3.0
 
 CRAN release: 2026-11-22

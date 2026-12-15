@@ -21,7 +21,8 @@ register_scale_rule(param, rule, weight = NULL, scope = NULL)
 - rule:
 
   One of
-  [`SCALE_RULES`](https://optimal2050.github.io/nestedscales/r/reference/SCALE_RULES.md).
+  [`SCALE_RULES`](https://optimal2050.github.io/nestedscales/r/reference/SCALE_RULES.md),
+  or `"identifier"`.
 
 - weight:
 
@@ -36,6 +37,12 @@ register_scale_rule(param, rule, weight = NULL, scope = NULL)
 ## Value
 
 Invisibly, the registered entry.
+
+## Details
+
+`rule = "identifier"` registers a numeric column as an identifier: it is
+never taken as a value column by default and is preserved as a group.
+The column `year` is an identifier unless a rule is registered for it.
 
 ## Examples
 
@@ -52,5 +59,6 @@ get_scale_rule("eff")
 #> $scope
 #> NULL
 #> 
-clear_scale_rules(c("capacity", "eff"))
+register_scale_rule("vintage", "identifier")
+clear_scale_rules(c("capacity", "eff", "vintage"))
 ```

@@ -51,8 +51,9 @@ recast_crosswalk(
 
 - values:
 
-  Value columns. Default: every numeric column that is neither `key` nor
-  in `ids`.
+  Value columns. Default: every numeric column that is neither `key`, in
+  `ids`, nor a registered identifier (see
+  [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md)).
 
 - rule:
 

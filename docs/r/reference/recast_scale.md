@@ -30,6 +30,7 @@ recast_scale(
   missing_sources = c("na", "ignore"),
   batch = NULL,
   batch_by = NULL,
+  ids = NULL,
   ...
 )
 ```
@@ -69,8 +70,11 @@ recast_scale(
 - values:
 
   Character vector of value columns to convert. Default: all numeric
-  columns other than the key and the scale's frame columns. Numeric
-  identifiers (e.g. `year`) must be excluded explicitly.
+  columns other than the key, the scale's frame columns, the columns in
+  `ids` and the registered identifiers (`year`, and any column
+  registered with `register_scale_rule(param, "identifier")`). With one
+  unnamed `rule` and more than one such column the call is an error:
+  name the value columns here, or the identifiers in `ids`.
 
 - rule:
 
@@ -136,6 +140,12 @@ recast_scale(
   column is refused. Applies only when materialising, and turns off
   per-chunk diagnostics, which would otherwise report sources as missing
   merely because they fall in another chunk.
+
+- ids:
+
+  Character vector of numeric columns that are identifiers, not values:
+  they are preserved as groups. Non-numeric columns are identifiers
+  without being named. A column in both `values` and `ids` is an error.
 
 - ...:
 

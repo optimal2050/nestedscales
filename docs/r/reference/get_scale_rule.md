@@ -1,7 +1,8 @@
 # Look up a registered rule
 
 A scoped lookup prefers the entry registered for that scope and falls
-back to an unscoped one.
+back to an unscoped one. `year` without an entry gives the built-in
+identifier entry.
 
 ## Usage
 

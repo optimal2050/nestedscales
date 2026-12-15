@@ -136,7 +136,6 @@ body.cs-page { margin: 0; background: #F7F8FA; }
 .cs .cs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
   margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--accent);
   color: var(--muted); font-size: 12.5px; }
-.cs .cs-foot .here { color: var(--accent); }
 
 .cs a { color: var(--accent-text); }
 .cs code, .cs pre { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
@@ -201,7 +200,7 @@ body.cs-page { margin: 0; background: #F7F8FA; }
 <div class="cs" style="--accent:#3E4A89">
 <div class="cs-sub">
 <p>One dimension at several resolutions -- frames, members, leaves -- and data moved between them by explicit rules; the engine under <i>timescales</i> (calendars) and <i>geoscales</i> (regions)</p>
-<span><a class="cs-pdf" href="../cheatsheets/nestedscales-cheatsheet.pdf">PDF, A4, 2 pages</a> · <span class="cs-ver">nestedscales 0.3.0.9000 (dev)</span> · 2026-12-05</span>
+<span><a class="cs-pdf" href="../cheatsheets/nestedscales-cheatsheet.pdf">PDF, A4, 2 pages</a> · <span class="cs-ver">nestedscales 0.3.0.9000 (dev)</span> · 2026-12-13</span>
 </div>
 <div class="cs-main">
 <div class="band" style="--bw:1.15fr 1.55fr 1.3fr">
@@ -706,7 +705,7 @@ ns.scale_id(s)  # "example@c24a3e23"</code></pre>
 <b>Data link</b> (experimental): <a href="https://optimal2050.github.io/nestedscales/r/reference/bind_scale.html"><code>bind_scale()</code></a> records on a table which scale and frame its codes are on; the verbs then refuse another scale.</li>
 </ul></section><section class="panel"><div class="ph">Pitfalls</div>
 <ul>
-<li>A numeric <code>year</code> is a value column unless <code>values =</code> names the real ones: it gets summed.</li>
+<li>One <code>rule</code> for several numeric columns is an error: name the value columns in <code>values =</code> or the numeric identifiers in <code>ids =</code>. <code>year</code> is an identifier by default.</li>
 <li>A code may repeat across frames (<code>G1</code>): name the frame, never rely on the code alone.</li>
 <li>
 <code>missing_sources = "ignore"</code> turns incomplete data into a plausible number.</li>

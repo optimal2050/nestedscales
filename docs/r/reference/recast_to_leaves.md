@@ -21,7 +21,8 @@ recast_to_leaves(
   rule = NULL,
   weight = NULL,
   attach_weight = TRUE,
-  collect = NULL
+  collect = NULL,
+  ids = NULL
 )
 
 recast_from_leaves(
@@ -34,7 +35,8 @@ recast_from_leaves(
   weight = NULL,
   na_rm = FALSE,
   na_action = c("drop", "error", "keep"),
-  collect = NULL
+  collect = NULL,
+  ids = NULL
 )
 ```
 
@@ -62,7 +64,7 @@ recast_from_leaves(
   The key column; defaults as in
   [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md).
 
-- values, rule:
+- values, rule, ids:
 
   As in
   [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md).

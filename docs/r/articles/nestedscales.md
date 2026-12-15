@@ -140,6 +140,27 @@ value column with
 [`register_scale_rule()`](https://optimal2050.github.io/nestedscales/r/reference/register_scale_rule.md),
 after which `rule =` can be omitted for that column.
 
+[`recast_frames()`](https://optimal2050.github.io/nestedscales/r/reference/recast_frames.md)
+recasts to several frames in one call and returns them in one table,
+with the frame of each row in `frame` and its code in `member`. The
+section totals then stand next to the classes they are made of:
+
+``` r
+
+recast_frames(x, ind,
+  frames = c("section", "class"),
+  rule = c(jobs = "sum", wage = "weighted_mean")
+)
+#>     frame member jobs     wage
+#> 1 section      C   25 29.61224
+#> 2 section      D   50 43.33333
+#> 3   class   C101   12 31.00000
+#> 4   class   C102    8 29.00000
+#> 5   class   C110    5 27.00000
+#> 6   class   D351   30 45.00000
+#> 7   class   D352   20 40.00000
+```
+
 ## The same on time
 
 Nothing above is specific to industries. Time is a dimension like any

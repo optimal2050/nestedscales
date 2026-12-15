@@ -132,6 +132,8 @@ Recast data between resolutions, attach labels, and declare rules.
 
 - [`recast_scale()`](https://optimal2050.github.io/nestedscales/r/reference/recast_scale.md)
   : Recast values from one resolution to another
+- [`recast_frames()`](https://optimal2050.github.io/nestedscales/r/reference/recast_frames.md)
+  : Recast data to several frames in one table
 - [`recast()`](https://optimal2050.github.io/nestedscales/r/reference/recast.md)
   : Recast data through a scale
 - [`recast_to_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.md)
