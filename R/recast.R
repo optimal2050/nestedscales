@@ -469,6 +469,164 @@ recast_scale <- function(data, x, source = NULL, target,
   .link_exit(out, link, new)
 }
 
+#' Recast data to several frames in one table
+#'
+#' Runs [`recast_scale()`] once per frame and binds the results, so members of
+#' several frames share one column: a parent and its children side by side,
+#' as in tables published with subtotals.
+#'
+#' @inheritParams recast_scale
+#' @param frames Frame names of `x` to recast to, in the order the result
+#'   should list them. `NULL` (default) takes every frame of the scale.
+#' @param ... Passed to [`recast_scale()`]: `weight`, `ids`, `na_action`,
+#'   `missing_sources`, `diagnostics`, `collect`, and what it passes on in
+#'   turn. `target`, `parent` and `batch` are not accepted.
+#'
+#' @return A table in the input's class with columns
+#'   `c("frame", "member", identifiers, values)`: one block of rows per frame,
+#'   in the order of `frames`. `member` is character and is not bound to the
+#'   scale, since it holds codes of more than one frame. Lazy in, lazy out; a
+#'   lazy result is a union of queries, whose row order the backend decides.
+#'
+#' @details
+#' Each block is exactly what `recast_scale()` returns for that frame, so a
+#' frame above the source is aggregated and a frame below it is split, both by
+#' the rule of each value column. The source frame's own block is the data's
+#' rows for the members the scale knows, unchanged. Rule `"share"` is refused:
+#' its result stays keyed at the source frame. The data may not already have a column named
+#' `frame` or `member`.
+#'
+#' @examples
+#' s <- scale_example()
+#' d <- data.frame(
+#'   item = c("U1", "U2", "U3", "U4", "U5", "U6"),
+#'   capacity = c(1, 2, 3, 4, 5, 6)
+#' )
+#'
+#' # Sector totals and the items they are made of, in one table
+#' recast_frames(d, s, frames = c("sector", "item"), rule = "sum")
+#' @export
+recast_frames <- function(data, x, frames = NULL, source = NULL, key = NULL,
+                          values = NULL, rule = NULL, ...) {
+  .check_scale(x, "x")
+  v <- scale_vocab(x)
+  dots <- list(...)
+  bad <- intersect(c("target", "parent", "batch", "batch_by"), names(dots))
+  if (length(bad) > 0L) {
+    .stop(
+      "`%s` is not an argument of recast_frames(); use recast_scale()",
+      bad[[1L]]
+    )
+  }
+  if (any(rule %in% .SHARE_RULES)) {
+    .stop(paste0(
+      "rule \"%s\" keeps its result at the source %s, so it cannot be ",
+      "recast to several; use recast_scale()"
+    ), rule[rule %in% .SHARE_RULES][[1L]], v$frame)
+  }
+
+  if (is.null(frames)) frames <- S7::prop(x, "frames")
+  if (!is.character(frames) || length(frames) == 0L || anyNA(frames)) {
+    .stop("`frames` must be a character vector of %s names", v$frame)
+  }
+  if (anyDuplicated(frames) > 0L) {
+    .stop(
+      "`frames` lists %s `%s` more than once",
+      v$frame, frames[duplicated(frames)][[1L]]
+    )
+  }
+  for (f in frames) .check_frame(x, f, "frames")
+
+  backend <- backend_of(data, "data")
+  taken <- intersect(c("frame", "member"), names(backend_schema(data)))
+  if (length(taken) > 0L) {
+    .stop(
+      "the data already has a column named `%s`, which the result needs",
+      taken[[1L]]
+    )
+  }
+
+  link <- .link_enter(data, x, key = key, source = source)
+  schema <- backend_schema(link$data)
+  src <- link$source
+  if (is.null(src)) src <- .infer_source(x, schema, link$key)
+  .check_frame(x, src, "source")
+  src_key <- link$key
+  if (is.null(src_key)) {
+    src_key <- if (src %in% names(schema)) src else scale_leaf_column(x)
+  }
+
+  # recast_scale() has no route from a frame to itself: the source frame's
+  # block is the data's own rows for the members the scale knows.
+  own_rows <- function() {
+    if (!src_key %in% names(schema)) {
+      .stop("the data has no column named `%s`; pass `key=`", src_key)
+    }
+    frames_all <- S7::prop(x, "frames")
+    vals <- .values_for(schema, src_key, frames_all, values,
+      rule = rule, ids = dots$ids, scope = .scale_scope(x)
+    )
+    id_cols <- setdiff(names(schema), c(src_key, vals, frames_all))
+    known <- unique(stats::na.omit(
+      as.character(S7::prop(x, "leaftable")[[src]])
+    ))
+    p <- dplyr::select(
+      backend_lazy(link$data, backend),
+      dplyr::all_of(c(src_key, id_cols, vals))
+    )
+    p <- dplyr::filter(p, !!rlang::sym(src_key) %in% !!known)
+    if (src_key != src) p <- dplyr::rename(p, !!src := !!rlang::sym(src_key))
+    if (backend_is_lazy(backend) && !isTRUE(dots$collect)) p else backend_pull(p)
+  }
+
+  parts <- lapply(frames, function(f) {
+    p <- if (identical(f, src)) {
+      own_rows()
+    } else {
+      recast_scale(data, x,
+        source = source, target = f, key = key, values = values, rule = rule,
+        ...
+      )
+    }
+    eager <- is.data.frame(p)
+    if (eager) p <- as.data.frame(unbind_scale(p))
+    if (!f %in% names(if (eager) p else backend_schema(p))) {
+      .stop(paste0(
+        "the result for %s `%s` is not keyed at it (a registered ",
+        "\"share\" rule?); use recast_scale()"
+      ), v$frame, f)
+    }
+    if (eager) {
+      names(p)[names(p) == f] <- "member"
+      p$member <- as.character(p$member)
+      return(data.frame(
+        frame = rep(f, nrow(p)), p,
+        check.names = FALSE, stringsAsFactors = FALSE
+      ))
+    }
+    p <- dplyr::rename(p, member = dplyr::all_of(f))
+    p <- dplyr::mutate(p,
+      member = as.character(!!rlang::sym("member")), frame = !!f
+    )
+    dplyr::select(p, dplyr::all_of(c("frame", "member")), dplyr::everything())
+  })
+
+  if (all(vapply(parts, is.data.frame, logical(1L)))) {
+    out <- backend_bind_rows(parts)
+    if (is.null(out)) out <- parts[[1L]]
+    return(backend_restore(out, backend, collect = TRUE))
+  }
+  tryCatch(
+    Reduce(dplyr::union_all, parts),
+    error = function(e) {
+      .stop(paste0(
+        "the %s tables could not be combined as a query (%s); ",
+        "pass `collect = TRUE`"
+      ), v$frame, conditionMessage(e))
+    }
+  )
+}
+
 #' The worker behind `recast_scale()`, on data with plain code columns
 #' @noRd
 .recast_scale <- function(data, x, source = NULL, target,

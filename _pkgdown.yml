@@ -111,6 +111,7 @@ reference:
   desc: Recast data between resolutions, attach labels, and declare rules.
   contents:
   - recast_scale
+  - recast_frames
   - recast
   - recast_to_leaves
   - recast_crosswalk

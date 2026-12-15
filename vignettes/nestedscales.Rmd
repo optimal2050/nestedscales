@@ -115,6 +115,17 @@ one call. A rule may also be registered once for a named value column with
 `register_scale_rule()`, after which `rule =` can be omitted for that
 column.
 
+`recast_frames()` recasts to several frames in one call and returns them in
+one table, with the frame of each row in `frame` and its code in `member`.
+The section totals then stand next to the classes they are made of:
+
+```{r recast-frames}
+recast_frames(x, ind,
+  frames = c("section", "class"),
+  rule = c(jobs = "sum", wage = "weighted_mean")
+)
+```
+
 ## The same on time
 
 Nothing above is specific to industries. Time is a dimension like any

@@ -416,3 +416,130 @@ test_that("`ids` is checked against the data and against `values`", {
     "both `values` and `ids`"
   )
 })
+
+# ---- recast_frames() ---------------------------------------------------------
+
+test_that("recast_frames() stacks one recast_scale() block per frame", {
+  s <- scale_example()
+  d <- .d6()
+  out <- recast_frames(d, s, rule = "sum")
+  expect_identical(names(out), c("frame", "member", "value"))
+  expect_identical(unique(out$frame), S7::prop(s, "frames"))
+  expect_type(out$member, "character")
+  for (f in c("sector", "class", "group")) {
+    ref <- recast_scale(d, s, source = "item", target = f, rule = "sum")
+    got <- out[out$frame == f, ]
+    expect_identical(got$member, as.character(ref[[f]]))
+    expect_equal(got$value, ref$value)
+  }
+  expect_equal(
+    as.vector(tapply(out$value, out$frame, sum)),
+    rep(sum(d$value), 4L)
+  )
+})
+
+test_that("recast_frames() keeps the source rows and the order of `frames`", {
+  s <- scale_example()
+  d <- .d6()
+  out <- recast_frames(d, s, frames = c("item", "sector"), rule = "sum")
+  expect_identical(unique(out$frame), c("item", "sector"))
+  own <- out[out$frame == "item", ]
+  expect_identical(own$member, d$item)
+  expect_equal(own$value, d$value)
+
+  # A code the scale does not know belongs to no frame
+  d2 <- rbind(d, data.frame(item = "ZZ", value = 99))
+  out2 <- suppressWarnings(
+    recast_frames(d2, s, frames = c("sector", "item"), rule = "sum")
+  )
+  expect_false("ZZ" %in% out2$member)
+})
+
+test_that("recast_frames() splits to a frame below the source", {
+  s <- scale_example()
+  y <- data.frame(sector = c("P", "S"), value = c(10, 20), year = 2030)
+  out <- recast_frames(y, s,
+    frames = c("sector", "class"), rule = "sum", weight = "size"
+  )
+  ref <- recast_scale(y, s,
+    source = "sector", target = "class", rule = "sum", weight = "size"
+  )
+  expect_identical(names(out), c("frame", "member", "year", "value"))
+  expect_equal(out$value[out$frame == "class"], ref$value)
+  expect_equal(out$value[out$frame == "sector"], y$value)
+  expect_true(all(out$year == 2030))
+})
+
+test_that("recast_frames() takes a rule per value column", {
+  s <- scale_example()
+  d <- cbind(.d6(), price = c(2, 4, 6, 8, 10, 12))
+  rule <- c(value = "sum", price = "mean")
+  out <- recast_frames(d, s, frames = c("sector", "item"), rule = rule)
+  ref <- recast_scale(d, s, source = "item", target = "sector", rule = rule)
+  top <- out[out$frame == "sector", ]
+  expect_equal(top$value, ref$value)
+  expect_equal(top$price, ref$price)
+})
+
+test_that("recast_frames() returns the input's class, unbound", {
+  s <- scale_example()
+  d <- .d6()
+  expect_identical(
+    class(recast_frames(d, s, frames = c("sector", "item"), rule = "sum")),
+    "data.frame"
+  )
+  b <- recast_frames(bind_scale(d, s), s,
+    frames = c("sector", "item"), rule = "sum"
+  )
+  expect_identical(class(b$member), "character")
+  skip_if_not_installed("tibble")
+  expect_s3_class(
+    recast_frames(tibble::as_tibble(d), s, rule = "sum"), "tbl_df"
+  )
+  skip_if_not_installed("data.table")
+  expect_s3_class(
+    recast_frames(data.table::as.data.table(d), s, rule = "sum"),
+    "data.table"
+  )
+})
+
+test_that("recast_frames() stays lazy on a lazy input", {
+  skip_if_not_installed("arrow")
+  s <- scale_example()
+  d <- .d6()
+  q <- recast_frames(arrow::arrow_table(d), s,
+    frames = c("sector", "item"), rule = "sum"
+  )
+  expect_false(is.data.frame(q))
+  got <- as.data.frame(dplyr::collect(q))
+  ref <- recast_frames(d, s, frames = c("sector", "item"), rule = "sum")
+  key <- function(t) t[order(t$frame, t$member), ]
+  expect_equal(key(got), key(ref), ignore_attr = TRUE)
+  now <- recast_frames(arrow::arrow_table(d), s,
+    frames = c("sector", "item"), rule = "sum", collect = TRUE
+  )
+  expect_true(is.data.frame(now))
+})
+
+test_that("recast_frames() refuses what it cannot stack", {
+  s <- scale_example()
+  d <- .d6()
+  expect_error(recast_frames(d, s, frames = "nope", rule = "sum"))
+  expect_error(
+    recast_frames(d, s, frames = c("sector", "sector"), rule = "sum"),
+    "more than once"
+  )
+  expect_error(recast_frames(d, s, rule = "share"), "source")
+  expect_error(
+    recast_frames(d, s, target = "sector", rule = "sum"),
+    "not an argument"
+  )
+  expect_error(
+    recast_frames(cbind(d, frame = "a"), s, rule = "sum"),
+    "already has a column named `frame`"
+  )
+  expect_error(
+    recast_frames(cbind(d, member = "a"), s, rule = "sum"),
+    "already has a column named `member`"
+  )
+})

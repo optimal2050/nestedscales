@@ -9,6 +9,9 @@
 
 ## New features
 
+* New `recast_frames()` recasts data to several frames in one call and returns
+  them in one table with `frame` and `member` columns, so a parent and its
+  children can sit side by side.
 * New `ids` argument of `recast_scale()`, `recast_to_leaves()` and
   `recast_from_leaves()` names numeric columns that are identifiers.
 * `register_scale_rule(param, "identifier")` registers a numeric column as an
