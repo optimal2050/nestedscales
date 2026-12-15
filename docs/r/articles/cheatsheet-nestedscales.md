@@ -6,7 +6,7 @@ data moved between them by explicit rules; the engine under *timescales*
 
 [PDF, A4, 2
 pages](https://optimal2050.github.io/nestedscales/r/cheatsheets/nestedscales-cheatsheet.pdf)
-· nestedscales 0.3.0.9000 (dev) · 2026-12-13
+· nestedscales 0.4.0 · 2026-12-14
 
 The round trip
 
@@ -476,7 +476,9 @@ The two halves:
 [`recast_to_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html)
 (one row per leaf, with its `weight`) and
 [`recast_from_leaves()`](https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html)
-(leaf-keyed data up to a frame of any scale sharing the leaf codes).
+(leaf data up to a frame).
+[`recast_frames()`](https://optimal2050.github.io/nestedscales/r/reference/recast_frames.html):
+several frames in one table.
 
 Rules and crosswalks
 

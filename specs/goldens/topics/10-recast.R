@@ -244,6 +244,23 @@ call("recast_crosswalk", NULL, d_month[1, ], map = cw, source = "month",
 call("recast_crosswalk", NULL, d_month, map = cw, source = "month", target = "quarter",
      values = c("energy", "price"), rule = "share", ordered = FALSE)
 
+# several frames in one table ---------------------------------------------------
+
+call("recast_frames", ex, d_unit, rule = "sum", values = CV)
+call("recast_frames", ex, d_unit, frames = c("item", "sector"), rule = "sum",
+     values = CV)
+call("recast_frames", ex, d_sector, frames = c("sector", "class"), rule = "sum",
+     values = CV, weight = "size")
+call("recast_frames", ex, d_class, frames = c("sector", "class"),
+     rule = list(cap = "sum", eff = "weighted_mean"))
+call("recast_frames", ex, d_plant, frames = c("sector", "class"), rule = "sum",
+     ids = "plant")
+call("recast_frames", ex, d_unit, frames = c("sector", "sector"), rule = "sum",
+     values = CV)
+call("recast_frames", ex, d_unit, frames = "nope", rule = "sum", values = CV)
+call("recast_frames", ex, d_unit, rule = "share", values = CV)
+call("recast_frames", ex, d_unit, target = "sector", rule = "sum", values = CV)
+
 # the leaf halves --------------------------------------------------------------
 
 call("recast_to_leaves", ex, d_sector, source = "sector", rule = "sum",

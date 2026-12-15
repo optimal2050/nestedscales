@@ -203,6 +203,7 @@ with no weight column every leaf weighs 1, so it equals
 | Function | Arguments | Returns | R | Py |
 |----|----|----|----|----|
 | `recast_scale` | `data, x, source=NULL, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_action="drop", parent=NULL, collect=NULL, diagnostics="auto", missing_sources="na", batch=NULL, batch_by=NULL, ids=NULL, ...` | table keyed at `target` (`source` for the share rules) | ✓ | ✓ |
+| `recast_frames` | `data, x, frames=NULL, source=NULL, key=NULL, values=NULL, rule=NULL, ...` | table with `frame`, `member`, identifiers, values: one block of rows per frame | ✓ | ✓ |
 | `recast_crosswalk` | `data, map, source, target, key=source, values=NULL, rule=NULL, ids=NULL, by=character(), targets=NULL, missing_sources="na", member="member", collect=NULL` | table keyed at `target` | ✓ | ✓ |
 | `recast_to_leaves` | `data, x, source=NULL, key=NULL, values=NULL, rule=NULL, weight=NULL, attach_weight=TRUE, collect=NULL, ids=NULL` | table keyed at the leaves | ✓ | ✓ |
 | `recast_from_leaves` | `data, x, target, key=NULL, values=NULL, rule=NULL, weight=NULL, na_rm=FALSE, na_action="drop", collect=NULL, ids=NULL` | table keyed at `target` | ✓ | ✓ |

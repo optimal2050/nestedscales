@@ -86,6 +86,7 @@ from .product import (
 from .recast import (
     recast,
     recast_crosswalk,
+    recast_frames,
     recast_from_leaves,
     recast_scale,
     recast_to_leaves,
@@ -122,7 +123,7 @@ from .scale_class import (
 from .scale_construct import scale_example, scale_example2, scale_from_leaftable
 from .tree import ScaleTree, scale_payload_parts, scale_tree
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "ScaleDataset", "open_scale_dataset", "scale_dataset_info",
@@ -141,7 +142,8 @@ __all__ = [
     "scale_is_product", "scale_product", "scale_product_class",
     "as_scale_array", "as_scale_table", "filter_scale", "join_scale",
     "prune_scale", "scale_share",
-    "recast", "recast_crosswalk", "recast_from_leaves", "recast_scale",
+    "recast", "recast_crosswalk", "recast_frames", "recast_from_leaves",
+    "recast_scale",
     "recast_to_leaves",
     "SCALE_RULES", "clear_scale_maps", "clear_scale_rules", "get_scale_map",
     "get_scale_map_between", "get_scale_rule", "list_scale_maps",

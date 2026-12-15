@@ -1,5 +1,5 @@
 {
-  "generated_by": "nestedscales 0.3.0.9000",
+  "generated_by": "nestedscales 0.4.0",
   "cases": [
     {
       "fn": "recast_scale",
@@ -12945,6 +12945,555 @@
       "ordered": false,
       "error": true,
       "message": "rule \"share\" is not supported by recast_crosswalk(); use recast_scale() with a parent frame",
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "rule": "sum",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": false,
+      "value": [
+        {
+          "frame": "sector",
+          "member": "P",
+          "cap": 10,
+          "eff": 2.6
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "cap": 11,
+          "eff": 1.9
+        },
+        {
+          "frame": "class",
+          "member": "G1",
+          "cap": 3,
+          "eff": 1.1
+        },
+        {
+          "frame": "class",
+          "member": "G2",
+          "cap": 7,
+          "eff": 1.5
+        },
+        {
+          "frame": "class",
+          "member": "S1",
+          "cap": 11,
+          "eff": 1.9
+        },
+        {
+          "frame": "group",
+          "member": "G1",
+          "cap": 3,
+          "eff": 1.1
+        },
+        {
+          "frame": "group",
+          "member": "GB",
+          "cap": 12,
+          "eff": 2.4
+        },
+        {
+          "frame": "group",
+          "member": "GC",
+          "cap": 6,
+          "eff": 1
+        },
+        {
+          "frame": "item",
+          "member": "U1",
+          "cap": 1,
+          "eff": 0.5
+        },
+        {
+          "frame": "item",
+          "member": "U2",
+          "cap": 2,
+          "eff": 0.6
+        },
+        {
+          "frame": "item",
+          "member": "U3",
+          "cap": 3,
+          "eff": 0.7
+        },
+        {
+          "frame": "item",
+          "member": "U4",
+          "cap": 4,
+          "eff": 0.8
+        },
+        {
+          "frame": "item",
+          "member": "U5",
+          "cap": 5,
+          "eff": 0.9
+        },
+        {
+          "frame": "item",
+          "member": "U6",
+          "cap": 6,
+          "eff": 1
+        },
+        {
+          "frame": "item",
+          "member": "OTH",
+          "cap": 7,
+          "eff": 0.4
+        }
+      ],
+      "warnings": ["1 leaf row(s) have no code at frame `sector`; the share of 1 source member(s) falling in them is dropped (OTH). Use na_action = \"keep\" to conserve totals.", "1 leaf row(s) have no code at frame `class`; the share of 1 source member(s) falling in them is dropped (OTH). Use na_action = \"keep\" to conserve totals.", "1 leaf row(s) have no code at frame `group`; the share of 1 source member(s) falling in them is dropped (OTH). Use na_action = \"keep\" to conserve totals."]
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "frames": ["item", "sector"],
+        "rule": "sum",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": false,
+      "value": [
+        {
+          "frame": "item",
+          "member": "U1",
+          "cap": 1,
+          "eff": 0.5
+        },
+        {
+          "frame": "item",
+          "member": "U2",
+          "cap": 2,
+          "eff": 0.6
+        },
+        {
+          "frame": "item",
+          "member": "U3",
+          "cap": 3,
+          "eff": 0.7
+        },
+        {
+          "frame": "item",
+          "member": "U4",
+          "cap": 4,
+          "eff": 0.8
+        },
+        {
+          "frame": "item",
+          "member": "U5",
+          "cap": 5,
+          "eff": 0.9
+        },
+        {
+          "frame": "item",
+          "member": "U6",
+          "cap": 6,
+          "eff": 1
+        },
+        {
+          "frame": "item",
+          "member": "OTH",
+          "cap": 7,
+          "eff": 0.4
+        },
+        {
+          "frame": "sector",
+          "member": "P",
+          "cap": 10,
+          "eff": 2.6
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "cap": 11,
+          "eff": 1.9
+        }
+      ],
+      "warnings": ["1 leaf row(s) have no code at frame `sector`; the share of 1 source member(s) falling in them is dropped (OTH). Use na_action = \"keep\" to conserve totals."]
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "sector": ["P", "S"],
+          "cap": [10, 20],
+          "eff": [0.5, 0.7]
+        },
+        "types": {
+          "sector": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "frames": ["sector", "class"],
+        "rule": "sum",
+        "values": ["cap", "eff"],
+        "weight": "size"
+      },
+      "ordered": true,
+      "error": false,
+      "value": [
+        {
+          "frame": "sector",
+          "member": "P",
+          "cap": 10,
+          "eff": 0.5
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "cap": 20,
+          "eff": 0.7
+        },
+        {
+          "frame": "class",
+          "member": "G1",
+          "cap": 3,
+          "eff": 0.15
+        },
+        {
+          "frame": "class",
+          "member": "G2",
+          "cap": 7,
+          "eff": 0.35
+        },
+        {
+          "frame": "class",
+          "member": "S1",
+          "cap": 20,
+          "eff": 0.7
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "class": ["G1", "G2", "S1"],
+          "cap": [3, 7, 11],
+          "eff": [0.5, 0.6, 0.7]
+        },
+        "types": {
+          "class": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "frames": ["sector", "class"],
+        "rule": {
+          "cap": "sum",
+          "eff": "weighted_mean"
+        }
+      },
+      "ordered": true,
+      "error": false,
+      "value": [
+        {
+          "frame": "sector",
+          "member": "P",
+          "cap": 10,
+          "eff": 0.57
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "cap": 11,
+          "eff": 0.7
+        },
+        {
+          "frame": "class",
+          "member": "G1",
+          "cap": 3,
+          "eff": 0.5
+        },
+        {
+          "frame": "class",
+          "member": "G2",
+          "cap": 7,
+          "eff": 0.6
+        },
+        {
+          "frame": "class",
+          "member": "S1",
+          "cap": 11,
+          "eff": 0.7
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "class": ["G1", "G2", "S1", "G1", "G2", "S1"],
+          "cap": [3, 7, 11, 30, 70, 110],
+          "plant": [1, 1, 1, 2, 2, 2]
+        },
+        "types": {
+          "class": "string",
+          "cap": "double",
+          "plant": "double"
+        }
+      },
+      "args": {
+        "frames": ["sector", "class"],
+        "rule": "sum",
+        "ids": "plant"
+      },
+      "ordered": true,
+      "error": false,
+      "value": [
+        {
+          "frame": "sector",
+          "member": "P",
+          "plant": 1,
+          "cap": 10
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "plant": 1,
+          "cap": 11
+        },
+        {
+          "frame": "sector",
+          "member": "P",
+          "plant": 2,
+          "cap": 100
+        },
+        {
+          "frame": "sector",
+          "member": "S",
+          "plant": 2,
+          "cap": 110
+        },
+        {
+          "frame": "class",
+          "member": "G1",
+          "plant": 1,
+          "cap": 3
+        },
+        {
+          "frame": "class",
+          "member": "G2",
+          "plant": 1,
+          "cap": 7
+        },
+        {
+          "frame": "class",
+          "member": "S1",
+          "plant": 1,
+          "cap": 11
+        },
+        {
+          "frame": "class",
+          "member": "G1",
+          "plant": 2,
+          "cap": 30
+        },
+        {
+          "frame": "class",
+          "member": "G2",
+          "plant": 2,
+          "cap": 70
+        },
+        {
+          "frame": "class",
+          "member": "S1",
+          "plant": 2,
+          "cap": 110
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "frames": ["sector", "sector"],
+        "rule": "sum",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": true,
+      "message": "`frames` lists frame `sector` more than once",
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "frames": "nope",
+        "rule": "sum",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": true,
+      "message": "`frames` = \"nope\" is not a frame of this NestedScale; one of: sector, class, group, item",
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "rule": "share",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": true,
+      "message": "rule \"share\" keeps its result at the source frame, so it cannot be recast to several; use recast_scale()",
+      "warnings": []
+    },
+    {
+      "fn": "recast_frames",
+      "scale": {
+        "build": "scale_example",
+        "leaftable": null,
+        "frames": null,
+        "leaf": null,
+        "name": null
+      },
+      "data": {
+        "columns": {
+          "item": ["U1", "U2", "U3", "U4", "U5", "U6", "OTH"],
+          "cap": [1, 2, 3, 4, 5, 6, 7],
+          "eff": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.4]
+        },
+        "types": {
+          "item": "string",
+          "cap": "double",
+          "eff": "double"
+        }
+      },
+      "args": {
+        "target": "sector",
+        "rule": "sum",
+        "values": ["cap", "eff"]
+      },
+      "ordered": true,
+      "error": true,
+      "message": "`target` is not an argument of recast_frames(); use recast_scale()",
       "warnings": []
     },
     {

@@ -1179,7 +1179,7 @@ discrete scales for modelling. A scale records its finest members (the
 leaves) and their membership in coarser levels (frames) -- nested,
 cross-cutting or partially covered -- and data is recast between levels
 through the leaves, with an explicit, direction-aware rule per value column.
-This binding follows the R package at version 0.3.0.</p>
+This binding follows the R package at version 0.4.0.</p>
 <p>A <em>frame</em> is one level of a scale, a <em>member</em> one item of a frame, a <em>leaf</em> a
 member of the finest layer and one row of the leaftable, and the <em>leaf
 column</em> the column of the leaftable that identifies the leaves. "Unit" means
@@ -1434,7 +1434,7 @@ on all of them. A subset records <code>meta["coverage"]</code> and
 columns and drops the other columns.</p>
 <h2 id="scope">Scope</h2>
 <p>Ported: the scale class, construction, navigation, rules, maps, the whole
-recast engine (<code>recast_scale</code>, <code>recast_crosswalk</code>, <code>recast_to_leaves</code>,
+recast engine (<code>recast_scale</code>, <code>recast_frames</code>, <code>recast_crosswalk</code>, <code>recast_to_leaves</code>,
 <code>recast_from_leaves</code>), filter/prune/share/join, attributes, aliases and
 labels, <code>scale_id()</code> and <code>scale_tree()</code>, definition files and the catalogue,
 1-D arrays, the dataset store, and the <code>ScaleProduct</code> container. R only for

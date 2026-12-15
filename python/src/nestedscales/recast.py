@@ -25,6 +25,7 @@ import pyarrow.compute as pc
 
 from ._backend import (
     Backend,
+    as_table,
     backend_of,
     bind_rows,
     chunks,
@@ -738,6 +739,132 @@ def recast_scale(data: Any, x: NestedScale, source: str | None = None,
         out_keys.append(None)
     out = _recast_complete(res, idc, out_keys, target, id_cols, values)
     return _restore(out, bk, collect)
+
+
+def recast_frames(data: Any, x: NestedScale,
+                  frames: str | Sequence[str] | None = None,
+                  source: str | None = None, key: str | None = None,
+                  values: str | Sequence[str] | None = None,
+                  rule: str | Mapping[str, str] | None = None,
+                  **kwargs: Any) -> Any:
+    """Recast data to several frames in one table.
+
+    Runs `recast_scale()` once per frame and binds the results, so members of
+    several frames share one column: a parent and its children side by side,
+    as in tables published with subtotals.
+
+    Each block is exactly what `recast_scale()` returns for that frame, so a
+    frame above the source is aggregated and a frame below it is split, both
+    by the rule of each value column. The source frame's own block is the
+    data's rows for the members the scale knows, unchanged. Rule "share" is
+    refused: its result stays keyed at the source frame. The data may not
+    already have a column named `frame` or `member`.
+
+    Parameters
+    ----------
+    data, x, source, key, values, rule
+        As in `recast_scale()`.
+    frames
+        Frame names of `x` to recast to, in the order the result should list
+        them. None takes every frame of the scale.
+    **kwargs
+        Passed to `recast_scale()`: `weight`, `ids`, `na_action`,
+        `missing_sources`, `diagnostics`, `collect`, and what it passes on in
+        turn. `target`, `parent`, `batch` and `batch_by` are not accepted.
+
+    Returns
+    -------
+    A table in the input's type with columns `frame`, `member`, identifiers,
+    values: one block of rows per frame, in the order of `frames`. `member`
+    is a string column.
+
+    Examples
+    --------
+    >>> import pyarrow as pa
+    >>> import nestedscales as ns
+    >>> s = ns.scale_example2()
+    >>> d = pa.table({"period": ["p1", "p2", "p3", "p4"],
+    ...               "v": [1.0, 2.0, 3.0, 4.0]})
+    >>> out = ns.recast_frames(d, s, frames=["era", "period"], rule="sum")
+    >>> out.column_names
+    ['frame', 'member', 'v']
+    >>> out["member"].to_pylist()
+    ['E1', 'E2', 'p1', 'p2', 'p3', 'p4']
+    >>> out["v"].to_pylist()
+    [3.0, 7.0, 1.0, 2.0, 3.0, 4.0]
+    """
+    _check_scale(x, "x")
+    v = scale_vocab(x)
+    bad = [a for a in ("target", "parent", "batch", "batch_by") if a in kwargs]
+    if bad:
+        _stop("`%s` is not an argument of recast_frames(); use recast_scale()",
+              bad[0])
+    rule_vals = (list(rule.values()) if isinstance(rule, Mapping)
+                 else list(_as_str_tuple(rule)))
+    shares = [r for r in rule_vals if r in _SHARE_RULES]
+    if shares:
+        _stop('rule "%s" keeps its result at the source %s, so it cannot be '
+              "recast to several; use recast_scale()", shares[0], v["frame"])
+
+    frames = list(x.frames) if frames is None else list(_as_str_tuple(frames))
+    if not frames:
+        _stop("`frames` must be a character vector of %s names", v["frame"])
+    for f in frames:
+        _check_frame(x, f, "frames")
+    twice = [f for i, f in enumerate(frames) if f in frames[:i]]
+    if twice:
+        _stop("`frames` lists %s `%s` more than once", v["frame"], twice[0])
+
+    bk = backend_of(data, "data")
+    schema = schema_of(data, bk)
+    taken = [c for c in ("frame", "member") if c in schema.names]
+    if taken:
+        _stop("the data already has a column named `%s`, which the result needs",
+              taken[0])
+
+    src = source if source is not None else _infer_from(x, schema, key)
+    _check_frame(x, src, "source")
+    src_key = key
+    if src_key is None:
+        src_key = src if src in schema.names else scale_leaf_column(x)
+
+    def own_rows() -> pa.Table:
+        # recast_scale() has no route from a frame to itself: the source
+        # frame's block is the data's own rows for the members the scale knows
+        if src_key not in schema.names:
+            _stop("the data has no column named `%s`; pass `key=`", src_key)
+        frames_all = list(x.frames)
+        ids = kwargs.get("ids")
+        ids = None if ids is None else list(_as_str_tuple(ids))
+        vals = _values_for(schema, src_key, frames_all, values, rule=rule,
+                           ids=ids, scope=_scale_scope(x))
+        id_cols = [c for c in schema.names
+                   if c != src_key and c not in vals and c not in frames_all]
+        t = _as_string_key(scan(data, bk, [src_key, *id_cols, *vals]), src_key)
+        known = pa.array([k for k in dict.fromkeys(_strings(x.leaftable, src))
+                          if k is not None], pa.string())
+        t = t.filter(pc.is_in(t[src_key], value_set=known))
+        return _rename(t.select([src_key, *id_cols, *vals]), {src_key: src})
+
+    parts = []
+    for f in frames:
+        if f == src:
+            p = own_rows()
+        else:
+            p = as_table(recast_scale(data, x, source=source, target=f, key=key,
+                                      values=values, rule=rule, **kwargs))
+        if f not in p.column_names:
+            _stop('the result for %s `%s` is not keyed at it (a registered '
+                  '"share" rule?); use recast_scale()', v["frame"], f)
+        rest = [c for c in p.column_names if c != f]
+        block = pa.table({
+            "frame": pa.array([f] * p.num_rows, pa.string()),
+            "member": _plain(p[f]).cast(pa.string()),
+        })
+        for c in rest:
+            block = block.append_column(c, p[c])
+        parts.append(block)
+    return _restore(bind_rows(parts), bk, kwargs.get("collect"))
 
 
 def _distinct(t: pa.Table, cols: Sequence[str]) -> pa.Table:

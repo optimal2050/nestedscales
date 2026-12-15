@@ -108,7 +108,7 @@ body.cs-page { margin: 0; background: #F7F8FA; }
 .template-article:has(.cs) > .row > main { flex: 0 0 100%; max-width: 100%; }
 .template-article:has(.cs) > .row > aside { display: none; }</style>
 <div class="cs" style="--accent:#3E4A89">
-<div class="cs-sub"><p>One dimension at several resolutions -- frames, members, leaves -- and data moved between them by explicit rules; the engine under <i>timescales</i> (calendars) and <i>geoscales</i> (regions)</p><span><a class="cs-pdf" href="../cheatsheets/nestedscales-cheatsheet.pdf">PDF, A4, 2 pages</a> &middot; <span class="cs-ver">nestedscales 0.3.0.9000 (dev)</span> &middot; 2026-12-13</span></div>
+<div class="cs-sub"><p>One dimension at several resolutions -- frames, members, leaves -- and data moved between them by explicit rules; the engine under <i>timescales</i> (calendars) and <i>geoscales</i> (regions)</p><span><a class="cs-pdf" href="../cheatsheets/nestedscales-cheatsheet.pdf">PDF, A4, 2 pages</a> &middot; <span class="cs-ver">nestedscales 0.4.0</span> &middot; 2026-12-14</span></div>
 <div class="cs-main">
 <div class="band" style="--bw:1.15fr 1.55fr 1.3fr"><section class="panel"><div class="ph">The round trip</div><pre><code class="r">library(nestedscales)
 s &lt;- scale_example()
@@ -238,7 +238,7 @@ recast_scale(y, s, target = "class",
 1      P  NA
 2      S  NA</pre><div class="cnote"><code>U4</code>-<code>U6</code> absent: both sectors <code>NA</code>, with a warning.</div>
 <div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/recast.html"><code class="fname">recast</code></a><code class="fargs">(x, scale, ...)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/reference/06-conversion/#nestedscales.recast">py</a><div class="fdesc">The pipeline verb: data first, dispatching on the scale.</div></div>
-<p>The two halves: <a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code>recast_to_leaves()</code></a> (one row per leaf, with its <code>weight</code>) and <a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code>recast_from_leaves()</code></a> (leaf-keyed data up to a frame of any scale sharing the leaf codes).</p></section>
+<p>The two halves: <a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code>recast_to_leaves()</code></a> (one row per leaf, with its <code>weight</code>) and <a href="https://optimal2050.github.io/nestedscales/r/reference/recast_to_leaves.html"><code>recast_from_leaves()</code></a> (leaf data up to a frame). <a href="https://optimal2050.github.io/nestedscales/r/reference/recast_frames.html"><code>recast_frames()</code></a>: several frames in one table.</p></section>
 <section class="panel"><div class="ph">Rules and crosswalks</div><div class="fn"><a href="https://optimal2050.github.io/nestedscales/r/reference/register_scale_rule.html"><code class="fname">register_scale_rule</code></a><code class="fargs">(param, rule, weight, scope)</code> <a class="py" href="https://optimal2050.github.io/nestedscales/python/reference/06-conversion/#nestedscales.register_scale_rule">py</a><div class="fdesc">The rule of a named value column, so <code>rule =</code> can go; <code>scope = "calendar"</code> for one dimension.</div></div>
 <pre><code class="r">register_scale_rule("cap", "sum")
 register_scale_rule("eff",
