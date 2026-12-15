@@ -26,3 +26,4 @@ The package is pure R with no compiled code and no system requirements.
 
 * Windows 11, R 4.6.2 (local, `--as-cran`)
 * win-builder, R-devel
+* R-hub: linux (R-devel), ubuntu-release, macos-arm64 (R-devel)
